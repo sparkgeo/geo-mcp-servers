@@ -1452,3 +1452,16 @@ servers:
     tags: [fema, disasters, hazards, fips, county, open-data, hosted]
     note: "hosted Streamable HTTP endpoint https://fema-disaster-declarations-aid-mcp.lipmichal.workers.dev/mcp (no auth, no API key); docs at https://www.mcpstamp.com/free-servers/fema-disaster-declarations-aid-mcp/"
     added: 2026-11-27
+  - name: RestoSignals MCP
+    access: free
+    url: https://github.com/paperandbeyond23-gif/restosignals-mcp
+    description: "US restaurants and bars about to open (1-6 months out) by state or city, fused from public liquor-license, food-permit and business filings and scored 0-100, with liquor-license lookup by name, owner or address"
+    category: directory
+    author: RestoSignals
+    official: true
+    deployment: hosted
+    vendor_domain: restosignals.com
+    vendor_orgs: [paperandbeyond23-gif]
+    tags: [restaurants, bars, liquor-licenses, permits, hosted]
+    note: "endpoint https://api.restosignals.com/mcp (Streamable HTTP, OAuth 2.1 + DCR, or X-API-Key); coverage tool needs no auth; free tier 100 credits, then paid; docs https://restosignals.com/docs; MCP Registry: com.restosignals/restosignals"
+    added: 2026-12-01

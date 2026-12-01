@@ -29,12 +29,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**123 servers tracked** across 14 categories.
+**124 servers tracked** across 14 categories.
 
 _Health checked 2026-11-27 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 34 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 56 · 🟥 paywalled 10._
+_Access: 🟩 open 50 · 🟨 free 8 · 🟦 commercial 56 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -49,7 +49,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 56 · 🟥 paywalled 10.
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (12)
 - [Parcels & property](#parcels--property) (6)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
-- [Specialist location directories](#specialist-location-directories) (2)
+- [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
 - [Other (IP geolocation, misc)](#other-ip-geolocation-misc) (4)
 
@@ -230,6 +230,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 56 · 🟥 paywalled 10.
 | --- | --- | --- | --- | --- | --- | --- |
 | [No Stairs Please MCP Server](https://nostairsplease.com/mcp) | US and BC independent live-music venue discovery, booking contacts, capacity filtering, and drive-time tour routing | hosted | No Stairs Please | official | 🟨 free | ⚪ hosted |
 | [OpenMapp MCP](https://www.openmapp.com) | Find Brazilian Jiu-Jitsu gyms in the contiguous US near a city, neighbourhood or ZIP, with open mats, drop-in policies, visitor fees when known and weekly schedules | hosted | OpenMapp | official | 🟨 free | ⚪ hosted |
+| [RestoSignals MCP](https://github.com/paperandbeyond23-gif/restosignals-mcp) | US restaurants and bars about to open (1-6 months out) by state or city, fused from public liquor-license, food-permit and business filings and scored 0-100, with liquor-license lookup by name, owner or address | hosted | RestoSignals | official | 🟨 free | — |
 
 ### General tools with geospatial capability
 
