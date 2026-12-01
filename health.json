@@ -404,8 +404,7 @@
     "https://landstats.com/documentation/mcp-server": {
       "status": "hosted"
     },
-    "https://lgnd.ai/resources/lgnd-geo": {
-      "moved_to": "https://legend.earth/resources/legend-geo",
+    "https://legend.earth/resources/legend-geo": {
       "status": "hosted"
     },
     "https://maia-analytics.com/docs/mcp/connect": {

@@ -1146,15 +1146,15 @@ servers:
     added: 2026-09-07
   - name: LGND Geo
     access: free
-    url: https://lgnd.ai/resources/lgnd-geo
+    url: https://legend.earth/resources/legend-geo
     description: "Hosted MCP for Earth questions over satellite/aerial imagery — find similar locations, analyze change over time, build land-cover classifiers & verify imagery claims (Sentinel-2 + US NAIP)"
     category: remote_sensing
     author: LGND AI
     official: true
     deployment: hosted
-    vendor_domain: lgnd.ai
+    vendor_domain: legend.earth
     tags: [lgnd, satellite-imagery, naip, sentinel-2, geoai]
-    note: "GA 2026-10-01; endpoint https://geo.lgnd.ai/mcp (HTTP); free for everyone during initial release (one-click account); distinct from the LGND Developer MCP"
+    note: "GA 2026-10-01; docs moved to legend.earth (2026-12); endpoint still https://geo.lgnd.ai/mcp (HTTP); free for everyone during initial release (one-click account); distinct from the LGND Developer MCP"
     added: 2026-10-01
   - name: Geospatial Power Pack (Kiro)
     access: open
