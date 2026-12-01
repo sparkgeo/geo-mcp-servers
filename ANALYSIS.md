@@ -1,6 +1,6 @@
 # Geospatial MCP landscape: strategic overview
 
-Snapshot of the catalog on 2026-11-27: 123 servers, health checked 2026-11-27.
+Snapshot of the catalog on 2026-12-01: 124 servers, health checked 2026-12-01.
 The tables in `README.md` are generated and stay current. This file is a hand-written analysis and does not update itself, so re-run the numbers before relying on them later.
 
 ## Summary
@@ -9,23 +9,23 @@ The catalog shows a market that is broad but uneven. Everyday location tasks (ge
 
 | Measure | Value |
 | --- | --- |
-| Servers | 123 across 14 categories |
-| Access | 50 open · 7 free · 56 commercial · 10 paywalled |
-| Published by the vendor (`official`) | 55 (45%) |
-| Health | 64 active · 34 hosted · 21 stale · 2 pending · 2 archived |
+| Servers | 124 across 14 categories |
+| Access | 50 open · 7 free · 57 commercial · 10 paywalled |
+| Published by the vendor (`official`) | 56 (45%) |
+| Health | 64 active · 34 hosted · 21 stale · 2 pending · 2 archived · 1 unreachable |
 | Marked experimental (🧪) | 6 |
-| Deployment | 55 local · 36 hosted · 18 local+hosted · 5 self-hosted · 1 add-in · 8 unknown |
-| Usable from web clients (hosted or local+hosted) | 54 (44%) |
+| Deployment | 55 local · 37 hosted · 18 local+hosted · 5 self-hosted · 1 add-in · 8 unknown |
+| Usable from web clients (hosted or local+hosted) | 55 (44%) |
 | Implementation language, where known | Python 40 · TypeScript 27 · JavaScript/Node 4 · other 6 |
 
 ## Coverage by category
 
-| Category | Servers | Open or free | Commercial or paywalled | Official | Stale or archived |
+| Category | Servers | Open or free | Commercial or paywalled | Official | Stale, archived or unreachable |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Geocoding & place search | 19 | 9 | 10 | 7 | 5 |
 | Maps, tiles & commercial platforms | 19 | 0 | 19 | 13 | 6 |
 | Remote sensing (STAC / EO) | 17 | 6 | 11 | 9 | 3 |
-| Weather & climate | 13 | 13 | 0 | 2 | 2 |
+| Weather & climate | 13 | 13 | 0 | 2 | 3 |
 | Geospatial data access & catalogs | 12 | 7 | 5 | 9 | 0 |
 | Desktop & enterprise GIS | 11 | 6 | 5 | 0 | 3 |
 | GIS / geoprocessing toolkits | 8 | 6 | 2 | 3 | 0 |
@@ -34,7 +34,7 @@ The catalog shows a market that is broad but uneven. Everyday location tasks (ge
 | Other (IP geolocation, misc) | 4 | 1 | 3 | 2 | 2 |
 | Spatial databases | 3 | 2 | 1 | 1 | 0 |
 | Routing, isochrones & navigation | 2 | 2 | 0 | 0 | 1 |
-| Specialist location directories | 2 | 2 | 0 | 2 | 0 |
+| Specialist location directories | 3 | 2 | 1 | 3 | 0 |
 | General tools with geospatial capability | 1 | 0 | 1 | 1 | 0 |
 
 The category counts understate some capabilities. Routing is the clearest case: only 2 servers sit in the routing category, but 16 servers carry the `routing` tag, because most mapping platforms bundle routing with geocoding and search.
@@ -58,7 +58,7 @@ Vendors are also starting to replace community wrappers of their own APIs. Geoap
 
 ### Data vendors prefer hosted servers
 
-Of the 36 hosted servers, nearly all come from vendors selling data or a platform: parcel, zoning and property data (Regrid, Landstats, MAIA, Pluia, BatchData), imagery (Vexcel, Planet, Planetary Computer Pro, SkyWatch), address and postal data (Smarty, Zip-Codes.com), location services (Geoapify, Geloky), climate data (Climatch), mobility and foot-traffic data (Factori), mineral-exploration data (geoDB), geotagged photos (Fotoshi), specialist directories (No Stairs Please, OpenMapp) and cloud GIS and geodata storage (CARTO, Felt, GIS Cloud, Geobble, Geobox). A hosted server keeps the vendor's data and API keys on their side and lets them update tools without users reinstalling anything. We expect this to become the default delivery model for commercial geodata, and recent additions bear that out: six of the seven servers added between 2026-10-16 and 2026-10-29 are hosted servers published by the vendor, and of the ten added since then, eight are published by their vendors and six are hosted. It also changes what the catalog can check: a hosted server has no source code to scan, so trust rests on the vendor's domain.
+Of the 37 hosted servers, nearly all come from vendors selling data or a platform: parcel, zoning and property data (Regrid, Landstats, MAIA, Pluia, BatchData), imagery (Vexcel, Planet, Planetary Computer Pro, SkyWatch), address and postal data (Smarty, Zip-Codes.com), location services (Geoapify, Geloky), climate data (Climatch), mobility and foot-traffic data (Factori), mineral-exploration data (geoDB), geotagged photos (Fotoshi), specialist directories (No Stairs Please, OpenMapp, RestoSignals) and cloud GIS and geodata storage (CARTO, Felt, GIS Cloud, Geobble, Geobox). A hosted server keeps the vendor's data and API keys on their side and lets them update tools without users reinstalling anything. We expect this to become the default delivery model for commercial geodata, and recent additions bear that out: six of the seven servers added between 2026-10-16 and 2026-10-29 are hosted servers published by the vendor, and of the eleven added since then, nine are published by their vendors and seven are hosted. It also changes what the catalog can check: a hosted server has no source code to scan, so trust rests on the vendor's domain.
 
 ### Where servers run
 
@@ -67,17 +67,17 @@ Every entry records a `deployment` value: where the server runs and who runs it.
 | Deployment | Servers | Official | Community | What it means for the user |
 | --- | ---: | ---: | ---: | --- |
 | Local | 55 | 12 | 43 | Install it; your client starts it on your machine. Needs a desktop client. |
-| Hosted | 36 | 34 | 2 | Connect to the vendor's URL. Works from web clients; queries go to the vendor. |
+| Hosted | 37 | 35 | 2 | Connect to the vendor's URL. Works from web clients; queries go to the vendor. |
 | Local + hosted | 18 | 7 | 11 | Run it yourself, or use a public endpoint someone else runs. |
 | Self-hosted | 5 | 0 | 5 | Deploy it as an HTTP service yourself. |
 | Add-in | 1 | 0 | 1 | Runs inside a desktop application (ArcGIS Pro). |
 | Unknown | 8 | 2 | 6 | The README does not say. |
 
-Vendors host and the community ships local servers. More than six in ten official servers (34 of 55) are hosted, while nearly two thirds of the community servers (43 of 68) run locally. Only 54 servers, 44% of the catalog, can be used from a web client such as claude.ai without installing anything.
+Vendors host and the community ships local servers. More than six in ten official servers (35 of 56) are hosted, while nearly two thirds of the community servers (43 of 68) run locally. Only 55 servers, 44% of the catalog, can be used from a web client such as claude.ai without installing anything.
 
 The public endpoints in the local + hosted group mostly come from two community operators, not from the data vendors. Pipeworx runs gateway endpoints for six servers (MapTiler, Nominatim, what3words, OSRM, ATTOM and EarthScope), and cyanheads runs public instances of four (OpenStreetMap, Open-Meteo, OpenAQ and NOAA Marine). These are convenient, but a user's queries then go to a third party that is neither the user nor the data provider.
 
-Maintenance follows the same split. 15 of the 21 stale servers are local, and all 18 local + hosted servers are active, because someone has to keep a public endpoint running.
+Maintenance follows the same split. 15 of the 21 stale servers are local, and all 18 local + hosted servers are active, because someone has to keep a public endpoint running. Hosted servers fail differently: they cannot go stale, but they can go down. The 2026-12-01 check found Climatch's page returning HTTP 502, a server-side error, while every other live hosted server responded.
 
 By category, the pattern follows the work. Desktop GIS and geoprocessing toolkits are almost entirely local, because they drive software or data on the user's machine. Parcels and property data is entirely remote, because the value is the vendor's dataset.
 
@@ -87,7 +87,7 @@ Remote sensing has the widest spread of access models in the catalog: open STAC 
 
 ### Weather is open and US-heavy
 
-All 13 weather servers are open or free. Most of them draw on NOAA and the US National Weather Service, or on Open-Meteo for global coverage. Outside the US, only Canada has a national service in the catalog. European services such as ECMWF open data, DWD and the Met Office do not appear, except through Open-Meteo's ERA5 data. A search for European options on 2026-10-15 found no official servers: Rainbow.ai offers a precipitation nowcasting API but no MCP server, and the one Buienradar server is a small, unmaintained community project. Climatch, added in November 2026, broadens the category beyond forecasts: it serves global monthly climate normals for 31,000+ towns, with similar-climate search and crop suitability.
+All 13 weather servers are open or free. Most of them draw on NOAA and the US National Weather Service, or on Open-Meteo for global coverage. Outside the US, only Canada has a national service in the catalog. European services such as ECMWF open data, DWD and the Met Office do not appear, except through Open-Meteo's ERA5 data. A search for European options on 2026-10-15 found no official servers: Rainbow.ai offers a precipitation nowcasting API but no MCP server, and the one Buienradar server is a small, unmaintained community project. Climatch, added in November 2026, broadens the category beyond forecasts: it serves global monthly climate normals for 31,000+ towns, with similar-climate search and crop suitability. It was unreachable at the 2026-12-01 check (HTTP 502), and its maker has been told.
 
 ### Analysis tools are thin and community-built
 
@@ -99,7 +99,7 @@ Health shows whether a server is maintained, not whether it is ready. Since Nove
 
 ### Two side categories: specialist directories and general tools
 
-In November 2026 the catalog added a category for directories of one kind of place, after two such servers were submitted: OpenMapp (Brazilian Jiu-Jitsu gyms in the US) and No Stairs Please (independent live-music venues in the US and British Columbia). Location is a filter in these servers rather than their purpose, so they sit apart from the core geospatial categories. To be listed, a directory must be published by whoever runs the data and must have location search as its main function. Both current entries are hosted, free and published by their vendors. If more arrive, they will show how far location search is spreading into services that are not geospatial products in themselves.
+In November 2026 the catalog added a category for directories of one kind of place, after two such servers were submitted: OpenMapp (Brazilian Jiu-Jitsu gyms in the US) and No Stairs Please (independent live-music venues in the US and British Columbia). Location is a filter in these servers rather than their purpose, so they sit apart from the core geospatial categories. To be listed, a directory must be published by whoever runs the data and must have location search as its main function. A third, RestoSignals, followed in December: upcoming US restaurant and bar openings found by state or city from public liquor-licence and permit records. All three are hosted and published by their vendors; two are free and RestoSignals is commercial. If more arrive, they will show how far location search is spreading into services that are not geospatial products in themselves.
 
 A second side category, General tools with geospatial capability, followed later that month for general-purpose servers that expose real geospatial tools. Its first entry is Firecrawl, a web search and scraping server whose Alexandria tools reach public ArcGIS layers, Earth Search STAC imagery, addresses and building footprints. Keeping such servers separate stops general tools from crowding the core categories while still recording where geospatial capability turns up.
 
