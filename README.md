@@ -31,7 +31,7 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 **124 servers tracked** across 14 categories.
 
-_Health checked 2026-11-27 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 34 · ⏳ pending 2 · 🔴 archived 2._
+_Health checked 2026-12-01 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 34 · ⏳ pending 2 · 🔴 archived 2 · 🔴 unreachable 1._
 
 
 _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 57 · 🟥 paywalled 10._
@@ -143,7 +143,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 57 · 🟥 paywalled 10.
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
 | [aqicn-mcp](https://github.com/mattmarcin/aqicn-mcp) | Real-time air quality from the World Air Quality Index (AQICN) by city or coordinates | local | mattmarcin | community | 🟨 free | 🟡 stale |
-| [Climatch](https://climatch.co/agents) | Monthly climate normals (TerraClimate 1991-2020) for 31,000+ towns: similar-climate search, town comparisons, best weather by month and crop suitability (FAO ECOCROP) | hosted | Harry Burman | official | 🟨 free | ⚪ hosted |
+| [Climatch](https://climatch.co/agents) | Monthly climate normals (TerraClimate 1991-2020) for 31,000+ towns: similar-climate search, town comparisons, best weather by month and crop suitability (FAO ECOCROP) | hosted | Harry Burman | official | 🟨 free | 🔴 unreachable |
 | [dynamical.org Weather & Climate Catalog](https://github.com/dynamical-org/mcp) | Hosted server over dynamical.org's open STAC catalog of cloud-optimized weather & climate archives and forecasts (GFS, HRRR, ECMWF/AIFS) — dataset search & docs, ready-to-run xarray/Zarr/Icechunk snippets, forecast-run freshness | Python<br>local+hosted | dynamical.org | official | 🟩 open | 🟢 active |
 | [Government of Canada Weather MCP](https://github.com/SeanLF/weather-mcp) | 5-day weather forecasts for any location in Canada (by latitude/longitude) via the Government of Canada Weather API | Python<br>local | SeanLF | community | 🟩 open | 🟡 stale |
 | [mcp_weather_server](https://github.com/isdaniel/mcp_weather_server) | Weather info via the Open-Meteo API | Python<br>local | isdaniel | community | 🟩 open | 🟢 active |
@@ -230,7 +230,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 57 · 🟥 paywalled 10.
 | --- | --- | --- | --- | --- | --- | --- |
 | [No Stairs Please MCP Server](https://nostairsplease.com/mcp) | US and BC independent live-music venue discovery, booking contacts, capacity filtering, and drive-time tour routing | hosted | No Stairs Please | official | 🟨 free | ⚪ hosted |
 | [OpenMapp MCP](https://www.openmapp.com) | Find Brazilian Jiu-Jitsu gyms in the contiguous US near a city, neighbourhood or ZIP, with open mats, drop-in policies, visitor fees when known and weekly schedules | hosted | OpenMapp | official | 🟨 free | ⚪ hosted |
-| [RestoSignals MCP](https://restosignals.com/docs) | US restaurants and bars about to open (1-6 months out) by state or city, fused from public liquor-license, food-permit and business filings and scored 0-100, with liquor-license lookup by name, owner or address | hosted | RestoSignals | official | 🟦 commercial | — |
+| [RestoSignals MCP](https://restosignals.com/docs) | US restaurants and bars about to open (1-6 months out) by state or city, fused from public liquor-license, food-permit and business filings and scored 0-100, with liquor-license lookup by name, owner or address | hosted | RestoSignals | official | 🟦 commercial | ⚪ hosted |
 
 ### General tools with geospatial capability
 

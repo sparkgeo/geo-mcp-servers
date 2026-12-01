@@ -1,6 +1,6 @@
 {
   "active_months": 12,
-  "checked": "2026-11-27",
+  "checked": "2026-12-01",
   "servers": {
     "https://api.geobble.com/mcp": {
       "status": "hosted"
@@ -12,7 +12,7 @@
       "status": "hosted"
     },
     "https://climatch.co/agents": {
-      "status": "hosted"
+      "status": "unreachable"
     },
     "https://community.planet.com/product-updates/beta-planet-mcp-server-for-ai-agents-6403": {
       "status": "hosted"
@@ -90,7 +90,7 @@
       "status": "stale"
     },
     "https://github.com/Hydrata/hydrata-mcp-server": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/JordanGunn/gdal-mcp": {
@@ -150,11 +150,11 @@
       "status": "active"
     },
     "https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/azmartone67/dchub-mcp-server": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/baidu-maps/mcp": {
@@ -162,7 +162,7 @@
       "status": "stale"
     },
     "https://github.com/bilawalsidhu/gods-eye-view": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/briandconnelly/mcp-server-ipinfo": {
@@ -182,7 +182,7 @@
       "status": "active"
     },
     "https://github.com/chuofringer/placeroot": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/cmer81/open-meteo-mcp": {
@@ -226,7 +226,7 @@
       "status": "stale"
     },
     "https://github.com/firecrawl/firecrawl-mcp-server": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/foursquare/foursquare-places-mcp": {
@@ -242,7 +242,7 @@
       "status": "active"
     },
     "https://github.com/geolens-io/geolens": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/gridpin/gridpin/tree/main/mcp": {
@@ -290,11 +290,11 @@
       "status": "active"
     },
     "https://github.com/mapbox/mcp-server": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/mapsmith-ai/MapSmith": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/mattmarcin/aqicn-mcp": {
@@ -306,7 +306,7 @@
       "status": "archived"
     },
     "https://github.com/nasa/earthdata-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/nic01asFr/QgisStreamMCP": {
@@ -322,7 +322,7 @@
       "status": "active"
     },
     "https://github.com/nkarasiak/qgis-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/pipeworx-io/mcp-attom": {
@@ -366,11 +366,11 @@
       "status": "stale"
     },
     "https://github.com/theluckystrike/fema-disaster-declarations-aid-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/tomtom-international/tomtom-maps-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/tomtom-international/tomtom-traffic-analytics-mcp": {
@@ -390,7 +390,7 @@
       "status": "active"
     },
     "https://github.com/weather-mcp/weather-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/webcoderz/MCP-Geo": {
@@ -405,6 +405,7 @@
       "status": "hosted"
     },
     "https://lgnd.ai/resources/lgnd-geo": {
+      "moved_to": "https://legend.earth/resources/legend-geo",
       "status": "hosted"
     },
     "https://maia-analytics.com/docs/mcp/connect": {
@@ -423,6 +424,9 @@
       "status": "hosted"
     },
     "https://regrid.com/mcp": {
+      "status": "hosted"
+    },
+    "https://restosignals.com/docs": {
       "status": "hosted"
     },
     "https://signalk.org/2025/introducing-signalk-mcp-server-ai-powered-marine-data-access/": {
