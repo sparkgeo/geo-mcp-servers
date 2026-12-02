@@ -12,6 +12,8 @@ The catalog lists MCP servers whose main purpose is geospatial work:
 - GIS processing, spatial databases and desktop GIS integration
 - mapping, earth observation, weather and tracking
 
+The test is that the server is an overtly geospatial tool or data source.
+
 Directories for one activity or business type, such as a finder for music
 venues or gyms, go in their own category, **Specialist location directories**
 (`directory`), so they do not crowd the core geospatial categories. To be
@@ -35,6 +37,13 @@ We do not list:
   commercial map services.
 - **Servers we cannot verify.** The source repo, or for a hosted server a page on
   the vendor's own domain, must exist and describe the server.
+- **Servers from platforms whose main activity is publishing unverified claims
+  about identifiable people**, such as public investigation or case-file
+  platforms, even when they expose some geospatial tools.
+
+A listing is not an endorsement. We check that a server exists, can be verified
+and does geospatial work. We do not audit its code, security, data accuracy or
+operator, and we are not responsible for its content or behaviour.
 
 If you are not sure whether a server fits, open a
 [New server issue](../../issues/new?template=new-server.yml) and ask.
