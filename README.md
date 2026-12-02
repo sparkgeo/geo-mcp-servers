@@ -57,7 +57,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 58 · 🟥 paywalled 10.
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BuddyGeo MCP](https://github.com/ganeshkrishnan1/buddygeo-mcp) | Hosted OAuth 2.1 and zero-dependency stdio MCP server with 11 OSM, PostGIS, and Valhalla tools — AI messy-address repair, spatial Q&A, geocoding, routes, isochrones, matrices, and nearby places | JavaScript<br>local+hosted | BuddyGeo | official | 🟦 commercial | — |
+| [BuddyGeo MCP](https://github.com/BuddyGeo/buddygeo-mcp) | Hosted OAuth 2.1 and zero-dependency stdio MCP server with 11 OSM, PostGIS, and Valhalla tools — AI messy-address repair, spatial Q&A, geocoding, routes, isochrones, matrices, and nearby places | JavaScript<br>local+hosted | BuddyGeo | official | 🟦 commercial | — |
 | [Geloky Geocoding MCP](https://geloky.com/help-api#mcp) | Hosted batch geocoding and reverse geocoding (up to 50 addresses a call), road distances and multi-stop routes from addresses or points, and the nearest location for each customer | hosted | Geloky | official | 🟥 paywalled | ⚪ hosted |
 | [Geoapify MCP Server (community)](https://github.com/OriShmila/geoapify-mcp-server) | Geoapify geocoding, reverse geocoding, places, routing, isolines & travel-time | Python<br>local | OriShmila | community | 🟦 commercial | 🟡 stale |
 | [Geoapify MCP Server (official)](https://apidocs.geoapify.com/mcp) | Geocoding, reverse geocoding, place search, routing, route matrices, and GeoJSON geometry operations | hosted | Geoapify | official | 🟦 commercial | ⚪ hosted |
