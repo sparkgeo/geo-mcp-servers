@@ -1464,3 +1464,16 @@ servers:
     tags: [restaurants, bars, liquor-licenses, permits, hosted]
     note: "endpoint https://api.restosignals.com/mcp (Streamable HTTP, OAuth 2.1 + DCR, or X-API-Key); coverage tool needs no auth; free tier 100 credits, then paid; docs and client config at github.com/paperandbeyond23-gif/restosignals-mcp; MCP Registry: com.restosignals/restosignals"
     added: 2026-12-01
+  - name: BuddyGeo MCP
+    access: commercial
+    url: https://github.com/BuddyGeo/buddygeo-mcp
+    description: Hosted OAuth 2.1 and zero-dependency stdio MCP server with 11 OSM, PostGIS, and Valhalla tools — AI messy-address repair, spatial Q&A, geocoding, routes, isochrones, matrices, and nearby places
+    category: geocoding
+    author: BuddyGeo
+    language: JavaScript
+    deployment: local+hosted
+    official: true
+    vendor_orgs: [BuddyGeo]
+    tags: [geocoding, reverse-geocoding, openstreetmap, nominatim, valhalla, routing, isochrones, postgis, address-cleaning, hosted]
+    note: "endpoint https://www.buddygeo.com/v1/mcp (Streamable HTTP + OAuth 2.1/PKCE or X-API-Key) and npx @buddygeo/mcp-server; 2,500 free monthly credits + 250 AI actions with hard cap by default; MCP Registry: com.buddygeo/mcp"
+    added: 2026-12-02
