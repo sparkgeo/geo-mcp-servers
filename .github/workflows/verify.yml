@@ -72,7 +72,6 @@ jobs:
     permissions:
       contents: read
       actions: read           # zizmor reads workflow run metadata
-      checks: write           # actionlint reports via the Checks API
       security-events: write  # zizmor uploads SARIF to the Security tab
     steps:
       - uses: step-security/harden-runner@b09bb98e06d4d774595224525879c09bc6e98c40  # v2.20.1
@@ -83,11 +82,16 @@ jobs:
         with:
           persist-credentials: false
 
+      # A SHA pin on an action does not pin a container image it pulls. The
+      # composites at this commit use reviewdog/action-actionlint v1.80.4,
+      # whose image is pinned by digest, and zizmor-action v0.7.1, which
+      # installs zizmor from a hash-locked wheel. The commit before this one
+      # pulled the actionlint image by tag alone. When bumping, check both.
       - name: actionlint
-        uses: sparkgeo/github-actions/.github/actions/github-actionlint@462b79fa231f43f79171a36328774aa4c85c0a48  # main @ 2026-07-16
+        uses: sparkgeo/github-actions/.github/actions/github-actionlint@a5647a7330aed6f5706430181cb7a96833b0d1ed  # main @ 2026-11-19
 
       - name: zizmor
-        uses: sparkgeo/github-actions/.github/actions/zizmor@462b79fa231f43f79171a36328774aa4c85c0a48  # main @ 2026-07-16
+        uses: sparkgeo/github-actions/.github/actions/zizmor@a5647a7330aed6f5706430181cb7a96833b0d1ed  # main @ 2026-11-19
 
   # ---------------------------------------------------------------------
   # 1. Self-scan.
