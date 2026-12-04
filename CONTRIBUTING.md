@@ -69,7 +69,7 @@ If you are not sure whether a server fits, open a
 
    ```bash
    # first time only:
-   python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
+   python3 -m venv .venv && ./.venv/bin/pip install --require-hashes -r requirements.txt
    # every time:
    ./.venv/bin/python scripts/generate_readme.py
    ```

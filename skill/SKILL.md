@@ -111,7 +111,7 @@ resolved `$REPO` in every command below.
    ```
 
    If `$REPO/.venv` is missing (fresh clone):
-   `python3 -m venv "$REPO/.venv" && "$REPO/.venv/bin/pip" install -r "$REPO/requirements.txt"`.
+   `python3 -m venv "$REPO/.venv" && "$REPO/.venv/bin/pip" install --require-hashes -r "$REPO/requirements.txt"`.
 
 5. **Refresh health** so the new entry gets a status (needs the `gh` CLI on PATH):
 

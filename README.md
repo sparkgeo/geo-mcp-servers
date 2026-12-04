@@ -10,7 +10,7 @@ The tables below are **generated** from [`servers.yaml`](servers.yaml) — the s
 - **Direct:** add an entry to [`servers.yaml`](servers.yaml) and regenerate — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
   ```bash
-  python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt   # first time
+  python3 -m venv .venv && ./.venv/bin/pip install --require-hashes -r requirements.txt   # first time
   ./.venv/bin/python scripts/generate_readme.py                          # regenerate tables
   ```
 

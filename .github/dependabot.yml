@@ -11,7 +11,8 @@
 # are bumped by hand.
 #
 # pip: /.github/requirements holds pip-compile .in/.txt pairs; Dependabot
-# recompiles the hashed .txt. / is requirements.txt for local use.
+# recompiles the hashed .txt. / holds the same kind of pair, requirements.in
+# and requirements.txt, for local use and the skill.
 
 version: 2
 updates:

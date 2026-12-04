@@ -1,0 +1,4 @@
+# Python deps for running scripts/ locally and for the skill. Locked with hashes
+# in requirements.txt; Dependabot recompiles it.
+# Regenerate: pip-compile --generate-hashes --allow-unsafe --strip-extras requirements.in  (Python 3.12)
+pyyaml
