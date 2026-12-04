@@ -113,7 +113,7 @@
       "pushed": "2026-10",
       "status": "active"
     },
-    "https://github.com/RyanCardin15/NOAA-TidesAndCurrents-MCP": {
+    "https://github.com/RyanCardin15/Perigee-Tides": {
       "pushed": "2026-09",
       "status": "active"
     },
@@ -141,7 +141,7 @@
       "pushed": "2025-06",
       "status": "stale"
     },
-    "https://github.com/anitagraser/qgis_mcp": {
+    "https://github.com/anitagraser/QGIS2OllamaMCP": {
       "pushed": "2026-01",
       "status": "active"
     },
@@ -309,7 +309,7 @@
       "pushed": "2026-12",
       "status": "active"
     },
-    "https://github.com/nic01asFr/QgisStreamMCP": {
+    "https://github.com/nic01asFr/QgisRemoteMCP": {
       "pushed": "2026-10",
       "status": "active"
     },

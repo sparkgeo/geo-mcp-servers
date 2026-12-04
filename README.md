@@ -153,7 +153,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 58 · 🟥 paywalled 10.
 | [Government of Canada Weather MCP](https://github.com/SeanLF/weather-mcp) | 5-day weather forecasts for any location in Canada (by latitude/longitude) via the Government of Canada Weather API | Python<br>local | SeanLF | community | 🟩 open | 🟡 stale |
 | [mcp_weather_server](https://github.com/isdaniel/mcp_weather_server) | Weather info via the Open-Meteo API | Python<br>local | isdaniel | community | 🟩 open | 🟢 active |
 | [NOAA Marine MCP Server](https://github.com/cyanheads/noaa-marine-mcp-server) | NOAA CO-OPS tide stations + NDBC buoys — tide predictions, water levels, tidal currents, live buoy conditions | local+hosted | cyanheads | community | 🟩 open | 🟢 active |
-| [NOAA-TidesAndCurrents-MCP](https://github.com/RyanCardin15/NOAA-TidesAndCurrents-MCP) | NOAA Data/Metadata/Derived-Products APIs for tides and currents | TypeScript<br>local | RyanCardin15 | community | 🟩 open | 🟢 active |
+| [NOAA-TidesAndCurrents-MCP](https://github.com/RyanCardin15/Perigee-Tides) | NOAA CO-OPS tides and currents — water levels, tide and current predictions, met data, datums, sea level trends, high tide flooding, sun and moon | TypeScript<br>local+hosted | RyanCardin15 | community | 🟩 open | 🟢 active |
 | [nws-mcp-server](https://github.com/nitvob/nws-mcp-server) | Quickstart NWS server — get-alerts + get-forecast from the National Weather Service | TypeScript<br>local | nitvob | community | 🟩 open | 🟢 active |
 | [open-meteo-mcp](https://github.com/cmer81/open-meteo-mcp) | Full Open-Meteo API — forecast, ERA5 archive, air quality, marine, seasonal | TypeScript<br>local | cmer81 | community | 🟩 open | 🟢 active |
 | [open-meteo-mcp-server (cyanheads)](https://github.com/cyanheads/open-meteo-mcp-server) | Open-Meteo forecasts + geocoding, ERA5 historical climate, marine, air quality & terrain elevation | TypeScript<br>local+hosted | cyanheads | community | 🟩 open | 🟢 active |
@@ -173,9 +173,9 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 58 · 🟥 paywalled 10.
 | [MCP-Server-ArcGIS-Pro-AddIn](https://github.com/nicogis/MCP-Server-ArcGIS-Pro-AddIn) | MCP server delivered as an ArcGIS Pro add-in | C#/.NET<br>addin | nicogis | community | 🟥 paywalled | 🟢 active |
 | [qgis-mcp (nkarasiak)](https://github.com/nkarasiak/qgis-mcp) | 117 QGIS tools — layer mgmt, feature editing, processing, styling, layout/atlas, cross-layer SQL | Python<br>local | nkarasiak | community | 🟩 open | 🟢 active |
 | [qgis-mcp-1](https://github.com/Sir-Adrien-Claudington/qgis-mcp-1) | Fork connecting QGIS to Claude via MCP | Python<br>local | Sir-Adrien-Claudington | community | 🟩 open | 🟢 active |
-| [QGIS2OllamaMCP](https://github.com/anitagraser/qgis_mcp) | Lets LLMs (via Ollama) drive QGIS Desktop | Python<br>self-hosted | Anita Graser | community | 🟩 open | 🟢 active |
+| [QGIS2OllamaMCP](https://github.com/anitagraser/QGIS2OllamaMCP) | Lets LLMs (via Ollama) drive QGIS Desktop | Python<br>self-hosted | Anita Graser | community | 🟩 open | 🟢 active |
 | [qgis_mcp](https://github.com/jjsantos01/qgis_mcp) | Links QGIS Desktop to Claude — project setup, layer management, spatial ops via PyQGIS | Python<br>local | jjsantos01 | community | 🟩 open | 🟡 stale |
-| [QgisStreamMCP](https://github.com/nic01asFr/QgisStreamMCP) | Full QGIS Desktop in Docker via noVNC — 1000+ Processing algorithms (Native/GDAL/GRASS/SAGA) | Python<br>local | nic01asFr | community | 🟩 open | 🟢 active |
+| [QgisRemoteMCP](https://github.com/nic01asFr/QgisRemoteMCP) | Full QGIS Desktop in Docker via noVNC — 1000+ Processing algorithms (Native/GDAL/GRASS/SAGA), served over streamable HTTP | Python<br>self-hosted | nic01asFr | community | 🟩 open | 🟢 active |
 
 ### General GIS / geoprocessing toolkits
 
