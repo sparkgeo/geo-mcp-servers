@@ -45,8 +45,11 @@ on:
 permissions:
   contents: read
 
+# Pushes and PR updates supersede each other per ref. Scheduled and manual
+# runs (the drift check) get their own group: in a shared group, a merge to
+# main would cancel that day's drift run mid-flight.
 concurrency:
-  group: verify-${{ github.ref }}
+  group: verify-${{ github.ref }}-${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
   cancel-in-progress: true
 
 env:
