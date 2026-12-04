@@ -77,9 +77,20 @@ jobs:
       actions: read           # zizmor reads workflow run metadata
       security-events: write  # zizmor uploads SARIF to the Security tab
     steps:
+      # block: the endpoints are the ones this job resolved in audit mode.
+      # zizmor installs from PyPI and queries the GitHub API for its online
+      # audits. The actionlint image is pulled while the job is set up,
+      # before this step, and its container only calls the GitHub API.
+      # Containers stay enabled for that image, so only sudo is disabled.
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          disable-sudo: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -112,14 +123,21 @@ jobs:
       contents: read
       security-events: write   # free on public repos
     steps:
-      # egress-policy: audit, not block. This job pip-installs scanners from
-      # PyPI and from two git URLs, so a blocklist would need an allowed-
-      # endpoints list that goes stale on the next transitive dependency.
-      # Audit gets you the egress record; tighten to block once the runs show
-      # a stable endpoint set.
+      # block: the scanners now come from the hash-locked scanners.txt on
+      # PyPI, not git URLs, so the endpoint set is fixed: GitHub (checkout,
+      # setup-python, the SARIF upload) and PyPI. The scanners run offline.
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -285,6 +303,9 @@ jobs:
     if: github.event_name == 'pull_request'
     needs: [schema]
     steps:
+      # audit, not block: this job requests the URL of every changed entry,
+      # on domains a PR chooses, so no allowlist can cover it. It holds no
+      # secret and only a read token, and fork PRs get neither.
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
           egress-policy: audit

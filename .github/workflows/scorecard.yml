@@ -40,11 +40,24 @@ jobs:
     permissions:
       security-events: write  # upload SARIF to the Security tab
     steps:
-      # audit, not block: Scorecard calls several APIs (GitHub, OSV, deps.dev,
-      # Sigstore, scorecard.dev) whose hosts are not worth pinning by hand.
+      # block: the endpoints are the ones Scorecard resolved in audit mode.
+      # GitHub (API, clone, tarball), OSV, deps.dev, the OpenSSF Best
+      # Practices badge and OSS-Fuzz build logs. Publishing results would add
+      # Sigstore and api.scorecard.dev. The image is pulled while the job is
+      # set up, before this step, and runs as a container, so only sudo is
+      # disabled.
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
-          egress-policy: audit
+          egress-policy: block
+          disable-sudo: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            codeload.github.com:443
+            api.osv.dev:443
+            api.deps.dev:443
+            www.bestpractices.dev:443
+            oss-fuzz-build-logs.storage.googleapis.com:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
