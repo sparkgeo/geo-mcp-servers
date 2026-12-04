@@ -6,12 +6,9 @@ name: README check
 # needs the gh CLI), so this stays fast and offline.
 
 on:
+  # No path filter on pull_request: this is a required status check on main,
+  # and a filtered-out required check never reports, blocking the PR.
   pull_request:
-    paths:
-      - servers.yaml
-      - health.json
-      - README.md
-      - scripts/generate_readme.py
   push:
     branches: [main]
     paths:
@@ -19,6 +16,9 @@ on:
       - health.json
       - README.md
       - scripts/generate_readme.py
+      - scripts/test_generate_readme.py
+      - .github/workflows/readme-check.yml
+      - .github/requirements/ci.txt
 
 permissions:
   contents: read
@@ -32,9 +32,22 @@ jobs:
     name: Verify README matches servers.yaml
     runs-on: ubuntu-latest
     steps:
+      # block, not audit: this job only needs GitHub (checkout, setup-python)
+      # and PyPI (the hash-locked ci.txt). Anything else is refused, so a
+      # compromised dependency cannot phone home. A new endpoint shows up as
+      # a blocked call in the harden-runner summary; add it here deliberately.
       - uses: step-security/harden-runner@b09bb98e06d4d774595224525879c09bc6e98c40  # v2.20.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -43,7 +56,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
+      - name: Self-check the generator's escaping
+        run: python scripts/test_generate_readme.py
       - name: Verify README matches servers.yaml
         run: |
           python scripts/generate_readme.py --check \
