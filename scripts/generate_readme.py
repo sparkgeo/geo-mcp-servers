@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "servers.yaml"
 README = ROOT / "README.md"
 HEALTH = ROOT / "health.json"
+LOCK = ROOT / "servers.lock.json"
 
 START = "<!-- AUTOGEN:START -->"
 END = "<!-- AUTOGEN:END -->"
@@ -48,6 +49,37 @@ def load_health() -> dict:
         except (ValueError, OSError):
             return {}
     return {}
+
+
+# Upstream scan result -> column label. Written into servers.lock.json by
+# verify.yml; only a committed (human-approved) lockfile reaches the README.
+SCAN_LABELS = {
+    "clean": "✅ clean",
+    "flagged": "⚠️ flagged",
+    "incomplete": "❔ partial",
+}
+
+
+def load_lock() -> dict:
+    """servers.lock.json is optional too; without scan results there is no Scan column."""
+    try:
+        return json.loads(LOCK.read_text()).get("entries") or {}
+    except (ValueError, OSError, AttributeError):
+        return {}
+
+
+def scan_summary(scans: dict[str, str]) -> str:
+    """One-line tally of scan results, or '' when nothing has been scanned."""
+    if not scans:
+        return ""
+    counts: dict[str, int] = {}
+    for r in scans.values():
+        counts[r] = counts.get(r, 0) + 1
+    parts = [f"{SCAN_LABELS[k]} {counts[k]}" for k in SCAN_LABELS if counts.get(k)]
+    return ("\n_Scan: the upstream source at the commit last approved in "
+            "[`servers.lock.json`](servers.lock.json), checked for high-severity issues by "
+            "skill-scanner and mcp-scanner (LLM-based). Partial means a scanner gave no "
+            f"full result. Advisory, not a guarantee: {' · '.join(parts)}._\n")
 
 
 ACCESS_LABELS = {
@@ -114,10 +146,16 @@ def health_summary(health: dict, servers: list[dict]) -> str:
             f"{' · '.join(parts)}._\n")
 
 
-def build_tables(data: dict, health: dict) -> str:
+def build_tables(data: dict, health: dict, lock: dict | None = None) -> str:
     categories: dict[str, str] = data.get("categories", {})
     servers: list[dict] = data.get("servers") or []
     hservers = health.get("servers") or {}
+    # Keyed like the drift job keys the lockfile. Unknown results are dropped.
+    scans = {}
+    for s in servers:
+        r = ((lock or {}).get(s.get("slug") or s.get("url", "")) or {}).get("scan") or {}
+        if r.get("result") in SCAN_LABELS:
+            scans[s.get("url", "")] = r["result"]
 
     by_cat: dict[str, list[dict]] = {key: [] for key in categories}
     for srv in servers:
@@ -128,6 +166,8 @@ def build_tables(data: dict, health: dict) -> str:
     lines = [f"**{total} servers tracked** across {sum(1 for v in by_cat.values() if v)} categories."]
     lines.append(health_summary(health, servers))
     lines.append(access_summary(servers))
+    if scans:
+        lines.append(scan_summary(scans))
 
     # Table of contents
     lines.append("### Categories\n")
@@ -139,6 +179,7 @@ def build_tables(data: dict, health: dict) -> str:
 
     show_health = bool(hservers)
     show_access = any(s.get("access") for s in servers)
+    show_scan = bool(scans)
     header = "| Server | Description | Lang / Deployment | By | Type |"
     sep = "| --- | --- | --- | --- | --- |"
     if show_access:
@@ -146,6 +187,9 @@ def build_tables(data: dict, health: dict) -> str:
         sep += " --- |"
     if show_health:
         header += " Health |"
+        sep += " --- |"
+    if show_scan:
+        header += " Scan |"
         sep += " --- |"
 
     for key, title in categories.items():
@@ -170,14 +214,16 @@ def build_tables(data: dict, health: dict) -> str:
             if show_health:
                 status = hservers.get(s.get("url", ""), {}).get("status")
                 row += f" {HEALTH_LABELS.get(status, '—')} |"
+            if show_scan:
+                row += f" {SCAN_LABELS.get(scans.get(s.get('url', '')), '—')} |"
             lines.append(row)
         lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render(data: dict, health: dict) -> str:
-    block = build_tables(data, health)
+def render(data: dict, health: dict, lock: dict | None = None) -> str:
+    block = build_tables(data, health, lock)
     if README.exists():
         text = README.read_text()
         if START in text and END in text:
@@ -197,7 +243,7 @@ def render(data: dict, health: dict) -> str:
 
 def main() -> int:
     data = yaml.safe_load(DATA.read_text()) or {}
-    new = render(data, load_health())
+    new = render(data, load_health(), load_lock())
     check = "--check" in sys.argv
     current = README.read_text() if README.exists() else ""
     if check:

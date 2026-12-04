@@ -1,6 +1,7 @@
 name: README check
 
-# Fails a PR (or push to main) when README.md is out of sync with servers.yaml —
+# Fails a PR (or push to main) when README.md is out of sync with servers.yaml
+# (or with the scan results in servers.lock.json) —
 # i.e. someone edited the catalog but didn't regenerate the tables. Uses the
 # committed health.json as-is; it does NOT run the network health check (that
 # needs the gh CLI), so this stays fast and offline.
@@ -14,6 +15,7 @@ on:
     paths:
       - servers.yaml
       - health.json
+      - servers.lock.json
       - README.md
       - scripts/generate_readme.py
       - scripts/test_generate_readme.py

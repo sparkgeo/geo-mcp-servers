@@ -444,6 +444,7 @@ jobs:
       full: ${{ steps.drift.outputs.full }}
       targets: ${{ steps.drift.outputs.targets }}
       body: ${{ steps.drift.outputs.body }}
+      lock: ${{ steps.drift.outputs.lock }}
     steps:
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
@@ -552,6 +553,11 @@ jobs:
 
               new[key] = {"url": row["url"], "state": state,
                           "checked": datetime.now(timezone.utc).isoformat()}
+              # A scan result stays only while the entry is at the commit it
+              # describes. The lockfile job adds this run's results.
+              old_scan = (old.get(key) or {}).get("scan")
+              if old_scan and old_scan.get("sha") == state.get("head_sha"):
+                  new[key]["scan"] = old_scan
 
               name = row.get("name", key)
 
@@ -568,7 +574,7 @@ jobs:
 
               prev = (old.get(key) or {}).get("state")
               if (full or prev is None) and state.get("head_sha") and state.get("full_name"):
-                  targets.append({"name": name, "full_name": state["full_name"],
+                  targets.append({"key": key, "name": name, "full_name": state["full_name"],
                                   "sha": state["head_sha"]})
               if prev is None:
                   continue
@@ -608,9 +614,7 @@ jobs:
                       changes.append(("HIGH", name, "hosted endpoint now redirects to another "
                                       f"host: {final_host(prev)} -> {final_host(state)}"))
 
-          lock_path.write_text(json.dumps(
-              {"generated": datetime.now(timezone.utc).isoformat(), "entries": new},
-              indent=2, sort_keys=True) + "\n")
+          new_lock = {"generated": datetime.now(timezone.utc).isoformat(), "entries": new}
 
           rank = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "INFO": 3}
           actionable = [c for c in changes if c[0] != "INFO"]
@@ -632,8 +636,9 @@ jobs:
                   "Each entry above changed since the last approved snapshot.\n"
                   "Re-check each one. Then download the `servers-lock` artifact from the\n"
                   "latest scheduled `verify` run (`gh run download <run-id> -n servers-lock`)\n"
-                  "and commit it as `servers.lock.json`. That moves the baseline; this issue\n"
-                  "can be closed once the next run is quiet.\n")
+                  "and commit it as `servers.lock.json`, then run\n"
+                  "`python scripts/generate_readme.py`: the README's Scan column comes from it.\n"
+                  "That moves the baseline; this issue can be closed once the next run is quiet.\n")
           eof = f"EOF_{uuid.uuid4().hex}"
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"actionable={len(actionable)}\n")
@@ -641,21 +646,20 @@ jobs:
               fh.write(f"full={str(full).lower()}\n")
               fh.write(f"targets={json.dumps(targets)}\n")
               fh.write(f"body<<{eof}\n{body}\n{eof}\n")
+              # One line of JSON; the lockfile job adds scan results and
+              # publishes it. About 50 KB, well under the 1 MB output limit.
+              fh.write(f"lock={json.dumps(new_lock, sort_keys=True)}\n")
 
           print(lines(changes) or "No changes detected.")
           PY
 
-      - name: Publish the refreshed lockfile
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        with:
-          name: servers-lock
-          path: servers.lock.json
-
   # ---------------------------------------------------------------------
   # Upstream scan: newly added entries daily, every entry weekly (see the
-  # drift step for which runs scan what). Advisory: a verdict on someone else's code is evidence for a
-  # reviewer, so this job never fails the run. Flagged repos become HIGH
-  # lines in the drift issue; full scanner output goes to the job summary.
+  # drift step for which runs scan what). Advisory: a verdict on someone
+  # else's code is evidence for a reviewer, so this job never fails the run.
+  # Flagged repos become HIGH lines in the drift issue; full scanner output
+  # goes to the job summary. Each repo's result (clean, flagged or
+  # incomplete) goes on its entry in the lockfile artifact.
   #
   # skill-scanner always runs (offline; only finds anything in repos that
   # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
@@ -685,6 +689,7 @@ jobs:
     outputs:
       flagged: ${{ steps.scan.outputs.flagged }}
       lines: ${{ steps.scan.outputs.lines }}
+      results: ${{ steps.scan.outputs.results }}
     steps:
       # The last host is the LLM provider (Anthropic, for the Claude model in
       # MCP_SCANNER_LLM_MODEL). Switching provider means changing it here, or
@@ -799,3 +804,45 @@ jobs:
           else
             echo "Drift unchanged; #$existing is still current."
           fi
+
+  # ---------------------------------------------------------------------
+  # The refreshed lockfile, with this run's scan results on the entries
+  # they describe. A human reviews it and commits it as servers.lock.json;
+  # the README's Scan column is generated from the committed copy, so it
+  # only ever shows results someone has approved.
+  #
+  # audit, not block: the artifact upload goes to GitHub-managed storage
+  # hosts that are not worth pinning by hand. The job holds no secret and
+  # only a read token, and handles nothing but the two jobs' JSON.
+  # ---------------------------------------------------------------------
+  lockfile:
+    name: Publish the refreshed lockfile
+    runs-on: ubuntu-latest
+    needs: [drift, upstream-scan]
+    # Runs when the scan was skipped or failed: the drift snapshot alone is
+    # still the next baseline.
+    if: always() && needs.drift.result == 'success'
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Add this run's scan results
+        env:
+          LOCK: ${{ needs.drift.outputs.lock }}
+          RESULTS: ${{ needs.upstream-scan.outputs.results }}
+        run: |
+          printf '%s\n' "$LOCK" > servers.lock.json
+          printf '%s\n' "$RESULTS" > "$RUNNER_TEMP/scan-results.json"
+          python3 scripts/scan_upstream.py record "$RUNNER_TEMP/scan-results.json" servers.lock.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: servers-lock
+          path: servers.lock.json

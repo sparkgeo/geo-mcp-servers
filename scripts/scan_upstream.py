@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Scan upstream source that changed since the approved snapshot. Advisory.
+"""Scan the upstream source of catalog entries. Advisory.
 
     python scripts/scan_upstream.py scan TARGETS_JSON
     python scripts/scan_upstream.py merge LINES_MD BODY_MD
+    python scripts/scan_upstream.py record RESULTS_JSON LOCK_JSON
 
 Run by verify.yml. `scan` runs in the upstream-scan job: TARGETS_JSON lists
-catalog repos whose default branch moved since servers.lock.json ({name,
-full_name, sha}). For each, fetch that exact commit and run:
+the catalog repos the drift job picked ({key, name, full_name, sha}): new
+entries daily, every entry weekly. For each, fetch that exact commit and run:
 
   skill-scanner scan-all --recursive   offline; covers repos that ship agent
                                        skills (most MCP servers have none, and
@@ -16,6 +17,12 @@ full_name, sha}). For each, fetch that exact commit and run:
 
 Flagged repos become HIGH lines in the `lines` step output. `merge` runs in
 the report job and puts them at the top of BODY_MD, the drift issue body.
+
+Every scanned repo also gets a result in the `results` step output: clean,
+flagged, or incomplete (a scanner gave no readable result, or mcp-scanner
+did not run). `record` runs in the lockfile job and stores each result on
+its lockfile entry, if the entry is still at the scanned commit. The README
+shows it from there once the lockfile is committed.
 Scanner output is written only to the job summary, never to the issue: it
 quotes upstream code, which is attacker-controlled text.
 
@@ -31,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 # shortcut: caps LLM cost per run; the rest wait for the next refresh. A full
@@ -43,6 +51,7 @@ UNSAFE = re.compile(r"Unsafe items:\s*(\d+)")
 SEVERE = re.compile(r"^\s*(Critical|High):\s*(\d+)\s*$", re.M)
 NO_SKILLS = "No skills found to scan"
 NO_MATCH = "No results match the specified filters"
+RESULTS = ("clean", "flagged", "incomplete")
 LLM_FAILED = "alignment check failed"  # mcp-scanner's log line when one LLM check fails
 
 
@@ -98,14 +107,16 @@ def mcp_hits(out: str) -> tuple[int | None, int]:
     return (0 if NO_MATCH in out else None), failed
 
 
-def scan(t: dict, src: Path) -> list[str]:
-    """Return the scanners that flagged this commit. Scanner errors only warn:
-    they say nothing about the upstream code."""
-    flagged = []
+def scan(t: dict, src: Path) -> tuple[list[str], bool]:
+    """Return the scanners that flagged this commit, and whether every scanner
+    gave a full result. Scanner errors only warn: they say nothing about the
+    upstream code, but they do mean it was not fully checked."""
+    flagged, complete = [], True
     _, out = run(["skill-scanner", "scan-all", str(src), "--recursive", "--format", "summary"])
     report(t, "skill-scanner", out)
     hits = skill_hits(out)
     if hits is None:
+        complete = False
         print(f"::warning::{t['full_name']}: skill-scanner gave no readable result")
     elif hits:
         flagged.append(f"skill-scanner: {hits} critical/high")
@@ -116,14 +127,33 @@ def scan(t: dict, src: Path) -> list[str]:
         report(t, "mcp-scanner behavioral", out)
         unsafe, failed = mcp_hits(out)
         if unsafe is None or rc != 0:
+            complete = False
             print(f"::warning::{t['full_name']}: mcp-scanner gave no readable result (exit {rc})")
         else:
             if failed:
+                complete = False
                 print(f"::warning::{t['full_name']}: {failed} mcp-scanner LLM check(s) failed; "
                       f"the result covers only the checks that ran")
             if unsafe:
                 flagged.append(f"mcp-scanner: {unsafe} high")
-    return flagged
+    else:
+        complete = False  # only the offline skill scan ran
+    return flagged, complete
+
+
+def verdict(flagged: list[str], complete: bool) -> str:
+    return "flagged" if flagged else "clean" if complete else "incomplete"
+
+
+def record(results: list[dict], lock: dict) -> None:
+    """Store each scan result on its lockfile entry, keyed like the drift job
+    keys entries. A result for a commit the entry is no longer at is dropped."""
+    entries = lock.get("entries", {})
+    for r in results:
+        e = entries.get(r.get("key"))
+        if (e and (e.get("state") or {}).get("head_sha") == r.get("sha")
+                and r.get("result") in RESULTS):
+            e["scan"] = {"sha": r["sha"], "result": r["result"], "scanned": r["scanned"]}
 
 
 def report(t: dict, scanner: str, out: str) -> None:
@@ -148,7 +178,8 @@ def scan_all(targets_path: str) -> int:
     targets = json.loads(Path(targets_path).read_text())
     if len(targets) > MAX_REPOS:
         print(f"::notice::{len(targets)} upstream repos changed; scanning the first {MAX_REPOS}")
-    lines = []
+    lines, results = [], []
+    today = datetime.now(timezone.utc).date().isoformat()
     with tempfile.TemporaryDirectory() as tmp:
         for i, t in enumerate(targets[:MAX_REPOS]):
             if not valid(t):
@@ -160,8 +191,12 @@ def scan_all(targets_path: str) -> int:
                 fetch(t, src)
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
                 print(f"::warning::{t['full_name']}: fetch failed: {exc}")
+                results.append({"key": t.get("key"), "sha": t["sha"], "result": "incomplete",
+                                "scanned": today})
                 continue
-            hits = scan(t, src)
+            hits, complete = scan(t, src)
+            results.append({"key": t.get("key"), "sha": t["sha"],
+                            "result": verdict(hits, complete), "scanned": today})
             if hits:
                 lines.append(f"- **HIGH** — {t['name']}: upstream scan flagged commit "
                              f"`{t['sha'][:12]}` ({', '.join(hits)}). Advisory; "
@@ -169,6 +204,7 @@ def scan_all(targets_path: str) -> int:
     eof = f"EOF_{uuid.uuid4().hex}"
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as fh:
         fh.write(f"flagged={len(lines)}\n")
+        fh.write(f"results={json.dumps(results)}\n")
         fh.write(f"lines<<{eof}\n" + "".join(f"{x}\n" for x in lines) + f"{eof}\n")
     print(f"{len(lines)} upstream repo(s) flagged")
     return 0
@@ -181,6 +217,13 @@ def main(argv: list[str]) -> int:
         lines = [x for x in Path(argv[1]).read_text(encoding="utf-8").splitlines() if x.strip()]
         if lines:
             add_to_body(Path(argv[2]), lines)
+        return 0
+    if argv[:1] == ["record"] and len(argv) == 3:
+        text = Path(argv[1]).read_text(encoding="utf-8").strip()
+        lock_path = Path(argv[2])
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        record(json.loads(text) if text else [], lock)
+        lock_path.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         return 0
     sys.exit(__doc__)
 

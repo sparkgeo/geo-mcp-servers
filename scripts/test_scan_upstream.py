@@ -3,6 +3,7 @@
 
 Plain asserts, no network. Run in CI by verify.yml (self-scan job).
 """
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -61,5 +62,32 @@ assert s.mcp_hits("Items matching filters: 2\nSafe items: 0\nUnsafe items: 2\n")
 FAILED = "x - ERROR - alignment check failed function=a\n" * 3 + CLEAN.replace("7", "0")
 assert s.mcp_hits(FAILED) == (0, 3)
 assert s.mcp_hits("Traceback (most recent call last): boom") == (None, 0)
+
+# Verdicts: a flag wins; otherwise clean only if every scanner gave a result.
+assert s.verdict(["mcp-scanner: 1 high"], False) == "flagged"
+assert s.verdict([], True) == "clean"
+assert s.verdict([], False) == "incomplete"
+
+# record: a result lands on its entry only while the entry is at the scanned
+# commit; a stale or malformed result is dropped, and other entries keep theirs.
+OTHER = "b" * 40
+lock = {"entries": {
+    "u1": {"state": {"head_sha": SHA}},
+    "u2": {"state": {"head_sha": OTHER}},
+    "u3": {"state": {"head_sha": SHA}, "scan": {"sha": SHA, "result": "clean", "scanned": "2026-01-01"}},
+}}
+s.record([{"key": "u1", "sha": SHA, "result": "clean", "scanned": "2026-12-06"},
+          {"key": "u2", "sha": SHA, "result": "clean", "scanned": "2026-12-06"},
+          {"key": "u3", "sha": SHA, "result": "<b>", "scanned": "2026-12-06"},
+          {"key": "nope", "sha": SHA, "result": "clean", "scanned": "2026-12-06"}], lock)
+e = lock["entries"]
+assert e["u1"]["scan"] == {"sha": SHA, "result": "clean", "scanned": "2026-12-06"}, e["u1"]
+assert "scan" not in e["u2"] and e["u3"]["scan"]["scanned"] == "2026-01-01", e
+with tempfile.TemporaryDirectory() as d:
+    lp, rp = Path(d) / "lock.json", Path(d) / "r.json"
+    lp.write_text(json.dumps({"entries": {"u1": {"state": {"head_sha": SHA}}}}))
+    rp.write_text("\n")  # scan job skipped: empty output
+    assert s.main(["record", str(rp), str(lp)]) == 0
+    assert "scan" not in json.loads(lp.read_text())["entries"]["u1"]
 
 print("scan_upstream self-check passed")

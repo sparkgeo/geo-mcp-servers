@@ -40,4 +40,14 @@ assert "\\<img src=x\\> \\[click\\](https://evil.example) \\| cell" in out, out
 # Ordinary entries are unchanged.
 assert "| [qgis_mcp](https://github.com/a/b) | plain text |" in render(name="qgis_mcp", description="plain text")
 
+# Scan column: shown only once some entry has a scan result, and only fixed
+# labels reach the table, whatever text the lockfile holds.
+assert "Scan |" not in render()
+row = {"name": "n", "url": "https://github.com/a/b", "description": "d", "category": "c"}
+lock = {"https://github.com/a/b": {"scan": {"result": "clean"}}}
+out = g.build_tables({"categories": CATS, "servers": [row]}, {}, lock)
+assert out.count("| Scan |") == 1 and "| ✅ clean |" in out and "✅ clean 1" in out, out
+lock["https://github.com/a/b"]["scan"]["result"] = "<img src=x>"
+assert "Scan |" not in g.build_tables({"categories": CATS, "servers": [row]}, {}, lock)
+
 print("generate_readme self-check passed")
