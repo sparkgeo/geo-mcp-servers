@@ -1,0 +1,6 @@
+# CI-only Python deps for verify.yml and readme-check.yml. Locked with hashes in ci.txt.
+# Regenerate: pip-compile --generate-hashes --allow-unsafe --strip-extras ci.in  (Python 3.12)
+httpx
+jsonschema
+pyyaml
+rfc3987

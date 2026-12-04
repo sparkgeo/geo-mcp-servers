@@ -1,0 +1,38 @@
+# Keeps the SHA-pinned actions and the hash-locked CI requirements current.
+#
+# Pins without updates go stale and keep known-vulnerable versions forever;
+# updates without pins let a compromised release in the moment it ships. This
+# file supplies the updates. The cooldown makes a new release wait a week
+# before Dependabot proposes it, which is usually long enough for a malicious
+# release to be caught and yanked. Security updates are not delayed.
+#
+# github-actions: Dependabot bumps the commit SHA and the `# vX.Y.Z` comment
+# together. The sparkgeo/github-actions refs track `main`, not a tag, so they
+# are bumped by hand.
+#
+# pip: /.github/requirements holds pip-compile .in/.txt pairs; Dependabot
+# recompiles the hashed .txt. / is requirements.txt for local use.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /.github/requirements
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]

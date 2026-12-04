@@ -33,6 +33,7 @@ on:
       - "skill/**"
       - "scripts/**"
       - ".github/workflows/**"
+      - ".github/requirements/**"
   push:
     branches: [main]
   schedule:
@@ -125,10 +126,16 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
+      # Every pip install in this repo's CI comes from a hash-locked file
+      # under .github/requirements/, built with pip-compile and bumped by
+      # Dependabot. --require-hashes refuses anything unlocked, so a new
+      # release or a typosquatted name cannot slip in. --only-binary keeps
+      # sdist build steps, whose build deps are not hash-checked, out of it.
+      # The old install line here named cisco-skill-scanner, which is not on
+      # PyPI (the real name is cisco-ai-skill-scanner), so it always fell
+      # back to git HEAD, and anyone could have registered that name.
       - name: Install scanners
-        run: |
-          pip install --quiet cisco-skill-scanner || \
-            pip install --quiet git+https://github.com/cisco-ai-defense/skill-scanner.git
+        run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt'
 
       - name: Scan skill/
         run: |
@@ -149,9 +156,7 @@ jobs:
       # cost of running both on one small directory is seconds.
       - name: Cross-check with SkillSpector
         continue-on-error: true
-        run: |
-          pip install --quiet git+https://github.com/NVIDIA/SkillSpector.git
-          skillspector scan ./skill/ --no-llm --format terminal
+        run: skillspector scan ./skill/ --no-llm --format terminal
 
       # Belt and braces for the thing scanners are worst at: text that
       # renders as nothing but reads as an instruction. Covers servers.yaml
@@ -159,7 +164,6 @@ jobs:
       # from outside contributors.
       - name: Reject hidden or instruction-like text in skill/ and servers.yaml
         run: |
-          pip install --quiet -r requirements.txt
           python scripts/test_check_text.py
           python scripts/check_text.py
 
@@ -191,7 +195,7 @@ jobs:
 
       # rfc3987: without it jsonschema has no `uri` format checker and skips
       # `format: uri` silently, so any string starting https:// would pass.
-      - run: pip install --quiet pyyaml jsonschema rfc3987
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
       - name: Check schema, categories, and uniqueness
         run: |
@@ -275,7 +279,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - run: pip install --quiet pyyaml httpx
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
       - name: Extract added and changed entries
         id: diff
@@ -375,26 +379,13 @@ jobs:
           sys.exit(1 if fail else 0)
           PY
 
-      - name: Scan changed source repos
-        if: steps.diff.outputs.count != '0'
-        continue-on-error: true   # advisory on PRs; see the note below
-        run: |
-          pip install --quiet cisco-mcp-scanner cisco-skill-scanner || true
-          python - <<'PY'
-          import json, subprocess
-          from urllib.parse import urlparse
-
-          for r in json.load(open("/tmp/changed.json")):
-              if (urlparse(r["url"]).hostname or "") not in ("github.com", "www.github.com"):
-                  print(f"::notice::{r.get('name')}: hosted endpoint, no source to scan")
-                  continue
-              print(f"--- {r.get('name')} ---")
-              subprocess.run(["mcp-scanner", "scan", r["url"], "--format", "terminal"])
-          PY
-          # continue-on-error is deliberate. A scanner verdict on someone
-          # else's repo is evidence for a reviewer, not a merge gate. Gating
-          # on it means a false positive from an upstream rule change blocks
-          # unrelated PRs, and the fix is out of your hands.
+      # There is no upstream source scan here yet. The step that used to sit
+      # here never ran a scanner: it installed cisco-mcp-scanner, a name not
+      # on PyPI, behind `|| true`, then called `mcp-scanner scan <url>`, a
+      # command that does not exist. mcp-scanner scans live servers, config
+      # files, or local source via `supplychain`, which needs an LLM key.
+      # Any replacement should stay advisory: a scanner verdict on someone
+      # else's repo is evidence for a reviewer, not a merge gate.
 
   # ---------------------------------------------------------------------
   # 4. Drift.
@@ -433,7 +424,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - run: pip install --quiet pyyaml httpx
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
       - name: Resolve every entry and diff against the lockfile
         id: drift
