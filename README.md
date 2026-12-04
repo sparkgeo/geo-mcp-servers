@@ -18,11 +18,11 @@ The tables below are **generated** from [`servers.yaml`](servers.yaml) — the s
 
 ## About this list
 
-A listing means a server exists, can be verified, and does geospatial work. It is not an endorsement. We do not audit servers' code, security or data accuracy, or their operators' terms and practices, and we are not responsible for their content or behaviour. MCP servers can run code on your machine and see what you send them, and hosted servers send your queries to their operator. Review a server before you use it. To report a problem with an entry, [open an issue](../../issues).
+A listing means a server exists, can be verified, and does geospatial work. It is not an endorsement or a recommendation: we do not recommend any server. We do not audit servers' code, security or data accuracy, or their operators' terms and practices, and we are not responsible for their content or behaviour. Our automated checks exist to keep the list accurate, not to assess servers. MCP servers can run code on your machine and see what you send them, and hosted servers send your queries to their operator. Review a server before you use it. To report a problem with an entry, [open an issue](../../issues).
 
 ## Use it as a Claude skill
 
-This repo ships a [Claude Code](https://claude.com/claude-code) skill in [`skill/`](skill/) that searches/recommends servers from the catalog and adds new ones. Install it by symlinking into your skills directory (the skill resolves the repo location from this symlink — no hard-coded paths):
+This repo ships a [Claude Code](https://claude.com/claude-code) skill in [`skill/`](skill/) that searches and lists servers from the catalog and adds new ones. Install it by symlinking into your skills directory (the skill resolves the repo location from this symlink — no hard-coded paths):
 
 ```bash
 git clone https://github.com/sparkgeo/geo-mcp-servers.git
