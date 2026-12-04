@@ -1,10 +1,23 @@
-# Every change needs a review from one of the catalog's owners.
+# Paths that can run code on someone's machine, or decide what CI trusts,
+# need a review from one of the catalog's owners.
 #
-# The whole repo is listed, not chosen paths: servers.yaml and
-# servers.lock.json decide what consumers are told to trust, and the
-# workflows, scripts and skill/ decide how that is checked and served.
-# Nothing here is low-risk enough to merge unreviewed.
+# Skill users link this repo into their Claude setup. The skill has their
+# agent install requirements.txt and run scripts/, and SKILL.md becomes
+# part of their agent's instructions, so a change to main in these paths
+# reaches users on their next `git pull`. The workflows, the schema and
+# the lockfile decide what CI checks and which upstream commits are
+# approved.
 #
-# Branch protection on main requires code-owner review, so a PR by one
-# owner needs the other's approval.
-* @willcadell @ms280690
+# Catalog data (servers.yaml, README.md, health.json, ANALYSIS.md,
+# CONTRIBUTING.md) is not listed: it cannot run code, CI checks its risky
+# parts (schema, provenance, link and hidden-text injection), and it changes
+# often. It needs CI plus one maintainer.
+#
+# Branch protection on main requires code-owner review, with no approval
+# required on other paths.
+/.github/              @willcadell @ms280690
+/scripts/              @willcadell @ms280690
+/skill/                @willcadell @ms280690
+/requirements.txt      @willcadell @ms280690
+/servers.schema.json   @willcadell @ms280690
+/servers.lock.json     @willcadell @ms280690
