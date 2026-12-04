@@ -1,0 +1,10 @@
+# Every change needs a review from one of the catalog's owners.
+#
+# The whole repo is listed, not chosen paths: servers.yaml and
+# servers.lock.json decide what consumers are told to trust, and the
+# workflows, scripts and skill/ decide how that is checked and served.
+# Nothing here is low-risk enough to merge unreviewed.
+#
+# Branch protection on main requires code-owner review, so a PR by one
+# owner needs the other's approval.
+* @willcadell @ms280690
