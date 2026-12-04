@@ -710,10 +710,15 @@ jobs:
           GIT_TERMINAL_PROMPT: "0"
         run: |
           printf '%s' "$TARGETS" > "$RUNNER_TEMP/scan-targets.json"
-          pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt
+          # One lock or the other, never both: mcp-scanner.txt is scanners.txt
+          # plus mcp-scanner, resolved together. Installing the two separately
+          # let mcp-scanner's pins replace skill-scanner's.
           if [ -n "$MCP_SCANNER_LLM_API_KEY" ]; then
-            pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/mcp-scanner.txt
+            lock=.github/requirements/mcp-scanner.txt
+          else
+            lock=.github/requirements/scanners.txt
           fi
+          pip install --quiet --require-hashes --only-binary :all: -r "$lock"
           python scripts/scan_upstream.py scan "$RUNNER_TEMP/scan-targets.json"
 
   # ---------------------------------------------------------------------
