@@ -6,15 +6,9 @@ name: README check
 # needs the gh CLI), so this stays fast and offline.
 
 on:
+  # No path filter on pull_request: this is a required status check on main,
+  # and a filtered-out required check never reports, blocking the PR.
   pull_request:
-    paths:
-      - servers.yaml
-      - health.json
-      - README.md
-      - scripts/generate_readme.py
-      - scripts/test_generate_readme.py
-      - .github/workflows/readme-check.yml
-      - .github/requirements/ci.txt
   push:
     branches: [main]
     paths:
