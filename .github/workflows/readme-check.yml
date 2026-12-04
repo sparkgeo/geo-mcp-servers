@@ -32,9 +32,22 @@ jobs:
     name: Verify README matches servers.yaml
     runs-on: ubuntu-latest
     steps:
+      # block, not audit: this job only needs GitHub (checkout, setup-python)
+      # and PyPI (the hash-locked ci.txt). Anything else is refused, so a
+      # compromised dependency cannot phone home. A new endpoint shows up as
+      # a blocked call in the harden-runner summary; add it here deliberately.
       - uses: step-security/harden-runner@b09bb98e06d4d774595224525879c09bc6e98c40  # v2.20.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
