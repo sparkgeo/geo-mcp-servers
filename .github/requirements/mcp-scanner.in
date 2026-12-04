@@ -1,4 +1,9 @@
-# mcp-scanner for the drift job's upstream scan. Installed only when the
-# MCP_SCANNER_LLM_API_KEY secret is set (its source scan needs an LLM).
+# mcp-scanner for the upstream scan, locked together with scanners.in so the
+# two install into one environment without pip replacing each other's pins.
+# Installed instead of scanners.txt when the MCP_SCANNER_LLM_API_KEY secret
+# is set (mcp-scanner's source scan needs an LLM).
 # Regenerate: pip-compile --generate-hashes --allow-unsafe --strip-extras mcp-scanner.in  (Python 3.12)
+-r scanners.in
+# Same versions as scanners.txt for everything the two share.
+-c scanners.txt
 cisco-ai-mcp-scanner
