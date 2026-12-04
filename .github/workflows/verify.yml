@@ -214,7 +214,9 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - run: pip install --quiet pyyaml jsonschema
+      # rfc3987: without it jsonschema has no `uri` format checker and skips
+      # `format: uri` silently, so any string starting https:// would pass.
+      - run: pip install --quiet pyyaml jsonschema rfc3987
 
       - name: Check schema, categories, and uniqueness
         run: |
@@ -227,6 +229,15 @@ jobs:
           # strings the schema's `format: date` is written against.
           data = json.loads(json.dumps(yaml.safe_load(open("servers.yaml")), default=str))
           schema = json.load(open("servers.schema.json"))
+
+          # Canary. If the uri checker goes missing or the url pattern is
+          # loosened, this fails loudly instead of letting every url through.
+          assert "uri" in FormatChecker().checkers, "uri format checker missing: install rfc3987"
+          url_schema = schema["$defs"]["server"]["properties"]["url"]
+          for fc in (None, FormatChecker()):  # pattern alone, then pattern + format
+              probe = Draft202012Validator(url_schema, format_checker=fc)
+              assert not probe.is_valid("https://github.com/a/b)[x](https://evil.example"), \
+                  "url schema accepts a Markdown link breakout"
 
           errors = sorted(
               Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(data),
