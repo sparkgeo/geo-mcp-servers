@@ -73,7 +73,20 @@ def access_summary(servers: list[dict]) -> str:
 
 
 def esc(text: str) -> str:
-    return str(text).replace("|", "\\|").replace("\n", " ").strip()
+    """Make catalog text inert in a Markdown table cell: no row breaks, links or HTML."""
+    s = re.sub(r"([\\\[\]<>])", r"\\\1", str(text).replace("\n", " ").strip())
+    return s.replace("|", "\\|")
+
+
+# Characters that could close the [name](url) link or the table row. Mirrors the
+# url pattern in servers.schema.json, so a local run that skips CI is held to it too.
+UNSAFE_URL = re.compile(r"[\s()\[\]<>{}\"'`|\\]")
+
+
+def safe_url(url: str) -> str:
+    if not url.startswith("https://") or UNSAFE_URL.search(url):
+        sys.exit(f"Refusing to render unsafe url {url!r}: see the url pattern in servers.schema.json")
+    return url
 
 
 def slug(title: str) -> str:
@@ -143,7 +156,7 @@ def build_tables(data: dict, health: dict) -> str:
         lines.append(header)
         lines.append(sep)
         for s in rows:
-            name = f"[{esc(s.get('name', '?'))}]({s['url']})" if s.get("url") else esc(s.get("name", "?"))
+            name = f"[{esc(s.get('name', '?'))}]({safe_url(s['url'])})" if s.get("url") else esc(s.get("name", "?"))
             desc = esc(s.get("description", ""))
             # Language and deployment share a column, stacked: "Python<br>local".
             lang = "<br>".join(p for p in (esc(s.get("language", "")), esc(s.get("deployment", ""))) if p) or "—"

@@ -36,10 +36,10 @@
         "name": { "type": "string", "minLength": 1, "maxLength": 80 },
 
         "url": {
-          "description": "Canonical source URL, preferring the GitHub repo. HTTPS only — the catalog should never send a reader to a plaintext endpoint.",
+          "description": "Canonical source URL, preferring the GitHub repo. HTTPS only — the catalog should never send a reader to a plaintext endpoint. The pattern also rejects whitespace, quotes, brackets, parentheses, angle brackets, braces, backslash, backtick and pipe: generate_readme.py writes the URL into a Markdown link inside a table row, and any of those could close the link and inject another. Percent-encode them if a real URL needs one. `format: uri` is only enforced when the rfc3987 package is installed, so the pattern is the check that always runs.",
           "type": "string",
           "format": "uri",
-          "pattern": "^https://"
+          "pattern": "^https://[^\\s()\\[\\]<>{}\"'`|\\\\]+$"
         },
 
         "description": { "type": "string", "minLength": 10, "maxLength": 250 },

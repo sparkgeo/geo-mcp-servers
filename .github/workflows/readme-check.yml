@@ -12,6 +12,8 @@ on:
       - health.json
       - README.md
       - scripts/generate_readme.py
+      - scripts/test_generate_readme.py
+      - .github/workflows/readme-check.yml
   push:
     branches: [main]
     paths:
@@ -19,6 +21,8 @@ on:
       - health.json
       - README.md
       - scripts/generate_readme.py
+      - scripts/test_generate_readme.py
+      - .github/workflows/readme-check.yml
 
 permissions:
   contents: read
@@ -44,6 +48,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Self-check the generator's escaping
+        run: python scripts/test_generate_readme.py
       - name: Verify README matches servers.yaml
         run: |
           python scripts/generate_readme.py --check \
