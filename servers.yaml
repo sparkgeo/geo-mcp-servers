@@ -153,19 +153,20 @@ servers:
     deployment: local
     tags: [qgis]
     added: 2026-08-02
-  - name: QgisStreamMCP
+  - name: QgisRemoteMCP
     access: open
-    url: https://github.com/nic01asFr/QgisStreamMCP
-    description: Full QGIS Desktop in Docker via noVNC — 1000+ Processing algorithms (Native/GDAL/GRASS/SAGA)
+    url: https://github.com/nic01asFr/QgisRemoteMCP
+    description: Full QGIS Desktop in Docker via noVNC — 1000+ Processing algorithms (Native/GDAL/GRASS/SAGA), served over streamable HTTP
     category: desktop_gis
     author: nic01asFr
     language: Python
-    deployment: local
+    deployment: self-hosted
+    note: Formerly QgisStreamMCP (renamed 2026). Runs with docker compose; MCP endpoint at localhost:8100/mcp. Multi-user mode is beta.
     tags: [qgis, docker, grass, saga]
     added: 2026-08-02
   - name: QGIS2OllamaMCP
     access: open
-    url: https://github.com/anitagraser/qgis_mcp
+    url: https://github.com/anitagraser/QGIS2OllamaMCP
     description: Lets LLMs (via Ollama) drive QGIS Desktop
     category: desktop_gis
     author: Anita Graser
@@ -966,12 +967,13 @@ servers:
     added: 2026-08-05
   - name: NOAA-TidesAndCurrents-MCP
     access: open
-    url: https://github.com/RyanCardin15/NOAA-TidesAndCurrents-MCP
-    description: NOAA Data/Metadata/Derived-Products APIs for tides and currents
+    url: https://github.com/RyanCardin15/Perigee-Tides
+    description: NOAA CO-OPS tides and currents — water levels, tide and current predictions, met data, datums, sea level trends, high tide flooding, sun and moon
     category: weather
     author: RyanCardin15
     language: TypeScript
-    deployment: local
+    deployment: local+hosted
+    note: Repo renamed from NOAA-TidesAndCurrents-MCP. Public endpoint https://perigeetides.com/mcp, run by the author (Cardin Labs); local via npx @ryancardin/noaa-tides-currents-mcp-server. No API key.
     tags: [noaa, tides, currents]
     added: 2026-08-05
 
