@@ -424,15 +424,18 @@ jobs:
     name: Detect catalog drift
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    # The upstream scan's LLM key lives in this environment, which only main
-    # may use, so no other branch or workflow can read it. deployment: false
-    # reads the environment's secrets without recording a deployment per run.
-    environment:
-      name: upstream-scan
-      deployment: false
+    # This job requests every hosted endpoint in the catalog, on domains the
+    # catalog does not control, so its egress cannot be pinned to a list and
+    # stays in audit mode. It therefore holds no secret and cannot write
+    # issues: the LLM key is in the upstream-scan job and the issue is written
+    # by the report job, both in block mode.
     permissions:
       contents: read
-      issues: write            # the only way drift reaches a human
+    outputs:
+      actionable: ${{ steps.drift.outputs.actionable }}
+      scan_targets: ${{ steps.drift.outputs.scan_targets }}
+      targets: ${{ steps.drift.outputs.targets }}
+      body: ${{ steps.drift.outputs.body }}
     steps:
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
@@ -454,7 +457,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python - <<'PY'
-          import json, os, pathlib, yaml, httpx
+          import json, os, pathlib, uuid, yaml, httpx
           from datetime import datetime, timezone
           from urllib.parse import urlparse
 
@@ -605,44 +608,96 @@ jobs:
           # run to run (no dates, no INFO commit churn), so the issue step can
           # tell a new problem from the same one reported again.
           #
-          # Written to a file, never to a step output that gets interpolated
-          # into a shell command. Every name in it comes from servers.yaml
-          # or from an upstream repo's full_name, so it is attacker-influenced
-          # text, and an expression interpolation would splice it into `run:`.
-          with open("drift-body.md", "w") as fh:
-              fh.write((lines(actionable) or "No changes.") + "\n\n"
-                       "Each entry above changed since the last approved snapshot.\n"
-                       "Re-check each one. Then download the `servers-lock` artifact from the\n"
-                       "latest scheduled `verify` run (`gh run download <run-id> -n servers-lock`)\n"
-                       "and commit it as `servers.lock.json`. That moves the baseline; this issue\n"
-                       "can be closed once the next run is quiet.\n")
-
-          with open("scan-targets.json", "w") as fh:
-              json.dump(targets, fh)
-
+          # Passed on as job outputs. Every name in the body comes from
+          # servers.yaml or from an upstream repo's full_name, so it is
+          # attacker-influenced text: later jobs read these outputs through
+          # env and never interpolate them into `run:`. The random delimiter
+          # keeps that text from ending the multiline output early.
+          body = ((lines(actionable) or "No changes.") + "\n\n"
+                  "Each entry above changed since the last approved snapshot.\n"
+                  "Re-check each one. Then download the `servers-lock` artifact from the\n"
+                  "latest scheduled `verify` run (`gh run download <run-id> -n servers-lock`)\n"
+                  "and commit it as `servers.lock.json`. That moves the baseline; this issue\n"
+                  "can be closed once the next run is quiet.\n")
+          eof = f"EOF_{uuid.uuid4().hex}"
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"actionable={len(actionable)}\n")
               fh.write(f"scan_targets={len(targets)}\n")
+              fh.write(f"targets={json.dumps(targets)}\n")
+              fh.write(f"body<<{eof}\n{body}\n{eof}\n")
 
           print(lines(changes) or "No changes detected.")
           PY
 
-      # Scan the new code in upstream repos that moved since the approved
-      # snapshot. Advisory: a verdict on someone else's code is evidence for a
-      # reviewer, so this never fails the job. Flagged repos are added to the
-      # drift issue as HIGH lines; full scanner output goes to the job summary.
-      #
-      # skill-scanner always runs (offline; only finds anything in repos that
-      # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
-      # it runs only when the MCP_SCANNER_LLM_API_KEY secret is set, with the
-      # model in the MCP_SCANNER_LLM_MODEL variable (any LiteLLM model name)
-      # and MCP_SCANNER_LLM_BASE_URL if the provider needs one. No GitHub
-      # token is passed to this step, and upstream code is never executed.
+      - name: Publish the refreshed lockfile
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: servers-lock
+          path: servers.lock.json
+
+  # ---------------------------------------------------------------------
+  # Upstream scan: the new code in repos that moved since the approved
+  # snapshot. Advisory: a verdict on someone else's code is evidence for a
+  # reviewer, so this job never fails the run. Flagged repos become HIGH
+  # lines in the drift issue; full scanner output goes to the job summary.
+  #
+  # skill-scanner always runs (offline; only finds anything in repos that
+  # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
+  # it runs only when the MCP_SCANNER_LLM_API_KEY secret is set, with the
+  # model in the MCP_SCANNER_LLM_MODEL variable (any LiteLLM model name)
+  # and MCP_SCANNER_LLM_BASE_URL if the provider needs one.
+  #
+  # This is the only job that holds the LLM key, and it handles
+  # attacker-controlled upstream code, so it runs in block mode: egress is
+  # limited to GitHub, PyPI and the LLM API. It has no GitHub write access.
+  # Upstream code is never executed.
+  # ---------------------------------------------------------------------
+  upstream-scan:
+    name: Scan changed upstream source
+    runs-on: ubuntu-latest
+    needs: drift
+    if: needs.drift.outputs.scan_targets != '0'
+    continue-on-error: true
+    # The key lives in this environment, which only main may use, so no
+    # other branch or workflow can read it. deployment: false reads the
+    # environment's secrets without recording a deployment per run.
+    environment:
+      name: upstream-scan
+      deployment: false
+    permissions:
+      contents: read
+    outputs:
+      flagged: ${{ steps.scan.outputs.flagged }}
+      lines: ${{ steps.scan.outputs.lines }}
+    steps:
+      # A provider other than Gemini needs its API host added here, or its
+      # calls are blocked and every repo shows a scanner warning.
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+        with:
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
+            generativelanguage.googleapis.com:443
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
       - name: Scan changed upstream source (advisory)
         id: scan
-        if: steps.drift.outputs.scan_targets != '0'
-        continue-on-error: true
         env:
+          TARGETS: ${{ needs.drift.outputs.targets }}
           MCP_SCANNER_LLM_API_KEY: ${{ secrets.MCP_SCANNER_LLM_API_KEY }}
           MCP_SCANNER_LLM_MODEL: ${{ vars.MCP_SCANNER_LLM_MODEL }}
           MCP_SCANNER_LLM_BASE_URL: ${{ vars.MCP_SCANNER_LLM_BASE_URL }}
@@ -654,38 +709,67 @@ jobs:
           GIT_LFS_SKIP_SMUDGE: "1"
           GIT_TERMINAL_PROMPT: "0"
         run: |
+          printf '%s' "$TARGETS" > "$RUNNER_TEMP/scan-targets.json"
           pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt
           if [ -n "$MCP_SCANNER_LLM_API_KEY" ]; then
             pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/mcp-scanner.txt
           fi
-          python scripts/scan_upstream.py scan-targets.json drift-body.md
+          python scripts/scan_upstream.py scan "$RUNNER_TEMP/scan-targets.json"
 
-      # One open drift issue at a time. The baseline does not move until a
-      # human commits a refreshed lockfile, so the same changes come back every
-      # day; a new issue per run would bury a real one under duplicates. Edit
-      # the open issue instead, and comment only when its content changes, so
-      # a new problem still sends a notification.
+  # ---------------------------------------------------------------------
+  # One open drift issue at a time. The baseline does not move until a
+  # human commits a refreshed lockfile, so the same changes come back every
+  # day; a new issue per run would bury a real one under duplicates. Edit
+  # the open issue instead, and comment only when its content changes, so
+  # a new problem still sends a notification.
+  #
+  # The only job with issue write access. It holds no other secret and
+  # talks only to GitHub, so it runs in block mode.
+  # ---------------------------------------------------------------------
+  report:
+    name: Report drift
+    runs-on: ubuntu-latest
+    needs: [drift, upstream-scan]
+    # Runs when the scan was skipped (nothing moved) or failed: drift alone
+    # still has to reach a human.
+    if: always() && needs.drift.result == 'success'
+    permissions:
+      contents: read
+      issues: write            # the only way drift reaches a human
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+        with:
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Open or update the drift issue
-        if: steps.drift.outputs.actionable != '0' || (steps.scan.outputs.flagged || '0') != '0'
+        if: needs.drift.outputs.actionable != '0' || (needs.upstream-scan.outputs.flagged || '0') != '0'
         env:
+          BODY: ${{ needs.drift.outputs.body }}
+          LINES: ${{ needs.upstream-scan.outputs.lines }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
+          body="$RUNNER_TEMP/drift-body.md"
+          printf '%s\n' "$BODY" > "$body"
+          printf '%s\n' "$LINES" > "$RUNNER_TEMP/scan-lines.md"
+          python3 scripts/scan_upstream.py merge "$RUNNER_TEMP/scan-lines.md" "$body"
           existing=$(gh issue list --label drift --state open --limit 1 --json number --jq '.[0].number // empty')
           if [ -z "$existing" ]; then
             gh issue create \
               --title "Catalog drift: $(date -u +%Y-%m-%d)" \
               --label "drift,security" \
-              --body-file drift-body.md
-          elif [ "$(gh issue view "$existing" --json body --jq .body)" != "$(cat drift-body.md)" ]; then
-            gh issue edit "$existing" --body-file drift-body.md
+              --body-file "$body"
+          elif [ "$(gh issue view "$existing" --json body --jq .body)" != "$(cat "$body")" ]; then
+            gh issue edit "$existing" --body-file "$body"
             gh issue comment "$existing" --body "The drift list changed on $(date -u +%Y-%m-%d). The issue body shows the current state."
           else
             echo "Drift unchanged; #$existing is still current."
           fi
-
-      - name: Publish the refreshed lockfile
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        with:
-          name: servers-lock
-          path: servers.lock.json

@@ -37,6 +37,17 @@ with tempfile.TemporaryDirectory() as d:
     s.add_to_body(body, ["- **HIGH** — x: flagged"])
     assert body.read_text().splitlines()[:2] == ["- **HIGH** — x: flagged", "- **HIGH** — y: moved"]
 
+    # merge: the report job's entry point. Blank input (no scan, or nothing
+    # flagged) leaves the drift body untouched.
+    lines = Path(d) / "l.md"
+    body.write_text("No changes.\n\nFooter text.\n")
+    lines.write_text("\n")
+    assert s.main(["merge", str(lines), str(body)]) == 0
+    assert body.read_text() == "No changes.\n\nFooter text.\n"
+    lines.write_text("- **HIGH** — x: flagged\n")
+    assert s.main(["merge", str(lines), str(body)]) == 0
+    assert body.read_text().startswith("- **HIGH** — x: flagged\n"), body.read_text()
+
 # skill-scanner summaries: exit codes are useless, so the text decides.
 assert s.skill_hits("No skills found to scan.\n") == 0
 assert s.skill_hits("Findings by Severity:\n  Critical: 0\n     High: 0\n   Medium: 3\n") == 0
