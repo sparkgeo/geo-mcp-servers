@@ -26,13 +26,10 @@
 name: verify
 
 on:
+  # No path filter on pull_request: these jobs are required status checks on
+  # main, and a required check whose workflow is filtered out never reports,
+  # which leaves the PR blocked. The whole run takes about two minutes.
   pull_request:
-    paths:
-      - "servers.yaml"
-      - "servers.schema.json"
-      - "skill/**"
-      - "scripts/**"
-      - ".github/workflows/**"
   push:
     branches: [main]
   schedule:
@@ -129,10 +126,16 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
+      # Every pip install in this repo's CI comes from a hash-locked file
+      # under .github/requirements/, built with pip-compile and bumped by
+      # Dependabot. --require-hashes refuses anything unlocked, so a new
+      # release or a typosquatted name cannot slip in. --only-binary keeps
+      # sdist build steps, whose build deps are not hash-checked, out of it.
+      # The old install line here named cisco-skill-scanner, which is not on
+      # PyPI (the real name is cisco-ai-skill-scanner), so it always fell
+      # back to git HEAD, and anyone could have registered that name.
       - name: Install scanners
-        run: |
-          pip install --quiet cisco-skill-scanner || \
-            pip install --quiet git+https://github.com/cisco-ai-defense/skill-scanner.git
+        run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt'
 
       - name: Scan skill/
         run: |
@@ -153,44 +156,19 @@ jobs:
       # cost of running both on one small directory is seconds.
       - name: Cross-check with SkillSpector
         continue-on-error: true
-        run: |
-          pip install --quiet git+https://github.com/NVIDIA/SkillSpector.git
-          skillspector scan ./skill/ --no-llm --format terminal
+        run: skillspector scan ./skill/ --no-llm --format terminal
 
       # Belt and braces for the thing scanners are worst at: text that
-      # renders as nothing but reads as an instruction.
-      - name: Reject invisible characters in skill text
+      # renders as nothing but reads as an instruction. Covers servers.yaml
+      # too, because the skill has the agent `cat` it, and its text comes
+      # from outside contributors.
+      - name: Reject hidden or instruction-like text in skill/ and servers.yaml
         run: |
-          python - <<'PY'
-          import pathlib, sys, unicodedata
+          python scripts/test_check_text.py
+          python scripts/check_text.py
 
-          # Zero-width, bidi overrides, and the tag block used to smuggle
-          # instructions past a human reviewer.
-          BAD = {
-              "\u200b": "ZERO WIDTH SPACE",
-              "\u200c": "ZERO WIDTH NON-JOINER",
-              "\u200d": "ZERO WIDTH JOINER",
-              "\u2060": "WORD JOINER",
-              "\ufeff": "ZERO WIDTH NO-BREAK SPACE",
-              "\u202a": "LRE", "\u202b": "RLE", "\u202d": "LRO",
-              "\u202e": "RLO", "\u2066": "LRI", "\u2067": "RLI",
-              "\u2068": "FSI", "\u061c": "ARABIC LETTER MARK",
-          }
-          fail = False
-          for p in pathlib.Path("skill").rglob("*"):
-              if not p.is_file():
-                  continue
-              try:
-                  text = p.read_text(encoding="utf-8")
-              except UnicodeDecodeError:
-                  continue
-              for i, ch in enumerate(text):
-                  if ch in BAD or 0xE0000 <= ord(ch) <= 0xE007F:
-                      name = BAD.get(ch) or unicodedata.name(ch, "TAG CHAR")
-                      print(f"::error file={p}::{name} at offset {i}")
-                      fail = True
-          sys.exit(1 if fail else 0)
-          PY
+      - name: Self-check the upstream scan script
+        run: python scripts/test_scan_upstream.py
 
   # ---------------------------------------------------------------------
   # 2. Schema.
@@ -206,9 +184,22 @@ jobs:
     name: Validate servers.yaml
     runs-on: ubuntu-latest
     steps:
+      # block, not audit: this job only needs GitHub (checkout, setup-python)
+      # and PyPI (the hash-locked ci.txt). Anything else is refused, so a
+      # compromised dependency cannot phone home. A new endpoint shows up as
+      # a blocked call in the harden-runner summary; add it here deliberately.
       - uses: step-security/harden-runner@b09bb98e06d4d774595224525879c09bc6e98c40  # v2.20.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          disable-sudo-and-containers: true
+          allowed-endpoints: >
+            github.com:443
+            api.github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            pypi.org:443
+            files.pythonhosted.org:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -218,7 +209,9 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - run: pip install --quiet pyyaml jsonschema
+      # rfc3987: without it jsonschema has no `uri` format checker and skips
+      # `format: uri` silently, so any string starting https:// would pass.
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
       - name: Check schema, categories, and uniqueness
         run: |
@@ -231,6 +224,15 @@ jobs:
           # strings the schema's `format: date` is written against.
           data = json.loads(json.dumps(yaml.safe_load(open("servers.yaml")), default=str))
           schema = json.load(open("servers.schema.json"))
+
+          # Canary. If the uri checker goes missing or the url pattern is
+          # loosened, this fails loudly instead of letting every url through.
+          assert "uri" in FormatChecker().checkers, "uri format checker missing: install rfc3987"
+          url_schema = schema["$defs"]["server"]["properties"]["url"]
+          for fc in (None, FormatChecker()):  # pattern alone, then pattern + format
+              probe = Draft202012Validator(url_schema, format_checker=fc)
+              assert not probe.is_valid("https://github.com/a/b)[x](https://evil.example"), \
+                  "url schema accepts a Markdown link breakout"
 
           errors = sorted(
               Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(data),
@@ -293,7 +295,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - run: pip install --quiet pyyaml httpx
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
       - name: Extract added and changed entries
         id: diff
@@ -393,26 +395,13 @@ jobs:
           sys.exit(1 if fail else 0)
           PY
 
-      - name: Scan changed source repos
-        if: steps.diff.outputs.count != '0'
-        continue-on-error: true   # advisory on PRs; see the note below
-        run: |
-          pip install --quiet cisco-mcp-scanner cisco-skill-scanner || true
-          python - <<'PY'
-          import json, subprocess
-          from urllib.parse import urlparse
-
-          for r in json.load(open("/tmp/changed.json")):
-              if (urlparse(r["url"]).hostname or "") not in ("github.com", "www.github.com"):
-                  print(f"::notice::{r.get('name')}: hosted endpoint, no source to scan")
-                  continue
-              print(f"--- {r.get('name')} ---")
-              subprocess.run(["mcp-scanner", "scan", r["url"], "--format", "terminal"])
-          PY
-          # continue-on-error is deliberate. A scanner verdict on someone
-          # else's repo is evidence for a reviewer, not a merge gate. Gating
-          # on it means a false positive from an upstream rule change blocks
-          # unrelated PRs, and the fix is out of your hands.
+      # There is no upstream source scan here yet. The step that used to sit
+      # here never ran a scanner: it installed cisco-mcp-scanner, a name not
+      # on PyPI, behind `|| true`, then called `mcp-scanner scan <url>`, a
+      # command that does not exist. mcp-scanner scans live servers, config
+      # files, or local source via `supplychain`, which needs an LLM key.
+      # Any replacement should stay advisory: a scanner verdict on someone
+      # else's repo is evidence for a reviewer, not a merge gate.
 
   # ---------------------------------------------------------------------
   # 4. Drift.
@@ -421,14 +410,26 @@ jobs:
   # A curated list is a point-in-time judgement published as if permanent.
   # Everything below re-earns that judgement every day.
   #
-  # It compares the live state of all 77 entries against servers.lock.json
-  # and opens one issue per real change. It reports only differences, so a
-  # quiet day produces no output.
+  # It compares the live state of every entry against the committed
+  # servers.lock.json, the last snapshot a human approved. The baseline only
+  # moves when someone commits a refreshed lockfile, so a change keeps being
+  # reported until it has been reviewed. Actionable changes go into one open
+  # `drift` issue, kept current, rather than a new issue every day. A quiet
+  # day produces no output.
+  #
+  # An entry missing from the lockfile (added since the last refresh) has no
+  # baseline and is not compared until the lockfile is refreshed.
   # ---------------------------------------------------------------------
   drift:
     name: Detect catalog drift
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # The upstream scan's LLM key lives in this environment, which only main
+    # may use, so no other branch or workflow can read it. deployment: false
+    # reads the environment's secrets without recording a deployment per run.
+    environment:
+      name: upstream-scan
+      deployment: false
     permissions:
       contents: read
       issues: write            # the only way drift reaches a human
@@ -445,7 +446,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - run: pip install --quiet pyyaml httpx
+      - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
       - name: Resolve every entry and diff against the lockfile
         id: drift
@@ -482,15 +483,19 @@ jobs:
                   return {"kind": "unknown"}
               owner, repo = parts[0], parts[1]
 
-              r = httpx.get(f"{API}/repos/{owner}/{repo}", headers=HEAD, timeout=30)
+              # follow_redirects: the API answers a renamed or transferred repo
+              # with a 301, and raise_for_status() raises on 3xx. Without this,
+              # the ownership check below could never fire.
+              r = httpx.get(f"{API}/repos/{owner}/{repo}", headers=HEAD, timeout=30,
+                            follow_redirects=True)
               if r.status_code == 404:
                   return {"kind": "github", "gone": True}
               r.raise_for_status()
               meta = r.json()
 
               branch = meta["default_branch"]
-              c = httpx.get(f"{API}/repos/{owner}/{repo}/commits/{branch}",
-                            headers=HEAD, timeout=30)
+              c = httpx.get(f"{API}/repos/{meta['full_name']}/commits/{branch}",
+                            headers=HEAD, timeout=30, follow_redirects=True)
 
               return {
                   "kind": "github",
@@ -513,7 +518,7 @@ jobs:
           lock = json.loads(lock_path.read_text()) if lock_path.exists() else {"entries": {}}
           old = lock.get("entries", {})
 
-          new, changes = {}, []
+          new, changes, targets = {}, [], []
           for row in rows:
               key = row.get("slug") or row["url"]
               try:
@@ -526,11 +531,22 @@ jobs:
               new[key] = {"url": row["url"], "state": state,
                           "checked": datetime.now(timezone.utc).isoformat()}
 
+              name = row.get("name", key)
+
+              # The catalog URL should name the repo it resolves to. A mismatch
+              # is a rename or transfer, including one that happened before the
+              # baseline was taken, which the prev/state comparison cannot see.
+              if state.get("full_name"):
+                  want = "/".join(urlparse(row["url"]).path.strip("/").split("/")[:2])
+                  want = want.removesuffix(".git")
+                  if want.lower() != state["full_name"].lower():
+                      changes.append(("HIGH", name,
+                                      f"catalog URL names {want}, which now resolves to "
+                                      f"{state['full_name']}; re-check it and update servers.yaml"))
+
               prev = (old.get(key) or {}).get("state")
               if prev is None:
                   continue
-
-              name = row.get("name", key)
 
               # Ordered loudest first. Anything here means the entry is not
               # the artifact it was when a human approved it.
@@ -548,9 +564,31 @@ jobs:
               elif prev.get("head_sha") != state.get("head_sha"):
                   changes.append(("INFO", name, "new commits on the default branch"))
 
-              if state.get("kind") == "hosted" and state.get("status", 0) >= 400:
-                  changes.append(("HIGH", name,
-                                  f"hosted endpoint returned {state['status']}"))
+              # Any move of the default branch is new code nobody has reviewed:
+              # hand it to the upstream scan step below.
+              if state.get("head_sha") and state.get("full_name") \
+                      and prev.get("head_sha") != state["head_sha"]:
+                  targets.append({"name": name, "full_name": state["full_name"],
+                                  "sha": state["head_sha"]})
+
+              if state.get("kind") == "hosted":
+                  # 401/403/405/406/429 mean the server answered but declined an
+                  # anonymous HEAD, the same rule check_health.py uses. Alert on a
+                  # change from up to down, not on an endpoint that always refuses.
+                  def up(s):
+                      code = s.get("status") or 0
+                      return "error" not in s and (code < 400 or code in (401, 403, 405, 406, 429))
+
+                  def final_host(s):
+                      return (urlparse(s.get("final_url") or "").hostname or "").lower()
+
+                  if up(prev) and not up(state):
+                      changes.append(("HIGH", name, "hosted endpoint is down: "
+                                      f"{state.get('status') or state.get('error')}"))
+                  elif final_host(prev) and final_host(state) \
+                          and final_host(prev) != final_host(state):
+                      changes.append(("HIGH", name, "hosted endpoint now redirects to another "
+                                      f"host: {final_host(prev)} -> {final_host(state)}"))
 
           lock_path.write_text(json.dumps(
               {"generated": datetime.now(timezone.utc).isoformat(), "entries": new},
@@ -558,33 +596,93 @@ jobs:
 
           rank = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "INFO": 3}
           actionable = [c for c in changes if c[0] != "INFO"]
-          body = "\n".join(f"- **{sev}** — {name}: {msg}"
-                           for sev, name, msg in sorted(changes, key=lambda c: rank[c[0]]))
 
+          def lines(cs):
+              return "\n".join(f"- **{sev}** — {name}: {msg}"
+                               for sev, name, msg in sorted(cs, key=lambda c: rank[c[0]]))
+
+          # The issue body holds only actionable changes and nothing that varies
+          # run to run (no dates, no INFO commit churn), so the issue step can
+          # tell a new problem from the same one reported again.
+          #
           # Written to a file, never to a step output that gets interpolated
-          # into a shell command. Every name in `body` comes from servers.yaml
+          # into a shell command. Every name in it comes from servers.yaml
           # or from an upstream repo's full_name, so it is attacker-influenced
           # text, and an expression interpolation would splice it into `run:`.
           with open("drift-body.md", "w") as fh:
-              fh.write((body or "No changes.") + "\n\n"
-                       "Each entry above changed since the last verified snapshot.\n"
-                       "Re-check the entry, then commit the refreshed `servers.lock.json`.\n")
+              fh.write((lines(actionable) or "No changes.") + "\n\n"
+                       "Each entry above changed since the last approved snapshot.\n"
+                       "Re-check each one. Then download the `servers-lock` artifact from the\n"
+                       "latest scheduled `verify` run (`gh run download <run-id> -n servers-lock`)\n"
+                       "and commit it as `servers.lock.json`. That moves the baseline; this issue\n"
+                       "can be closed once the next run is quiet.\n")
+
+          with open("scan-targets.json", "w") as fh:
+              json.dump(targets, fh)
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"actionable={len(actionable)}\n")
+              fh.write(f"scan_targets={len(targets)}\n")
 
-          print(body or "No changes detected.")
+          print(lines(changes) or "No changes detected.")
           PY
 
-      - name: Open an issue for actionable drift
-        if: steps.drift.outputs.actionable != '0'
+      # Scan the new code in upstream repos that moved since the approved
+      # snapshot. Advisory: a verdict on someone else's code is evidence for a
+      # reviewer, so this never fails the job. Flagged repos are added to the
+      # drift issue as HIGH lines; full scanner output goes to the job summary.
+      #
+      # skill-scanner always runs (offline; only finds anything in repos that
+      # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
+      # it runs only when the MCP_SCANNER_LLM_API_KEY secret is set, with the
+      # model in the MCP_SCANNER_LLM_MODEL variable (any LiteLLM model name)
+      # and MCP_SCANNER_LLM_BASE_URL if the provider needs one. No GitHub
+      # token is passed to this step, and upstream code is never executed.
+      - name: Scan changed upstream source (advisory)
+        id: scan
+        if: steps.drift.outputs.scan_targets != '0'
+        continue-on-error: true
+        env:
+          MCP_SCANNER_LLM_API_KEY: ${{ secrets.MCP_SCANNER_LLM_API_KEY }}
+          MCP_SCANNER_LLM_MODEL: ${{ vars.MCP_SCANNER_LLM_MODEL }}
+          MCP_SCANNER_LLM_BASE_URL: ${{ vars.MCP_SCANNER_LLM_BASE_URL }}
+          # Current models think before answering, and thinking counts against
+          # max_tokens: mcp-scanner's default of 1000 can cut the JSON verdict
+          # off. Its 30s default timeout is also short for a thinking model.
+          MCP_SCANNER_DEFAULT_LLM_MAX_TOKENS: "16000"
+          MCP_SCANNER_LLM_TIMEOUT: "120"
+          GIT_LFS_SKIP_SMUDGE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt
+          if [ -n "$MCP_SCANNER_LLM_API_KEY" ]; then
+            pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/mcp-scanner.txt
+          fi
+          python scripts/scan_upstream.py scan-targets.json drift-body.md
+
+      # One open drift issue at a time. The baseline does not move until a
+      # human commits a refreshed lockfile, so the same changes come back every
+      # day; a new issue per run would bury a real one under duplicates. Edit
+      # the open issue instead, and comment only when its content changes, so
+      # a new problem still sends a notification.
+      - name: Open or update the drift issue
+        if: steps.drift.outputs.actionable != '0' || (steps.scan.outputs.flagged || '0') != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh issue create \
-            --title "Catalog drift: $(date -u +%Y-%m-%d)" \
-            --label "drift,security" \
-            --body-file drift-body.md
+          existing=$(gh issue list --label drift --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh issue create \
+              --title "Catalog drift: $(date -u +%Y-%m-%d)" \
+              --label "drift,security" \
+              --body-file drift-body.md
+          elif [ "$(gh issue view "$existing" --json body --jq .body)" != "$(cat drift-body.md)" ]; then
+            gh issue edit "$existing" --body-file drift-body.md
+            gh issue comment "$existing" --body "The drift list changed on $(date -u +%Y-%m-%d). The issue body shows the current state."
+          else
+            echo "Drift unchanged; #$existing is still current."
+          fi
 
       - name: Publish the refreshed lockfile
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
