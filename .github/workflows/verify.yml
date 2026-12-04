@@ -154,39 +154,14 @@ jobs:
           skillspector scan ./skill/ --no-llm --format terminal
 
       # Belt and braces for the thing scanners are worst at: text that
-      # renders as nothing but reads as an instruction.
-      - name: Reject invisible characters in skill text
+      # renders as nothing but reads as an instruction. Covers servers.yaml
+      # too, because the skill has the agent `cat` it, and its text comes
+      # from outside contributors.
+      - name: Reject hidden or instruction-like text in skill/ and servers.yaml
         run: |
-          python - <<'PY'
-          import pathlib, sys, unicodedata
-
-          # Zero-width, bidi overrides, and the tag block used to smuggle
-          # instructions past a human reviewer.
-          BAD = {
-              "\u200b": "ZERO WIDTH SPACE",
-              "\u200c": "ZERO WIDTH NON-JOINER",
-              "\u200d": "ZERO WIDTH JOINER",
-              "\u2060": "WORD JOINER",
-              "\ufeff": "ZERO WIDTH NO-BREAK SPACE",
-              "\u202a": "LRE", "\u202b": "RLE", "\u202d": "LRO",
-              "\u202e": "RLO", "\u2066": "LRI", "\u2067": "RLI",
-              "\u2068": "FSI", "\u061c": "ARABIC LETTER MARK",
-          }
-          fail = False
-          for p in pathlib.Path("skill").rglob("*"):
-              if not p.is_file():
-                  continue
-              try:
-                  text = p.read_text(encoding="utf-8")
-              except UnicodeDecodeError:
-                  continue
-              for i, ch in enumerate(text):
-                  if ch in BAD or 0xE0000 <= ord(ch) <= 0xE007F:
-                      name = BAD.get(ch) or unicodedata.name(ch, "TAG CHAR")
-                      print(f"::error file={p}::{name} at offset {i}")
-                      fail = True
-          sys.exit(1 if fail else 0)
-          PY
+          pip install --quiet -r requirements.txt
+          python scripts/test_check_text.py
+          python scripts/check_text.py
 
   # ---------------------------------------------------------------------
   # 2. Schema.
