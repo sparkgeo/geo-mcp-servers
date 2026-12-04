@@ -1,7 +1,7 @@
 {
   "entries": {
     "https://api.geobble.com/mcp": {
-      "checked": "2026-12-04T04:19:57.034043+00:00",
+      "checked": "2026-12-04T21:03:31.171531+00:00",
       "state": {
         "final_url": "https://api.geobble.com/mcp",
         "kind": "hosted",
@@ -10,7 +10,7 @@
       "url": "https://api.geobble.com/mcp"
     },
     "https://apidocs.geoapify.com/mcp": {
-      "checked": "2026-12-04T04:19:55.802856+00:00",
+      "checked": "2026-12-04T21:03:29.860786+00:00",
       "state": {
         "final_url": "https://apidocs.geoapify.com/mcp",
         "kind": "hosted",
@@ -19,7 +19,7 @@
       "url": "https://apidocs.geoapify.com/mcp"
     },
     "https://batchdata.io/mcp-server": {
-      "checked": "2026-12-04T04:20:01.085115+00:00",
+      "checked": "2026-12-04T21:03:37.373089+00:00",
       "state": {
         "final_url": "https://batchdata.io/mcp-server",
         "kind": "hosted",
@@ -28,15 +28,16 @@
       "url": "https://batchdata.io/mcp-server"
     },
     "https://climatch.co/agents": {
-      "checked": "2026-12-04T04:20:21.176555+00:00",
+      "checked": "2026-12-04T21:03:37.730870+00:00",
       "state": {
-        "error": "The read operation timed out",
-        "kind": "hosted"
+        "final_url": "https://climatch.co/agents",
+        "kind": "hosted",
+        "status": 200
       },
       "url": "https://climatch.co/agents"
     },
     "https://community.planet.com/product-updates/beta-planet-mcp-server-for-ai-agents-6403": {
-      "checked": "2026-12-04T04:19:41.033187+00:00",
+      "checked": "2026-12-04T21:03:16.921142+00:00",
       "state": {
         "final_url": "https://community.planet.com/product-updates/beta-planet-mcp-server-for-ai-agents-6403",
         "kind": "hosted",
@@ -45,7 +46,7 @@
       "url": "https://community.planet.com/product-updates/beta-planet-mcp-server-for-ai-agents-6403"
     },
     "https://developer.mapquest.com/documentation/mcp/": {
-      "checked": "2026-12-04T04:19:10.642929+00:00",
+      "checked": "2026-12-04T21:02:50.060425+00:00",
       "state": {
         "final_url": "https://developer.mapquest.com/documentation/mcp/",
         "kind": "hosted",
@@ -54,7 +55,7 @@
       "url": "https://developer.mapquest.com/documentation/mcp/"
     },
     "https://developers.arcgis.com/ai-tools/mcp-arcgis-location-services/": {
-      "checked": "2026-12-04T04:19:09.849772+00:00",
+      "checked": "2026-12-04T21:02:49.502230+00:00",
       "state": {
         "final_url": "https://developers.arcgis.com/ai-tools/mcp-arcgis-location-services/",
         "kind": "hosted",
@@ -63,7 +64,7 @@
       "url": "https://developers.arcgis.com/ai-tools/mcp-arcgis-location-services/"
     },
     "https://docs.carto.com/carto-for-agents/mcp-server": {
-      "checked": "2026-12-04T04:19:14.679819+00:00",
+      "checked": "2026-12-04T21:02:53.498065+00:00",
       "state": {
         "final_url": "https://docs.carto.com/carto-for-agents/mcp-server",
         "kind": "hosted",
@@ -72,7 +73,7 @@
       "url": "https://docs.carto.com/carto-for-agents/mcp-server"
     },
     "https://docs.earthmover.io/mcp/": {
-      "checked": "2026-12-04T04:19:29.106736+00:00",
+      "checked": "2026-12-04T21:03:06.777589+00:00",
       "state": {
         "final_url": "https://docs.earthmover.io/mcp/",
         "kind": "hosted",
@@ -81,7 +82,7 @@
       "url": "https://docs.earthmover.io/mcp/"
     },
     "https://docs.skywatch.com/docs/mcp/mcp-server/": {
-      "checked": "2026-12-04T04:19:57.882458+00:00",
+      "checked": "2026-12-04T21:03:31.749199+00:00",
       "state": {
         "final_url": "https://docs.skywatch.com/docs/mcp/mcp-server/",
         "kind": "hosted",
@@ -90,7 +91,7 @@
       "url": "https://docs.skywatch.com/docs/mcp/mcp-server/"
     },
     "https://factori.ai/mcp/": {
-      "checked": "2026-12-04T04:19:55.123869+00:00",
+      "checked": "2026-12-04T21:03:29.452697+00:00",
       "state": {
         "final_url": "https://factori.ai/mcp/",
         "kind": "hosted",
@@ -99,7 +100,7 @@
       "url": "https://factori.ai/mcp/"
     },
     "https://felt.com/blog/introducing-felt-mcp-server": {
-      "checked": "2026-12-04T04:19:14.802808+00:00",
+      "checked": "2026-12-04T21:02:53.822417+00:00",
       "state": {
         "final_url": "https://felt.com/blog/introducing-felt-mcp-server",
         "kind": "hosted",
@@ -108,7 +109,7 @@
       "url": "https://felt.com/blog/introducing-felt-mcp-server"
     },
     "https://fotoshi.com/developer/mcp": {
-      "checked": "2026-12-04T04:19:58.098185+00:00",
+      "checked": "2026-12-04T21:03:32.112760+00:00",
       "state": {
         "final_url": "https://fotoshi.com/developer/mcp",
         "kind": "hosted",
@@ -117,7 +118,7 @@
       "url": "https://fotoshi.com/developer/mcp"
     },
     "https://geloky.com/help-api#mcp": {
-      "checked": "2026-12-04T04:20:21.999325+00:00",
+      "checked": "2026-12-04T21:03:38.612385+00:00",
       "state": {
         "final_url": "https://geloky.com/help-api#mcp",
         "kind": "hosted",
@@ -126,7 +127,7 @@
       "url": "https://geloky.com/help-api#mcp"
     },
     "https://geoai.tools": {
-      "checked": "2026-12-04T04:19:50.225608+00:00",
+      "checked": "2026-12-04T21:03:25.520852+00:00",
       "state": {
         "final_url": "https://geoai.tools",
         "kind": "hosted",
@@ -135,7 +136,7 @@
       "url": "https://geoai.tools"
     },
     "https://geobox.cloud/help#ai": {
-      "checked": "2026-12-04T04:20:00.302737+00:00",
+      "checked": "2026-12-04T21:03:36.612663+00:00",
       "state": {
         "final_url": "https://geobox.cloud/help#ai",
         "kind": "hosted",
@@ -144,7 +145,7 @@
       "url": "https://geobox.cloud/help#ai"
     },
     "https://geodb.io/connect-ai/": {
-      "checked": "2026-12-04T04:19:57.388526+00:00",
+      "checked": "2026-12-04T21:03:31.566751+00:00",
       "state": {
         "final_url": "https://geodb.io/connect-ai/",
         "kind": "hosted",
@@ -153,7 +154,7 @@
       "url": "https://geodb.io/connect-ai/"
     },
     "https://github.com/BnJam/stac-mcp": {
-      "checked": "2026-12-04T04:19:24.246676+00:00",
+      "checked": "2026-12-04T21:03:02.675721+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -167,7 +168,7 @@
       "url": "https://github.com/BnJam/stac-mcp"
     },
     "https://github.com/BuddyGeo/buddygeo-mcp": {
-      "checked": "2026-12-04T04:20:23.304718+00:00",
+      "checked": "2026-12-04T21:03:39.801383+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -181,7 +182,7 @@
       "url": "https://github.com/BuddyGeo/buddygeo-mcp"
     },
     "https://github.com/CesiumGS/cesium-ai-integrations": {
-      "checked": "2026-12-04T04:19:09.571766+00:00",
+      "checked": "2026-12-04T21:02:49.471405+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -195,7 +196,7 @@
       "url": "https://github.com/CesiumGS/cesium-ai-integrations"
     },
     "https://github.com/Cicatriiz/timezone-toolkit": {
-      "checked": "2026-12-04T04:19:48.679900+00:00",
+      "checked": "2026-12-04T21:03:24.357180+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -209,7 +210,7 @@
       "url": "https://github.com/Cicatriiz/timezone-toolkit"
     },
     "https://github.com/Cyreslab-AI/marinetraffic-mcp-server": {
-      "checked": "2026-12-04T04:19:46.038196+00:00",
+      "checked": "2026-12-04T21:03:22.705181+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -223,7 +224,7 @@
       "url": "https://github.com/Cyreslab-AI/marinetraffic-mcp-server"
     },
     "https://github.com/Dhenenjay/Axion-MCP": {
-      "checked": "2026-12-04T04:19:26.060220+00:00",
+      "checked": "2026-12-04T21:03:04.262663+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -237,7 +238,7 @@
       "url": "https://github.com/Dhenenjay/Axion-MCP"
     },
     "https://github.com/EarthLegend/developer_resources/tree/main/mcp": {
-      "checked": "2026-12-04T04:19:51.493232+00:00",
+      "checked": "2026-12-04T21:03:26.549038+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -251,7 +252,7 @@
       "url": "https://github.com/EarthLegend/developer_resources/tree/main/mcp"
     },
     "https://github.com/FahrenheitResearch/weather-mcp": {
-      "checked": "2026-12-04T04:19:31.423923+00:00",
+      "checked": "2026-12-04T21:03:08.873512+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -265,7 +266,7 @@
       "url": "https://github.com/FahrenheitResearch/weather-mcp"
     },
     "https://github.com/Flightradar24/fr24api-mcp": {
-      "checked": "2026-12-04T04:19:44.797864+00:00",
+      "checked": "2026-12-04T21:03:21.645950+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -274,12 +275,12 @@
         "kind": "github",
         "license": "MIT",
         "pushed_at": "2026-01-22T10:17:47Z",
-        "stars": 30
+        "stars": 31
       },
       "url": "https://github.com/Flightradar24/fr24api-mcp"
     },
     "https://github.com/GarrickGarcia/ArcGISMCP": {
-      "checked": "2026-12-04T04:19:06.675651+00:00",
+      "checked": "2026-12-04T21:02:46.650445+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -293,7 +294,7 @@
       "url": "https://github.com/GarrickGarcia/ArcGISMCP"
     },
     "https://github.com/Hydrata/hydrata-mcp-server": {
-      "checked": "2026-12-04T04:19:59.463576+00:00",
+      "checked": "2026-12-04T21:03:35.822216+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -301,13 +302,13 @@
         "head_sha": "e40071dfc5b8ed6dcd5e7a2f8d8785957f6fadad",
         "kind": "github",
         "license": "MIT",
-        "pushed_at": "2026-12-04T00:39:11Z",
+        "pushed_at": "2026-12-04T20:10:14Z",
         "stars": 1
       },
       "url": "https://github.com/Hydrata/hydrata-mcp-server"
     },
     "https://github.com/JordanGunn/gdal-mcp": {
-      "checked": "2026-12-04T04:19:01.885249+00:00",
+      "checked": "2026-12-04T21:02:41.407689+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -321,7 +322,7 @@
       "url": "https://github.com/JordanGunn/gdal-mcp"
     },
     "https://github.com/NERVsystems/osmmcp": {
-      "checked": "2026-12-04T04:19:17.750762+00:00",
+      "checked": "2026-12-04T21:02:56.834518+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -335,7 +336,7 @@
       "url": "https://github.com/NERVsystems/osmmcp"
     },
     "https://github.com/OpenCageData/opencage-geocoding-mcp": {
-      "checked": "2026-12-04T04:19:37.283456+00:00",
+      "checked": "2026-12-04T21:03:13.204254+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -349,7 +350,7 @@
       "url": "https://github.com/OpenCageData/opencage-geocoding-mcp"
     },
     "https://github.com/OriShmila/geoapify-mcp-server": {
-      "checked": "2026-12-04T04:19:37.876573+00:00",
+      "checked": "2026-12-04T21:03:13.729751+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -363,7 +364,7 @@
       "url": "https://github.com/OriShmila/geoapify-mcp-server"
     },
     "https://github.com/ProgramComputer/NASA-MCP-server": {
-      "checked": "2026-12-04T04:19:27.944649+00:00",
+      "checked": "2026-12-04T21:03:05.837301+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -376,9 +377,22 @@
       },
       "url": "https://github.com/ProgramComputer/NASA-MCP-server"
     },
-    "https://github.com/RyanCardin15/NOAA-TidesAndCurrents-MCP": {},
+    "https://github.com/RyanCardin15/Perigee-Tides": {
+      "checked": "2026-12-04T21:03:20.578023+00:00",
+      "state": {
+        "archived": false,
+        "disabled": false,
+        "full_name": "RyanCardin15/Perigee-Tides",
+        "head_sha": "593b2c87cade152fe4c000d19b297c4954685411",
+        "kind": "github",
+        "license": "MIT",
+        "pushed_at": "2026-09-29T21:06:56Z",
+        "stars": 6
+      },
+      "url": "https://github.com/RyanCardin15/Perigee-Tides"
+    },
     "https://github.com/Scigantic/scigantic-mcp": {
-      "checked": "2026-12-04T04:19:49.743643+00:00",
+      "checked": "2026-12-04T21:03:25.430312+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -392,7 +406,7 @@
       "url": "https://github.com/Scigantic/scigantic-mcp"
     },
     "https://github.com/SeanLF/weather-mcp": {
-      "checked": "2026-12-04T04:19:32.458358+00:00",
+      "checked": "2026-12-04T21:03:09.903042+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -406,7 +420,7 @@
       "url": "https://github.com/SeanLF/weather-mcp"
     },
     "https://github.com/Sir-Adrien-Claudington/qgis-mcp-1": {
-      "checked": "2026-12-04T04:19:06.106676+00:00",
+      "checked": "2026-12-04T21:02:46.118432+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -420,7 +434,7 @@
       "url": "https://github.com/Sir-Adrien-Claudington/qgis-mcp-1"
     },
     "https://github.com/X-McKay/geocode-mcp": {
-      "checked": "2026-12-04T04:19:21.261457+00:00",
+      "checked": "2026-12-04T21:02:59.994020+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -434,7 +448,7 @@
       "url": "https://github.com/X-McKay/geocode-mcp"
     },
     "https://github.com/YUYU20061107/gis-agent-bridges": {
-      "checked": "2026-12-04T04:19:08.974819+00:00",
+      "checked": "2026-12-04T21:02:48.801174+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -448,7 +462,7 @@
       "url": "https://github.com/YUYU20061107/gis-agent-bridges"
     },
     "https://github.com/aatakansalar/valhalla-mcp": {
-      "checked": "2026-12-04T04:19:22.453686+00:00",
+      "checked": "2026-12-04T21:03:01.066329+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -461,9 +475,22 @@
       },
       "url": "https://github.com/aatakansalar/valhalla-mcp"
     },
-    "https://github.com/anitagraser/qgis_mcp": {},
+    "https://github.com/anitagraser/QGIS2OllamaMCP": {
+      "checked": "2026-12-04T21:02:45.544407+00:00",
+      "state": {
+        "archived": false,
+        "disabled": false,
+        "full_name": "anitagraser/QGIS2OllamaMCP",
+        "head_sha": "bdeea196cf5003ffb5c29e32ba5e4994350eeb80",
+        "kind": "github",
+        "license": "GPL-3.0",
+        "pushed_at": "2026-01-03T20:28:58Z",
+        "stars": 7
+      },
+      "url": "https://github.com/anitagraser/QGIS2OllamaMCP"
+    },
     "https://github.com/aws-samples/sample-geospatial-kiro-power-pack": {
-      "checked": "2026-12-04T04:19:52.625761+00:00",
+      "checked": "2026-12-04T21:03:27.441146+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -477,7 +504,7 @@
       "url": "https://github.com/aws-samples/sample-geospatial-kiro-power-pack"
     },
     "https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server": {
-      "checked": "2026-12-04T04:19:54.810472+00:00",
+      "checked": "2026-12-04T21:03:29.392240+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -486,12 +513,12 @@
         "kind": "github",
         "license": "Apache-2.0",
         "pushed_at": "2026-12-04T00:16:55Z",
-        "stars": 9992
+        "stars": 9994
       },
       "url": "https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server"
     },
     "https://github.com/azmartone67/dchub-mcp-server": {
-      "checked": "2026-12-04T04:19:54.259588+00:00",
+      "checked": "2026-12-04T21:03:28.866933+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -505,7 +532,7 @@
       "url": "https://github.com/azmartone67/dchub-mcp-server"
     },
     "https://github.com/baidu-maps/mcp": {
-      "checked": "2026-12-04T04:19:13.679499+00:00",
+      "checked": "2026-12-04T21:02:52.646081+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -519,21 +546,21 @@
       "url": "https://github.com/baidu-maps/mcp"
     },
     "https://github.com/bilawalsidhu/gods-eye-view": {
-      "checked": "2026-12-04T04:19:53.764751+00:00",
+      "checked": "2026-12-04T21:03:28.443565+00:00",
       "state": {
         "archived": false,
         "disabled": false,
         "full_name": "bilawalsidhu/gods-eye-view",
-        "head_sha": "1bfcd6603025ec744aefcaa75e7ef824ea7f084d",
+        "head_sha": "3cf1939c09acac709dc5186867eca7fce217b2b9",
         "kind": "github",
         "license": "NOASSERTION",
-        "pushed_at": "2026-12-04T04:19:10Z",
-        "stars": 68022
+        "pushed_at": "2026-12-04T20:54:56Z",
+        "stars": 68101
       },
       "url": "https://github.com/bilawalsidhu/gods-eye-view"
     },
     "https://github.com/briandconnelly/mcp-server-ipinfo": {
-      "checked": "2026-12-04T04:19:35.293465+00:00",
+      "checked": "2026-12-04T21:03:11.614486+00:00",
       "state": {
         "archived": true,
         "disabled": false,
@@ -547,7 +574,7 @@
       "url": "https://github.com/briandconnelly/mcp-server-ipinfo"
     },
     "https://github.com/cablate/mcp-google-map": {
-      "checked": "2026-12-04T04:19:13.053932+00:00",
+      "checked": "2026-12-04T21:02:52.111414+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -561,7 +588,7 @@
       "url": "https://github.com/cablate/mcp-google-map"
     },
     "https://github.com/cameronking4/google-earth-engine-mcp": {
-      "checked": "2026-12-04T04:19:25.488888+00:00",
+      "checked": "2026-12-04T21:03:03.769411+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -575,7 +602,7 @@
       "url": "https://github.com/cameronking4/google-earth-engine-mcp"
     },
     "https://github.com/christianbraun/geonode-mcp": {
-      "checked": "2026-12-04T04:19:50.854346+00:00",
+      "checked": "2026-12-04T21:03:26.033647+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -589,7 +616,7 @@
       "url": "https://github.com/christianbraun/geonode-mcp"
     },
     "https://github.com/chuofringer/placeroot": {
-      "checked": "2026-12-04T04:19:17.110612+00:00",
+      "checked": "2026-12-04T21:02:56.292296+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -603,7 +630,7 @@
       "url": "https://github.com/chuofringer/placeroot"
     },
     "https://github.com/cmer81/open-meteo-mcp": {
-      "checked": "2026-12-04T04:19:30.375690+00:00",
+      "checked": "2026-12-04T21:03:07.875703+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -612,12 +639,12 @@
         "kind": "github",
         "license": "MIT",
         "pushed_at": "2026-11-28T17:43:43Z",
-        "stars": 74
+        "stars": 75
       },
       "url": "https://github.com/cmer81/open-meteo-mcp"
     },
     "https://github.com/cyanheads/noaa-marine-mcp-server": {
-      "checked": "2026-12-04T04:19:43.481306+00:00",
+      "checked": "2026-12-04T21:03:20.021934+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -631,7 +658,7 @@
       "url": "https://github.com/cyanheads/noaa-marine-mcp-server"
     },
     "https://github.com/cyanheads/open-meteo-mcp-server": {
-      "checked": "2026-12-04T04:19:41.699573+00:00",
+      "checked": "2026-12-04T21:03:18.576713+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -645,7 +672,7 @@
       "url": "https://github.com/cyanheads/open-meteo-mcp-server"
     },
     "https://github.com/cyanheads/openaq-mcp-server": {
-      "checked": "2026-12-04T04:19:42.293360+00:00",
+      "checked": "2026-12-04T21:03:18.994276+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -659,7 +686,7 @@
       "url": "https://github.com/cyanheads/openaq-mcp-server"
     },
     "https://github.com/cyanheads/openstreetmap-mcp-server": {
-      "checked": "2026-12-04T04:19:18.920463+00:00",
+      "checked": "2026-12-04T21:02:57.903746+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -673,7 +700,7 @@
       "url": "https://github.com/cyanheads/openstreetmap-mcp-server"
     },
     "https://github.com/david-pivonka/google-maps-mcp-server": {
-      "checked": "2026-12-04T04:19:11.832678+00:00",
+      "checked": "2026-12-04T21:02:51.133075+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -687,7 +714,7 @@
       "url": "https://github.com/david-pivonka/google-maps-mcp-server"
     },
     "https://github.com/dirkhh/adsb-mcp-server": {
-      "checked": "2026-12-04T04:19:44.255641+00:00",
+      "checked": "2026-12-04T21:03:21.059806+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -701,7 +728,7 @@
       "url": "https://github.com/dirkhh/adsb-mcp-server"
     },
     "https://github.com/domdomegg/google-maps-places-mcp": {
-      "checked": "2026-12-04T04:19:12.477210+00:00",
+      "checked": "2026-12-04T21:02:51.597477+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -715,7 +742,7 @@
       "url": "https://github.com/domdomegg/google-maps-places-mcp"
     },
     "https://github.com/dynamical-org/mcp": {
-      "checked": "2026-12-04T04:19:33.031874+00:00",
+      "checked": "2026-12-04T21:03:10.512365+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -729,7 +756,7 @@
       "url": "https://github.com/dynamical-org/mcp"
     },
     "https://github.com/eKerney/esri-mcp": {
-      "checked": "2026-12-04T04:19:08.400154+00:00",
+      "checked": "2026-12-04T21:02:48.250848+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -743,21 +770,21 @@
       "url": "https://github.com/eKerney/esri-mcp"
     },
     "https://github.com/firecrawl/firecrawl-mcp-server": {
-      "checked": "2026-12-04T04:20:21.767282+00:00",
+      "checked": "2026-12-04T21:03:38.287681+00:00",
       "state": {
         "archived": false,
         "disabled": false,
         "full_name": "firecrawl/firecrawl-mcp-server",
-        "head_sha": "85e50c3d3f9a8ba19c3aaa185cc5e5a08e3c3027",
+        "head_sha": "6d28bb9a5a49a48a2f3326430ecb250b8e0b531c",
         "kind": "github",
         "license": "MIT",
-        "pushed_at": "2026-12-02T23:33:00Z",
-        "stars": 7987
+        "pushed_at": "2026-12-04T20:40:06Z",
+        "stars": 7994
       },
       "url": "https://github.com/firecrawl/firecrawl-mcp-server"
     },
     "https://github.com/foursquare/foursquare-places-mcp": {
-      "checked": "2026-12-04T04:19:14.373937+00:00",
+      "checked": "2026-12-04T21:02:53.276918+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -771,7 +798,7 @@
       "url": "https://github.com/foursquare/foursquare-places-mcp"
     },
     "https://github.com/geo2004/MCP-ArcGISPro": {
-      "checked": "2026-12-04T04:19:07.172062+00:00",
+      "checked": "2026-12-04T21:02:47.179865+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -785,7 +812,7 @@
       "url": "https://github.com/geo2004/MCP-ArcGISPro"
     },
     "https://github.com/geobeyond/fastgeoapi": {
-      "checked": "2026-12-04T04:19:03.144200+00:00",
+      "checked": "2026-12-04T21:02:42.524445+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -793,41 +820,41 @@
         "head_sha": "5dc95c380ea7e4742c59caf2252d98a2ae533566",
         "kind": "github",
         "license": "MIT",
-        "pushed_at": "2026-12-03T22:32:24Z",
+        "pushed_at": "2026-12-04T20:15:47Z",
         "stars": 52
       },
       "url": "https://github.com/geobeyond/fastgeoapi"
     },
     "https://github.com/geolens-io/geolens": {
-      "checked": "2026-12-04T04:19:49.239745+00:00",
+      "checked": "2026-12-04T21:03:24.939860+00:00",
       "state": {
         "archived": false,
         "disabled": false,
         "full_name": "geolens-io/geolens",
-        "head_sha": "3c9e4bbe91c1a27357c82ce125cd65860e29f3ea",
+        "head_sha": "80bc424eb928c6b98fc880aeab20043f0918ffbd",
         "kind": "github",
         "license": "Apache-2.0",
-        "pushed_at": "2026-12-04T04:16:49Z",
+        "pushed_at": "2026-12-04T13:36:51Z",
         "stars": 328
       },
       "url": "https://github.com/geolens-io/geolens"
     },
     "https://github.com/gridpin/gridpin/tree/main/mcp": {
-      "checked": "2026-12-04T04:19:56.301162+00:00",
+      "checked": "2026-12-04T21:03:30.481067+00:00",
       "state": {
         "archived": false,
         "disabled": false,
         "full_name": "gridpin/gridpin",
-        "head_sha": "203bae42507fbae6735ada03e58fe899bc46b6a3",
+        "head_sha": "cb48547a4700c7ed9d0011f294e709606efaccb0",
         "kind": "github",
         "license": "Apache-2.0",
-        "pushed_at": "2026-12-03T16:53:36Z",
+        "pushed_at": "2026-12-04T09:56:58Z",
         "stars": 7
       },
       "url": "https://github.com/gridpin/gridpin/tree/main/mcp"
     },
     "https://github.com/ipgeolocation/ipgeolocation-io-mcp": {
-      "checked": "2026-12-04T04:19:35.895154+00:00",
+      "checked": "2026-12-04T21:03:12.139831+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -835,13 +862,13 @@
         "head_sha": "430d2a800a0d1d3fec3ef02587697ff6abc44263",
         "kind": "github",
         "license": "MIT",
-        "pushed_at": "2026-12-02T10:48:12Z",
+        "pushed_at": "2026-12-04T13:53:48Z",
         "stars": 6
       },
       "url": "https://github.com/ipgeolocation/ipgeolocation-io-mcp"
     },
     "https://github.com/isaaccorley/planetary-computer-mcp": {
-      "checked": "2026-12-04T04:19:23.735234+00:00",
+      "checked": "2026-12-04T21:03:02.172039+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -855,7 +882,7 @@
       "url": "https://github.com/isaaccorley/planetary-computer-mcp"
     },
     "https://github.com/isdaniel/mcp_weather_server": {
-      "checked": "2026-12-04T04:19:30.862555+00:00",
+      "checked": "2026-12-04T21:03:08.390867+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -869,7 +896,7 @@
       "url": "https://github.com/isdaniel/mcp_weather_server"
     },
     "https://github.com/jagan-shanmugam/open-streetmap-mcp": {
-      "checked": "2026-12-04T04:19:18.380148+00:00",
+      "checked": "2026-12-04T21:02:57.392831+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -883,7 +910,7 @@
       "url": "https://github.com/jagan-shanmugam/open-streetmap-mcp"
     },
     "https://github.com/jjsantos01/qgis_mcp": {
-      "checked": "2026-12-04T04:19:04.352979+00:00",
+      "checked": "2026-12-04T21:02:43.893281+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -892,12 +919,12 @@
         "kind": "github",
         "license": null,
         "pushed_at": "2025-10-01T01:23:25Z",
-        "stars": 1172
+        "stars": 1174
       },
       "url": "https://github.com/jjsantos01/qgis_mcp"
     },
     "https://github.com/jpwilson/skyfi-mcp": {
-      "checked": "2026-12-04T04:19:28.457704+00:00",
+      "checked": "2026-12-04T21:03:06.344270+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -911,7 +938,7 @@
       "url": "https://github.com/jpwilson/skyfi-mcp"
     },
     "https://github.com/limingchina/heremaps-mcp-server": {
-      "checked": "2026-12-04T04:19:36.658389+00:00",
+      "checked": "2026-12-04T21:03:12.690026+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -925,7 +952,7 @@
       "url": "https://github.com/limingchina/heremaps-mcp-server"
     },
     "https://github.com/lwsinclair/arcgis-location-services-mcp": {
-      "checked": "2026-12-04T04:19:39.933993+00:00",
+      "checked": "2026-12-04T21:03:15.351212+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -939,7 +966,7 @@
       "url": "https://github.com/lwsinclair/arcgis-location-services-mcp"
     },
     "https://github.com/mahdin75/geoserver-mcp": {
-      "checked": "2026-12-04T04:19:02.538421+00:00",
+      "checked": "2026-12-04T21:02:41.940624+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -953,7 +980,7 @@
       "url": "https://github.com/mahdin75/geoserver-mcp"
     },
     "https://github.com/mahdin75/gis-mcp": {
-      "checked": "2026-12-04T04:19:01.312740+00:00",
+      "checked": "2026-12-04T21:02:40.840306+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -967,7 +994,7 @@
       "url": "https://github.com/mahdin75/gis-mcp"
     },
     "https://github.com/mapbox/mcp-server": {
-      "checked": "2026-12-04T04:19:10.355980+00:00",
+      "checked": "2026-12-04T21:02:50.031852+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -981,21 +1008,21 @@
       "url": "https://github.com/mapbox/mcp-server"
     },
     "https://github.com/mapsmith-ai/MapSmith": {
-      "checked": "2026-12-04T04:19:03.650806+00:00",
+      "checked": "2026-12-04T21:02:43.144290+00:00",
       "state": {
         "archived": false,
         "disabled": false,
         "full_name": "mapsmith-ai/MapSmith",
-        "head_sha": "5179b05d2afbf618cd22e97477e193a25d932f26",
+        "head_sha": "6934d56a539c676bb31e9415407ac6a08394790e",
         "kind": "github",
         "license": "AGPL-3.0",
-        "pushed_at": "2026-12-03T11:23:46Z",
+        "pushed_at": "2026-12-04T18:45:08Z",
         "stars": 3
       },
       "url": "https://github.com/mapsmith-ai/MapSmith"
     },
     "https://github.com/mattmarcin/aqicn-mcp": {
-      "checked": "2026-12-04T04:19:42.878422+00:00",
+      "checked": "2026-12-04T21:03:19.519868+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1009,7 +1036,7 @@
       "url": "https://github.com/mattmarcin/aqicn-mcp"
     },
     "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/google-maps": {
-      "checked": "2026-12-04T04:19:11.194942+00:00",
+      "checked": "2026-12-04T21:02:50.630675+00:00",
       "state": {
         "archived": true,
         "disabled": false,
@@ -1018,12 +1045,12 @@
         "kind": "github",
         "license": "MIT",
         "pushed_at": "2025-05-28T17:57:12Z",
-        "stars": 306
+        "stars": 304
       },
       "url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/google-maps"
     },
     "https://github.com/nasa/earthdata-mcp": {
-      "checked": "2026-12-04T04:19:27.383907+00:00",
+      "checked": "2026-12-04T21:03:05.296830+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1031,14 +1058,27 @@
         "head_sha": "24c9f22abc20efe6846a34ab462414a9fdd5c5b0",
         "kind": "github",
         "license": null,
-        "pushed_at": "2026-12-03T20:42:55Z",
+        "pushed_at": "2026-12-04T18:32:15Z",
         "stars": 50
       },
       "url": "https://github.com/nasa/earthdata-mcp"
     },
-    "https://github.com/nic01asFr/QgisStreamMCP": {},
+    "https://github.com/nic01asFr/QgisRemoteMCP": {
+      "checked": "2026-12-04T21:02:44.901393+00:00",
+      "state": {
+        "archived": false,
+        "disabled": false,
+        "full_name": "nic01asFr/QgisRemoteMCP",
+        "head_sha": "17092163be93ed3ae2f854f2f16692bf5add9d0d",
+        "kind": "github",
+        "license": "MIT",
+        "pushed_at": "2026-10-03T22:03:01Z",
+        "stars": 12
+      },
+      "url": "https://github.com/nic01asFr/QgisRemoteMCP"
+    },
     "https://github.com/nicogis/MCP-Server-ArcGIS-Pro-AddIn": {
-      "checked": "2026-12-04T04:19:07.793834+00:00",
+      "checked": "2026-12-04T21:02:47.694096+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1052,7 +1092,7 @@
       "url": "https://github.com/nicogis/MCP-Server-ArcGIS-Pro-AddIn"
     },
     "https://github.com/nitvob/nws-mcp-server": {
-      "checked": "2026-12-04T04:19:31.885158+00:00",
+      "checked": "2026-12-04T21:03:09.417800+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1066,7 +1106,7 @@
       "url": "https://github.com/nitvob/nws-mcp-server"
     },
     "https://github.com/nkarasiak/qgis-mcp": {
-      "checked": "2026-12-04T04:19:05.010786+00:00",
+      "checked": "2026-12-04T21:02:44.407649+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1074,13 +1114,13 @@
         "head_sha": "140ef08cceeb711f9f34511d75628c2c2186381b",
         "kind": "github",
         "license": "GPL-2.0",
-        "pushed_at": "2026-12-02T14:10:19Z",
-        "stars": 472
+        "pushed_at": "2026-12-04T09:14:55Z",
+        "stars": 473
       },
       "url": "https://github.com/nkarasiak/qgis-mcp"
     },
     "https://github.com/pipeworx-io/mcp-attom": {
-      "checked": "2026-12-04T04:19:48.056604+00:00",
+      "checked": "2026-12-04T21:03:23.860461+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1094,7 +1134,7 @@
       "url": "https://github.com/pipeworx-io/mcp-attom"
     },
     "https://github.com/pipeworx-io/mcp-earthscope-fdsn": {
-      "checked": "2026-12-04T04:19:53.257212+00:00",
+      "checked": "2026-12-04T21:03:27.929682+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1108,7 +1148,7 @@
       "url": "https://github.com/pipeworx-io/mcp-earthscope-fdsn"
     },
     "https://github.com/pipeworx-io/mcp-maptiler": {
-      "checked": "2026-12-04T04:19:15.361358+00:00",
+      "checked": "2026-12-04T21:02:54.438687+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1122,7 +1162,7 @@
       "url": "https://github.com/pipeworx-io/mcp-maptiler"
     },
     "https://github.com/pipeworx-io/mcp-nominatim": {
-      "checked": "2026-12-04T04:19:20.015702+00:00",
+      "checked": "2026-12-04T21:02:58.909549+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1136,7 +1176,7 @@
       "url": "https://github.com/pipeworx-io/mcp-nominatim"
     },
     "https://github.com/pipeworx-io/mcp-osrm": {
-      "checked": "2026-12-04T04:19:23.147590+00:00",
+      "checked": "2026-12-04T21:03:01.658071+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1150,7 +1190,7 @@
       "url": "https://github.com/pipeworx-io/mcp-osrm"
     },
     "https://github.com/pipeworx-io/mcp-what3words": {
-      "checked": "2026-12-04T04:19:21.847821+00:00",
+      "checked": "2026-12-04T21:03:00.526423+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1164,7 +1204,7 @@
       "url": "https://github.com/pipeworx-io/mcp-what3words"
     },
     "https://github.com/receptopalak/postgis-mcp": {
-      "checked": "2026-12-04T04:19:33.492365+00:00",
+      "checked": "2026-12-04T21:03:11.042141+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1178,7 +1218,7 @@
       "url": "https://github.com/receptopalak/postgis-mcp"
     },
     "https://github.com/shimizu/OSM-GeoJSON-MCP-Server": {
-      "checked": "2026-12-04T04:19:19.407375+00:00",
+      "checked": "2026-12-04T21:02:58.368878+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1192,7 +1232,7 @@
       "url": "https://github.com/shimizu/OSM-GeoJSON-MCP-Server"
     },
     "https://github.com/srivinod1/overture-mcp-server": {
-      "checked": "2026-12-04T04:19:40.579360+00:00",
+      "checked": "2026-12-04T21:03:15.913151+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1206,7 +1246,7 @@
       "url": "https://github.com/srivinod1/overture-mcp-server"
     },
     "https://github.com/stadiamaps/stadiamaps-mcp-server-ts": {
-      "checked": "2026-12-04T04:19:16.033137+00:00",
+      "checked": "2026-12-04T21:02:54.988388+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1220,7 +1260,7 @@
       "url": "https://github.com/stadiamaps/stadiamaps-mcp-server-ts"
     },
     "https://github.com/theluckystrike/fema-disaster-declarations-aid-mcp": {
-      "checked": "2026-12-04T04:20:22.521340+00:00",
+      "checked": "2026-12-04T21:03:39.148136+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1234,7 +1274,7 @@
       "url": "https://github.com/theluckystrike/fema-disaster-declarations-aid-mcp"
     },
     "https://github.com/tomtom-international/tomtom-maps-mcp": {
-      "checked": "2026-12-04T04:19:38.725018+00:00",
+      "checked": "2026-12-04T21:03:14.295544+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1242,13 +1282,13 @@
         "head_sha": "dbfc05d7954875b231f6395f0d1ce37c7c0f2490",
         "kind": "github",
         "license": "Apache-2.0",
-        "pushed_at": "2026-12-03T18:25:08Z",
+        "pushed_at": "2026-12-04T14:38:00Z",
         "stars": 63
       },
       "url": "https://github.com/tomtom-international/tomtom-maps-mcp"
     },
     "https://github.com/tomtom-international/tomtom-traffic-analytics-mcp": {
-      "checked": "2026-12-04T04:19:39.350233+00:00",
+      "checked": "2026-12-04T21:03:14.862138+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1262,7 +1302,7 @@
       "url": "https://github.com/tomtom-international/tomtom-traffic-analytics-mcp"
     },
     "https://github.com/tools-mcp/vessel-traffic-mcp": {
-      "checked": "2026-12-04T04:19:45.449882+00:00",
+      "checked": "2026-12-04T21:03:22.176612+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1276,7 +1316,7 @@
       "url": "https://github.com/tools-mcp/vessel-traffic-mcp"
     },
     "https://github.com/tryolabs/unicef-gee-mcp": {
-      "checked": "2026-12-04T04:19:26.676401+00:00",
+      "checked": "2026-12-04T21:03:04.774010+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1290,7 +1330,7 @@
       "url": "https://github.com/tryolabs/unicef-gee-mcp"
     },
     "https://github.com/wb1016/copernicus-mcp": {
-      "checked": "2026-12-04T04:19:25.006492+00:00",
+      "checked": "2026-12-04T21:03:03.279143+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1304,21 +1344,21 @@
       "url": "https://github.com/wb1016/copernicus-mcp"
     },
     "https://github.com/weather-mcp/weather-mcp": {
-      "checked": "2026-12-04T04:19:29.643685+00:00",
+      "checked": "2026-12-04T21:03:07.322636+00:00",
       "state": {
         "archived": false,
         "disabled": false,
         "full_name": "weather-mcp/weather-mcp",
-        "head_sha": "4ef12dcf3733f2632bb99e05638feb89df3bbf0a",
+        "head_sha": "75d79cee961f0671ea5e2c3d1b7e7be8c5ca00c5",
         "kind": "github",
         "license": "MIT",
-        "pushed_at": "2026-12-04T03:20:42Z",
-        "stars": 61
+        "pushed_at": "2026-12-04T20:36:58Z",
+        "stars": 62
       },
       "url": "https://github.com/weather-mcp/weather-mcp"
     },
     "https://github.com/webcoderz/MCP-Geo": {
-      "checked": "2026-12-04T04:19:20.634983+00:00",
+      "checked": "2026-12-04T21:02:59.437718+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1332,7 +1372,7 @@
       "url": "https://github.com/webcoderz/MCP-Geo"
     },
     "https://github.com/wiatrek-kevin-s/columbus": {
-      "checked": "2026-12-04T04:20:00.992853+00:00",
+      "checked": "2026-12-04T21:03:37.091074+00:00",
       "state": {
         "archived": false,
         "disabled": false,
@@ -1346,7 +1386,7 @@
       "url": "https://github.com/wiatrek-kevin-s/columbus"
     },
     "https://landstats.com/documentation/mcp-server": {
-      "checked": "2026-12-04T04:19:47.446438+00:00",
+      "checked": "2026-12-04T21:03:23.379102+00:00",
       "state": {
         "final_url": "https://landstats.com/documentation/mcp-server",
         "kind": "hosted",
@@ -1355,7 +1395,7 @@
       "url": "https://landstats.com/documentation/mcp-server"
     },
     "https://legend.earth/resources/legend-geo": {
-      "checked": "2026-12-04T04:19:51.917775+00:00",
+      "checked": "2026-12-04T21:03:26.805521+00:00",
       "state": {
         "final_url": "https://legend.earth/resources/legend-geo",
         "kind": "hosted",
@@ -1364,7 +1404,7 @@
       "url": "https://legend.earth/resources/legend-geo"
     },
     "https://maia-analytics.com/docs/mcp/connect": {
-      "checked": "2026-12-04T04:19:50.097493+00:00",
+      "checked": "2026-12-04T21:03:25.490196+00:00",
       "state": {
         "final_url": "https://maia-analytics.com/docs/mcp/connect",
         "kind": "hosted",
@@ -1373,7 +1413,7 @@
       "url": "https://maia-analytics.com/docs/mcp/connect"
     },
     "https://manual.giscloud.com/knowledge-base/gis-cloud-ai-mcp/": {
-      "checked": "2026-12-04T04:19:16.112704+00:00",
+      "checked": "2026-12-04T21:02:55.032714+00:00",
       "state": {
         "final_url": "https://manual.giscloud.com/knowledge-base/gis-cloud-ai-mcp/",
         "kind": "hosted",
@@ -1382,7 +1422,7 @@
       "url": "https://manual.giscloud.com/knowledge-base/gis-cloud-ai-mcp/"
     },
     "https://mcp.ipinfo.io/": {
-      "checked": "2026-12-04T04:19:36.103043+00:00",
+      "checked": "2026-12-04T21:03:12.205162+00:00",
       "state": {
         "final_url": "https://mcp.ipinfo.io/",
         "kind": "hosted",
@@ -1391,7 +1431,7 @@
       "url": "https://mcp.ipinfo.io/"
     },
     "https://nostairsplease.com/mcp": {
-      "checked": "2026-12-04T04:19:59.543196+00:00",
+      "checked": "2026-12-04T21:03:35.984627+00:00",
       "state": {
         "final_url": "https://nostairsplease.com/mcp",
         "kind": "hosted",
@@ -1400,7 +1440,7 @@
       "url": "https://nostairsplease.com/mcp"
     },
     "https://pluia.fr/ia": {
-      "checked": "2026-12-04T04:19:58.831372+00:00",
+      "checked": "2026-12-04T21:03:35.299728+00:00",
       "state": {
         "final_url": "https://pluia.fr/ia",
         "kind": "hosted",
@@ -1409,7 +1449,7 @@
       "url": "https://pluia.fr/ia"
     },
     "https://regrid.com/mcp": {
-      "checked": "2026-12-04T04:19:46.418392+00:00",
+      "checked": "2026-12-04T21:03:22.934855+00:00",
       "state": {
         "final_url": "https://regrid.com/mcp",
         "kind": "hosted",
@@ -1418,7 +1458,7 @@
       "url": "https://regrid.com/mcp"
     },
     "https://restosignals.com/docs": {
-      "checked": "2026-12-04T04:20:22.765524+00:00",
+      "checked": "2026-12-04T21:03:39.283704+00:00",
       "state": {
         "final_url": "https://restosignals.com/docs",
         "kind": "hosted",
@@ -1427,7 +1467,7 @@
       "url": "https://restosignals.com/docs"
     },
     "https://signalk.org/2025/introducing-signalk-mcp-server-ai-powered-marine-data-access/": {
-      "checked": "2026-12-04T04:19:46.266226+00:00",
+      "checked": "2026-12-04T21:03:22.757529+00:00",
       "state": {
         "final_url": "https://signalk.org/2025/introducing-signalk-mcp-server-ai-powered-marine-data-access/",
         "kind": "hosted",
@@ -1436,7 +1476,7 @@
       "url": "https://signalk.org/2025/introducing-signalk-mcp-server-ai-powered-marine-data-access/"
     },
     "https://techcommunity.microsoft.com/blog/microsoft-planetary-computer-blog/introducing-microsoft-planetary-computer-pro-model-context-protocol-tools-on-vs-/4522346": {
-      "checked": "2026-12-04T04:19:41.108316+00:00",
+      "checked": "2026-12-04T21:03:17.985314+00:00",
       "state": {
         "final_url": "https://techcommunity.microsoft.com/blog/microsoft-planetary-computer-blog/introducing-microsoft-planetary-computer-pro-model-context-protocol-tools-on-vs-/4522346",
         "kind": "hosted",
@@ -1445,7 +1485,7 @@
       "url": "https://techcommunity.microsoft.com/blog/microsoft-planetary-computer-blog/introducing-microsoft-planetary-computer-pro-model-context-protocol-tools-on-vs-/4522346"
     },
     "https://terra-lab.ai/mcp": {
-      "checked": "2026-12-04T04:19:03.804823+00:00",
+      "checked": "2026-12-04T21:02:43.425481+00:00",
       "state": {
         "final_url": "https://terra-lab.ai/mcp",
         "kind": "hosted",
@@ -1454,7 +1494,7 @@
       "url": "https://terra-lab.ai/mcp"
     },
     "https://tilebox.com/docs/ai/onboard-your-agent": {
-      "checked": "2026-12-04T04:19:28.880251+00:00",
+      "checked": "2026-12-04T21:03:06.726904+00:00",
       "state": {
         "final_url": "https://tilebox.com/docs/ai/onboard-your-agent",
         "kind": "hosted",
@@ -1463,7 +1503,7 @@
       "url": "https://tilebox.com/docs/ai/onboard-your-agent"
     },
     "https://vexceldata.com/platform/vexcel-mcp/": {
-      "checked": "2026-12-04T04:19:28.730665+00:00",
+      "checked": "2026-12-04T21:03:06.519817+00:00",
       "state": {
         "final_url": "https://vexceldata.com/platform/vexcel-mcp/",
         "kind": "hosted",
@@ -1472,7 +1512,7 @@
       "url": "https://vexceldata.com/platform/vexcel-mcp/"
     },
     "https://wheremind.ai": {
-      "checked": "2026-12-04T04:19:16.559914+00:00",
+      "checked": "2026-12-04T21:02:55.742950+00:00",
       "state": {
         "final_url": "https://wheremind.ai",
         "kind": "hosted",
@@ -1481,7 +1521,7 @@
       "url": "https://wheremind.ai"
     },
     "https://wherobots.com": {
-      "checked": "2026-12-04T04:19:34.856978+00:00",
+      "checked": "2026-12-04T21:03:11.078892+00:00",
       "state": {
         "final_url": "https://wherobots.com",
         "kind": "hosted",
@@ -1490,7 +1530,7 @@
       "url": "https://wherobots.com"
     },
     "https://www.openmapp.com": {
-      "checked": "2026-12-04T04:20:00.089057+00:00",
+      "checked": "2026-12-04T21:03:36.334879+00:00",
       "state": {
         "final_url": "https://www.openmapp.com",
         "kind": "hosted",
@@ -1499,7 +1539,7 @@
       "url": "https://www.openmapp.com"
     },
     "https://www.smarty.com/docs/mcp": {
-      "checked": "2026-12-04T04:19:38.196428+00:00",
+      "checked": "2026-12-04T21:03:13.781449+00:00",
       "state": {
         "final_url": "https://www.smarty.com/docs/mcp",
         "kind": "hosted",
@@ -1508,7 +1548,7 @@
       "url": "https://www.smarty.com/docs/mcp"
     },
     "https://www.zip-codes.com/api/mcp": {
-      "checked": "2026-12-04T04:19:57.772286+00:00",
+      "checked": "2026-12-04T21:03:31.704559+00:00",
       "state": {
         "final_url": "https://www.zip-codes.com/api/mcp",
         "kind": "hosted",
@@ -1517,7 +1557,7 @@
       "url": "https://www.zip-codes.com/api/mcp"
     },
     "https://zephr.xyz/places-grounding": {
-      "checked": "2026-12-04T04:19:16.453182+00:00",
+      "checked": "2026-12-04T21:02:55.447018+00:00",
       "state": {
         "final_url": "https://zephr.xyz/places-grounding",
         "kind": "hosted",
@@ -1526,5 +1566,5 @@
       "url": "https://zephr.xyz/places-grounding"
     }
   },
-  "generated": "2026-12-04T04:20:23.304737+00:00"
+  "generated": "2026-12-04T21:03:39.801413+00:00"
 }
