@@ -673,8 +673,9 @@ jobs:
       flagged: ${{ steps.scan.outputs.flagged }}
       lines: ${{ steps.scan.outputs.lines }}
     steps:
-      # A provider other than Gemini needs its API host added here, or its
-      # calls are blocked and every repo shows a scanner warning.
+      # The last host is the LLM provider (Anthropic, for the Claude model in
+      # MCP_SCANNER_LLM_MODEL). Switching provider means changing it here, or
+      # its calls are blocked and every repo shows a scanner warning.
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
         with:
           egress-policy: block
@@ -687,7 +688,7 @@ jobs:
             raw.githubusercontent.com:443
             pypi.org:443
             files.pythonhosted.org:443
-            generativelanguage.googleapis.com:443
+            api.anthropic.com:443
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:

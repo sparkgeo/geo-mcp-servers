@@ -40,6 +40,8 @@ SHA = re.compile(r"[0-9a-f]{40}")
 UNSAFE = re.compile(r"Unsafe items:\s*(\d+)")
 SEVERE = re.compile(r"^\s*(Critical|High):\s*(\d+)\s*$", re.M)
 NO_SKILLS = "No skills found to scan"
+NO_MATCH = "No results match the specified filters"
+LLM_FAILED = "alignment check failed"  # mcp-scanner's log line when one LLM check fails
 
 
 def valid(t: dict) -> bool:
@@ -78,6 +80,22 @@ def skill_hits(out: str) -> int | None:
     return sum(int(n) for _, n in counts) if counts else None
 
 
+def mcp_hits(out: str) -> tuple[int | None, int]:
+    """(high-severity unsafe tools, failed LLM checks) from mcp-scanner's summary.
+
+    With --severity-filter high, a clean scan prints NO_MATCH and no
+    "Unsafe items" line. A failed LLM check drops its tool from the summary
+    entirely, so a run where every check failed also looks clean: the
+    failure count comes from the log lines instead. None if the summary is
+    missing (crash, timeout).
+    """
+    failed = out.count(LLM_FAILED)
+    m = UNSAFE.search(out)
+    if m:
+        return int(m.group(1)), failed
+    return (0 if NO_MATCH in out else None), failed
+
+
 def scan(t: dict, src: Path) -> list[str]:
     """Return the scanners that flagged this commit. Scanner errors only warn:
     they say nothing about the upstream code."""
@@ -94,11 +112,15 @@ def scan(t: dict, src: Path) -> list[str]:
         rc, out = run(["mcp-scanner", "--severity-filter", "high", "--format", "summary",
                        "behavioral", str(src)])
         report(t, "mcp-scanner behavioral", out)
-        m = UNSAFE.search(out)
-        if m is None or rc != 0:
+        unsafe, failed = mcp_hits(out)
+        if unsafe is None or rc != 0:
             print(f"::warning::{t['full_name']}: mcp-scanner gave no readable result (exit {rc})")
-        elif int(m.group(1)) > 0:
-            flagged.append(f"mcp-scanner: {m.group(1)} high")
+        else:
+            if failed:
+                print(f"::warning::{t['full_name']}: {failed} mcp-scanner LLM check(s) failed; "
+                      f"the result covers only the checks that ran")
+            if unsafe:
+                flagged.append(f"mcp-scanner: {unsafe} high")
     return flagged
 
 

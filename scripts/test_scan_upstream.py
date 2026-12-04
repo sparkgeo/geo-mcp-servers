@@ -54,4 +54,12 @@ assert s.skill_hits("Findings by Severity:\n  Critical: 0\n     High: 0\n   Medi
 assert s.skill_hits("Findings by Severity:\n  Critical: 1\n     High: 2\n") == 3
 assert s.skill_hits("Traceback (most recent call last): boom") is None
 
+# mcp-scanner summaries (--severity-filter high): clean, flagged, failed, crashed.
+CLEAN = "=== MCP Scanner Results Summary ===\nTotal tools scanned: 7\nNo results match the specified filters.\n"
+assert s.mcp_hits(CLEAN) == (0, 0)
+assert s.mcp_hits("Items matching filters: 2\nSafe items: 0\nUnsafe items: 2\n") == (2, 0)
+FAILED = "x - ERROR - alignment check failed function=a\n" * 3 + CLEAN.replace("7", "0")
+assert s.mcp_hits(FAILED) == (0, 3)
+assert s.mcp_hits("Traceback (most recent call last): boom") == (None, 0)
+
 print("scan_upstream self-check passed")
