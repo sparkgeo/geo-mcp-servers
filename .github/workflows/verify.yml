@@ -417,9 +417,15 @@ jobs:
   # A curated list is a point-in-time judgement published as if permanent.
   # Everything below re-earns that judgement every day.
   #
-  # It compares the live state of all 77 entries against servers.lock.json
-  # and opens one issue per real change. It reports only differences, so a
-  # quiet day produces no output.
+  # It compares the live state of every entry against the committed
+  # servers.lock.json, the last snapshot a human approved. The baseline only
+  # moves when someone commits a refreshed lockfile, so a change keeps being
+  # reported until it has been reviewed. Actionable changes go into one open
+  # `drift` issue, kept current, rather than a new issue every day. A quiet
+  # day produces no output.
+  #
+  # An entry missing from the lockfile (added since the last refresh) has no
+  # baseline and is not compared until the lockfile is refreshed.
   # ---------------------------------------------------------------------
   drift:
     name: Detect catalog drift
@@ -478,15 +484,19 @@ jobs:
                   return {"kind": "unknown"}
               owner, repo = parts[0], parts[1]
 
-              r = httpx.get(f"{API}/repos/{owner}/{repo}", headers=HEAD, timeout=30)
+              # follow_redirects: the API answers a renamed or transferred repo
+              # with a 301, and raise_for_status() raises on 3xx. Without this,
+              # the ownership check below could never fire.
+              r = httpx.get(f"{API}/repos/{owner}/{repo}", headers=HEAD, timeout=30,
+                            follow_redirects=True)
               if r.status_code == 404:
                   return {"kind": "github", "gone": True}
               r.raise_for_status()
               meta = r.json()
 
               branch = meta["default_branch"]
-              c = httpx.get(f"{API}/repos/{owner}/{repo}/commits/{branch}",
-                            headers=HEAD, timeout=30)
+              c = httpx.get(f"{API}/repos/{meta['full_name']}/commits/{branch}",
+                            headers=HEAD, timeout=30, follow_redirects=True)
 
               return {
                   "kind": "github",
@@ -522,11 +532,22 @@ jobs:
               new[key] = {"url": row["url"], "state": state,
                           "checked": datetime.now(timezone.utc).isoformat()}
 
+              name = row.get("name", key)
+
+              # The catalog URL should name the repo it resolves to. A mismatch
+              # is a rename or transfer, including one that happened before the
+              # baseline was taken, which the prev/state comparison cannot see.
+              if state.get("full_name"):
+                  want = "/".join(urlparse(row["url"]).path.strip("/").split("/")[:2])
+                  want = want.removesuffix(".git")
+                  if want.lower() != state["full_name"].lower():
+                      changes.append(("HIGH", name,
+                                      f"catalog URL names {want}, which now resolves to "
+                                      f"{state['full_name']}; re-check it and update servers.yaml"))
+
               prev = (old.get(key) or {}).get("state")
               if prev is None:
                   continue
-
-              name = row.get("name", key)
 
               # Ordered loudest first. Anything here means the entry is not
               # the artifact it was when a human approved it.
@@ -544,9 +565,24 @@ jobs:
               elif prev.get("head_sha") != state.get("head_sha"):
                   changes.append(("INFO", name, "new commits on the default branch"))
 
-              if state.get("kind") == "hosted" and state.get("status", 0) >= 400:
-                  changes.append(("HIGH", name,
-                                  f"hosted endpoint returned {state['status']}"))
+              if state.get("kind") == "hosted":
+                  # 401/403/405/406/429 mean the server answered but declined an
+                  # anonymous HEAD, the same rule check_health.py uses. Alert on a
+                  # change from up to down, not on an endpoint that always refuses.
+                  def up(s):
+                      code = s.get("status") or 0
+                      return "error" not in s and (code < 400 or code in (401, 403, 405, 406, 429))
+
+                  def final_host(s):
+                      return (urlparse(s.get("final_url") or "").hostname or "").lower()
+
+                  if up(prev) and not up(state):
+                      changes.append(("HIGH", name, "hosted endpoint is down: "
+                                      f"{state.get('status') or state.get('error')}"))
+                  elif final_host(prev) and final_host(state) \
+                          and final_host(prev) != final_host(state):
+                      changes.append(("HIGH", name, "hosted endpoint now redirects to another "
+                                      f"host: {final_host(prev)} -> {final_host(state)}"))
 
           lock_path.write_text(json.dumps(
               {"generated": datetime.now(timezone.utc).isoformat(), "entries": new},
@@ -554,33 +590,56 @@ jobs:
 
           rank = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "INFO": 3}
           actionable = [c for c in changes if c[0] != "INFO"]
-          body = "\n".join(f"- **{sev}** — {name}: {msg}"
-                           for sev, name, msg in sorted(changes, key=lambda c: rank[c[0]]))
 
+          def lines(cs):
+              return "\n".join(f"- **{sev}** — {name}: {msg}"
+                               for sev, name, msg in sorted(cs, key=lambda c: rank[c[0]]))
+
+          # The issue body holds only actionable changes and nothing that varies
+          # run to run (no dates, no INFO commit churn), so the issue step can
+          # tell a new problem from the same one reported again.
+          #
           # Written to a file, never to a step output that gets interpolated
-          # into a shell command. Every name in `body` comes from servers.yaml
+          # into a shell command. Every name in it comes from servers.yaml
           # or from an upstream repo's full_name, so it is attacker-influenced
           # text, and an expression interpolation would splice it into `run:`.
           with open("drift-body.md", "w") as fh:
-              fh.write((body or "No changes.") + "\n\n"
-                       "Each entry above changed since the last verified snapshot.\n"
-                       "Re-check the entry, then commit the refreshed `servers.lock.json`.\n")
+              fh.write((lines(actionable) or "No changes.") + "\n\n"
+                       "Each entry above changed since the last approved snapshot.\n"
+                       "Re-check each one. Then download the `servers-lock` artifact from the\n"
+                       "latest scheduled `verify` run (`gh run download <run-id> -n servers-lock`)\n"
+                       "and commit it as `servers.lock.json`. That moves the baseline; this issue\n"
+                       "can be closed once the next run is quiet.\n")
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"actionable={len(actionable)}\n")
 
-          print(body or "No changes detected.")
+          print(lines(changes) or "No changes detected.")
           PY
 
-      - name: Open an issue for actionable drift
+      # One open drift issue at a time. The baseline does not move until a
+      # human commits a refreshed lockfile, so the same changes come back every
+      # day; a new issue per run would bury a real one under duplicates. Edit
+      # the open issue instead, and comment only when its content changes, so
+      # a new problem still sends a notification.
+      - name: Open or update the drift issue
         if: steps.drift.outputs.actionable != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh issue create \
-            --title "Catalog drift: $(date -u +%Y-%m-%d)" \
-            --label "drift,security" \
-            --body-file drift-body.md
+          existing=$(gh issue list --label drift --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh issue create \
+              --title "Catalog drift: $(date -u +%Y-%m-%d)" \
+              --label "drift,security" \
+              --body-file drift-body.md
+          elif [ "$(gh issue view "$existing" --json body --jq .body)" != "$(cat drift-body.md)" ]; then
+            gh issue edit "$existing" --body-file drift-body.md
+            gh issue comment "$existing" --body "The drift list changed on $(date -u +%Y-%m-%d). The issue body shows the current state."
+          else
+            echo "Drift unchanged; #$existing is still current."
+          fi
 
       - name: Publish the refreshed lockfile
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
