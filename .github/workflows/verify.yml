@@ -26,14 +26,10 @@
 name: verify
 
 on:
+  # No path filter on pull_request: these jobs are required status checks on
+  # main, and a required check whose workflow is filtered out never reports,
+  # which leaves the PR blocked. The whole run takes about two minutes.
   pull_request:
-    paths:
-      - "servers.yaml"
-      - "servers.schema.json"
-      - "skill/**"
-      - "scripts/**"
-      - ".github/workflows/**"
-      - ".github/requirements/**"
   push:
     branches: [main]
   schedule:
