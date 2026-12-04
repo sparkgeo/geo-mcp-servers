@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Scan upstream source that changed since the approved snapshot. Advisory.
 
-    python scripts/scan_upstream.py TARGETS_JSON BODY_MD
+    python scripts/scan_upstream.py scan TARGETS_JSON
+    python scripts/scan_upstream.py merge LINES_MD BODY_MD
 
-Run by the drift job in verify.yml. TARGETS_JSON lists catalog repos whose
-default branch moved since servers.lock.json ({name, full_name, sha}). For
-each, fetch that exact commit and run:
+Run by verify.yml. `scan` runs in the upstream-scan job: TARGETS_JSON lists
+catalog repos whose default branch moved since servers.lock.json ({name,
+full_name, sha}). For each, fetch that exact commit and run:
 
   skill-scanner scan-all --recursive   offline; covers repos that ship agent
                                        skills (most MCP servers have none, and
@@ -13,7 +14,8 @@ each, fetch that exact commit and run:
   mcp-scanner behavioral               only when MCP_SCANNER_LLM_API_KEY is
                                        set: it sends source to an LLM
 
-Flagged repos become HIGH lines at the top of BODY_MD, the drift issue body.
+Flagged repos become HIGH lines in the `lines` step output. `merge` runs in
+the report job and puts them at the top of BODY_MD, the drift issue body.
 Scanner output is written only to the job summary, never to the issue: it
 quotes upstream code, which is attacker-controlled text.
 
@@ -28,6 +30,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 MAX_REPOS = 10  # shortcut: caps LLM cost per run; the rest wait for the next refresh
@@ -117,7 +120,7 @@ def add_to_body(body_path: Path, lines: list[str]) -> None:
     body_path.write_text("\n".join(lines) + "\n" + body, encoding="utf-8")
 
 
-def main(targets_path: str, body_path: str) -> int:
+def scan_all(targets_path: str) -> int:
     targets = json.loads(Path(targets_path).read_text())
     if len(targets) > MAX_REPOS:
         print(f"::notice::{len(targets)} upstream repos changed; scanning the first {MAX_REPOS}")
@@ -138,13 +141,24 @@ def main(targets_path: str, body_path: str) -> int:
                 lines.append(f"- **HIGH** — {t['name']}: upstream scan flagged commit "
                              f"`{t['sha'][:12]}` ({', '.join(hits)}). Advisory; "
                              f"details in the run's job summary.")
-    if lines:
-        add_to_body(Path(body_path), lines)
+    eof = f"EOF_{uuid.uuid4().hex}"
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as fh:
         fh.write(f"flagged={len(lines)}\n")
+        fh.write(f"lines<<{eof}\n" + "".join(f"{x}\n" for x in lines) + f"{eof}\n")
     print(f"{len(lines)} upstream repo(s) flagged")
     return 0
 
 
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["scan"] and len(argv) == 2:
+        return scan_all(argv[1])
+    if argv[:1] == ["merge"] and len(argv) == 3:
+        lines = [x for x in Path(argv[1]).read_text(encoding="utf-8").splitlines() if x.strip()]
+        if lines:
+            add_to_body(Path(argv[2]), lines)
+        return 0
+    sys.exit(__doc__)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main(*sys.argv[1:3]))
+    raise SystemExit(main(sys.argv[1:]))
