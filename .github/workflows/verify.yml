@@ -629,6 +629,11 @@ jobs:
           MCP_SCANNER_LLM_API_KEY: ${{ secrets.MCP_SCANNER_LLM_API_KEY }}
           MCP_SCANNER_LLM_MODEL: ${{ vars.MCP_SCANNER_LLM_MODEL }}
           MCP_SCANNER_LLM_BASE_URL: ${{ vars.MCP_SCANNER_LLM_BASE_URL }}
+          # Current models think before answering, and thinking counts against
+          # max_tokens: mcp-scanner's default of 1000 can cut the JSON verdict
+          # off. Its 30s default timeout is also short for a thinking model.
+          MCP_SCANNER_DEFAULT_LLM_MAX_TOKENS: "16000"
+          MCP_SCANNER_LLM_TIMEOUT: "120"
           GIT_LFS_SKIP_SMUDGE: "1"
           GIT_TERMINAL_PROMPT: "0"
         run: |
