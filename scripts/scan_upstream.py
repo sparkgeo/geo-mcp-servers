@@ -33,7 +33,9 @@ import tempfile
 import uuid
 from pathlib import Path
 
-MAX_REPOS = 10  # shortcut: caps LLM cost per run; the rest wait for the next refresh
+# shortcut: caps LLM cost per run; the rest wait for the next refresh. A full
+# rescan raises it through SCAN_MAX_REPOS.
+MAX_REPOS = int(os.environ.get("SCAN_MAX_REPOS", "10"))
 TIMEOUT = 600
 FULL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}")
 SHA = re.compile(r"[0-9a-f]{40}")

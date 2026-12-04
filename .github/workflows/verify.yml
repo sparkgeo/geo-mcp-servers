@@ -38,7 +38,7 @@ on:
   workflow_dispatch:
     inputs:
       full_rescan:
-        description: "Re-scan every entry, ignoring the lockfile cache"
+        description: "Scan the current upstream commit of every entry, not only those that moved"
         type: boolean
         default: false
 
@@ -458,6 +458,7 @@ jobs:
         id: drift
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FULL_RESCAN: ${{ inputs.full_rescan }}   # empty on schedule
         run: |
           python - <<'PY'
           import json, os, pathlib, uuid, yaml, httpx
@@ -525,6 +526,9 @@ jobs:
           old = lock.get("entries", {})
 
           new, changes, targets = {}, [], []
+          # A full rescan hands every GitHub entry's current commit to the
+          # upstream scan, for code approved before the scan existed.
+          full = os.environ.get("FULL_RESCAN") == "true"
           for row in rows:
               key = row.get("slug") or row["url"]
               try:
@@ -550,6 +554,10 @@ jobs:
                                       f"catalog URL names {want}, which now resolves to "
                                       f"{state['full_name']}; re-check it and update servers.yaml"))
 
+              if full and state.get("head_sha") and state.get("full_name"):
+                  targets.append({"name": name, "full_name": state["full_name"],
+                                  "sha": state["head_sha"]})
+
               prev = (old.get(key) or {}).get("state")
               if prev is None:
                   continue
@@ -572,7 +580,7 @@ jobs:
 
               # Any move of the default branch is new code nobody has reviewed:
               # hand it to the upstream scan step below.
-              if state.get("head_sha") and state.get("full_name") \
+              if not full and state.get("head_sha") and state.get("full_name") \
                       and prev.get("head_sha") != state["head_sha"]:
                   targets.append({"name": name, "full_name": state["full_name"],
                                   "sha": state["head_sha"]})
@@ -702,6 +710,9 @@ jobs:
         id: scan
         env:
           TARGETS: ${{ needs.drift.outputs.targets }}
+          # The daily cap keeps a busy day's LLM cost bounded; a full rescan
+          # (manual only) scans every entry, about 125.
+          SCAN_MAX_REPOS: ${{ inputs.full_rescan && '500' || '10' }}
           MCP_SCANNER_LLM_API_KEY: ${{ secrets.MCP_SCANNER_LLM_API_KEY }}
           MCP_SCANNER_LLM_MODEL: ${{ vars.MCP_SCANNER_LLM_MODEL }}
           MCP_SCANNER_LLM_BASE_URL: ${{ vars.MCP_SCANNER_LLM_BASE_URL }}
