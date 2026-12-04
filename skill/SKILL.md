@@ -80,6 +80,7 @@ resolved `$REPO` in every command below.
        vendor_orgs: [<github-org>]                   # REQUIRED when official + a github.com URL (must equal the repo owner)
        vendor_domain: <example.com>                  # REQUIRED when official + non-GitHub URL, AND for any hosted entry (URL host must equal it or be a subdomain)
        deployment: <local | hosted | local+hosted | self-hosted | addin | unknown>   # optional; see below
+       mcp_endpoint: <https://mcp.example.com/mcp>   # optional; the vendor's MCP URL, if tools/list works without signing in (host within vendor_domain)
        watch: true                                   # ONLY if not generally available yet (beta/waitlist) — renders ⏳ pending
        experimental: true                            # ONLY if available but the author calls it beta/test/experimental — renders 🧪
        tags: [<keywords>]
@@ -98,7 +99,9 @@ resolved `$REPO` in every command below.
      `hosted` (the vendor runs it; you connect to their URL), `local+hosted` (source you can run, plus a
      public endpoint the vendor runs), `self-hosted` (you deploy it as an HTTP service), `addin` (runs inside
      a desktop app). `check_health.py` suggests a value for entries that have none.
-   - **Hosted services**: set `deployment: hosted` + `vendor_domain`.
+   - **Hosted services**: set `deployment: hosted` + `vendor_domain`. If the server's MCP URL
+     answers `tools/list` without signing in, also set `mcp_endpoint`: CI then fingerprints the
+     tool list daily and flags any change after approval.
    - **Not yet GA** (private beta / waitlist): set `watch: true`.
    - **Available but not stable** (the author's own words: beta, test release, pre-release,
      experimental, untested on real software): set `experimental: true`. Never set it on

@@ -220,6 +220,9 @@ jobs:
       # `format: uri` silently, so any string starting https:// would pass.
       - run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
 
+      - name: Self-check the MCP tool-list client
+        run: python scripts/test_mcp_tools.py
+
       - name: Check schema, categories, and uniqueness
         run: |
           python - <<'PY'
@@ -386,6 +389,15 @@ jobs:
                             f"declared vendor domain '{domain}'")
                       fail = True
 
+              # The drift job fingerprints the tool list at mcp_endpoint, which
+              # only means something if the endpoint is the vendor's own.
+              if r.get("mcp_endpoint"):
+                  ep = (urlparse(r["mcp_endpoint"]).hostname or "").lower()
+                  if not (domain and (ep == domain or ep.endswith("." + domain))):
+                      print(f"::error::{name}: mcp_endpoint host '{ep}' is outside the "
+                            f"declared vendor domain '{domain or '(none)'}'")
+                      fail = True
+
               if r.get("official") and host in ("github.com", "www.github.com"):
                   owner = urlparse(r["url"]).path.strip("/").split("/")[0].lower()
                   allowed = [o.lower() for o in r.get("vendor_orgs", [])]
@@ -468,7 +480,9 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}    # the cron that fired, if any
         run: |
           python - <<'PY'
-          import json, os, pathlib, uuid, yaml, httpx
+          import json, os, pathlib, sys, uuid, yaml, httpx
+          sys.path.insert(0, "scripts")
+          import mcp_tools
           from datetime import datetime, timezone
           from urllib.parse import urlparse
 
@@ -546,6 +560,9 @@ jobs:
               key = row.get("slug") or row["url"]
               try:
                   state = resolve(row["url"])
+                  if row.get("mcp_endpoint"):
+                      # Never raises; adds "tools" or "tools_error".
+                      state.update(mcp_tools.tools_state(row["mcp_endpoint"]))
               except Exception as exc:
                   print(f"::warning::{key}: {exc}")
                   new[key] = old.get(key, {})
@@ -613,6 +630,18 @@ jobs:
                           and final_host(prev) != final_host(state):
                       changes.append(("HIGH", name, "hosted endpoint now redirects to another "
                                       f"host: {final_host(prev)} -> {final_host(state)}"))
+
+              # A hosted server's tool list is what an agent is handed, and its
+              # operator can change it at any time. Only hashes and counts are
+              # compared and reported: tool text is the operator's, and must not
+              # reach the issue.
+              if prev.get("tools") is not None and state.get("tools") is not None:
+                  delta = mcp_tools.diff(prev["tools"], state["tools"])
+                  if delta:
+                      changes.append(("HIGH", name, f"MCP tool list changed since approval: {delta}"))
+              elif prev.get("tools") is not None and state.get("tools_error"):
+                  changes.append(("MEDIUM", name, "MCP tool list no longer readable: "
+                                  f"{state['tools_error']}"))
 
           new_lock = {"generated": datetime.now(timezone.utc).isoformat(), "entries": new}
 

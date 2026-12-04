@@ -76,6 +76,13 @@
           "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
         },
 
+        "mcp_endpoint": {
+          "description": "The Streamable HTTP URL of the MCP server the vendor runs, when it serves its tool list without signing in. The daily drift check fingerprints that list (names, descriptions, input schemas) and reports any change since the last approved snapshot, the hosted counterpart of the upstream source scan. Needs vendor_domain: the host must equal it or be a subdomain of it. Same character rules as url.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s()\\[\\]<>{}\"'`|\\\\]+$"
+        },
+
         "deployment": {
           "description": "Where the server runs and who runs it. local = you install it and your client starts it (stdio); hosted = the vendor runs it and you connect to their URL; local+hosted = source you can run yourself plus a public endpoint the vendor runs; self-hosted = you deploy it as a service and connect over HTTP; addin = runs inside a desktop application. 'hosted' entries have no source to scan, so CI can only check that the endpoint is still live and still itself.",
           "type": "string",

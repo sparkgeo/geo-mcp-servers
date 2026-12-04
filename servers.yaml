@@ -1268,6 +1268,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: geobble.com
+    mcp_endpoint: https://api.geobble.com/mcp
     tags: [maps, publishing, gis, postgis, spatial-analysis, oauth]
     note: "OAuth 2.1 + PKCE; RFC 9728 protected-resource metadata at geobble.com/.well-known/oauth-protected-resource. Tool catalog is readable unauthenticated (64 tools); tools/call requires a bearer token."
     added: 2026-10-16
@@ -1354,6 +1355,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: nostairsplease.com
+    mcp_endpoint: https://nostairsplease.com/mcp
     tags: [music-venues, tour-routing, geocoding, hosted]
     note: "endpoint https://nostairsplease.com/mcp (Streamable HTTP, OAuth 2.1 + DCR); directory at https://nostairsplease.com/venues; MCP Registry: com.nostairsplease/mcp"
     added: 2026-11-15
