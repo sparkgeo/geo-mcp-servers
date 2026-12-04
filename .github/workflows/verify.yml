@@ -708,6 +708,7 @@ jobs:
           MCP_SCANNER_LLM_TIMEOUT: "120"
           GIT_LFS_SKIP_SMUDGE: "1"
           GIT_TERMINAL_PROMPT: "0"
+          PYTHONUNBUFFERED: "1"   # show progress live; one repo can take minutes
         run: |
           printf '%s' "$TARGETS" > "$RUNNER_TEMP/scan-targets.json"
           # One lock or the other, never both: mcp-scanner.txt is scanners.txt

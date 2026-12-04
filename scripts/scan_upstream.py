@@ -130,6 +130,7 @@ def scan_all(targets_path: str) -> int:
             if not valid(t):
                 print(f"::warning::skipping malformed target {t!r}")
                 continue
+            print(f"[{i + 1}/{min(len(targets), MAX_REPOS)}] {t['full_name']} @ {t['sha'][:12]}", flush=True)
             src = Path(tmp) / str(i)
             try:
                 fetch(t, src)
