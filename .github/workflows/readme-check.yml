@@ -14,6 +14,7 @@ on:
       - scripts/generate_readme.py
       - scripts/test_generate_readme.py
       - .github/workflows/readme-check.yml
+      - .github/requirements/ci.txt
   push:
     branches: [main]
     paths:
@@ -23,6 +24,7 @@ on:
       - scripts/generate_readme.py
       - scripts/test_generate_readme.py
       - .github/workflows/readme-check.yml
+      - .github/requirements/ci.txt
 
 permissions:
   contents: read
@@ -47,7 +49,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/ci.txt'
       - name: Self-check the generator's escaping
         run: python scripts/test_generate_readme.py
       - name: Verify README matches servers.yaml

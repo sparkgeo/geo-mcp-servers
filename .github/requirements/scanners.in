@@ -1,0 +1,5 @@
+# Scanners for the self-scan job. Locked with hashes in scanners.txt.
+# Regenerate: pip-compile --generate-hashes --allow-unsafe --strip-extras scanners.in  (Python 3.12)
+# PyPI names are cisco-ai-*; the unprefixed cisco-skill-scanner / cisco-mcp-scanner do not exist.
+cisco-ai-skill-scanner
+skillspector
