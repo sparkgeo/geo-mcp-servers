@@ -163,6 +163,9 @@ jobs:
           python scripts/test_check_text.py
           python scripts/check_text.py
 
+      - name: Self-check the upstream scan script
+        run: python scripts/test_scan_upstream.py
+
   # ---------------------------------------------------------------------
   # 2. Schema.
   #
@@ -417,6 +420,12 @@ jobs:
     name: Detect catalog drift
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # The upstream scan's LLM key lives in this environment, which only main
+    # may use, so no other branch or workflow can read it. deployment: false
+    # reads the environment's secrets without recording a deployment per run.
+    environment:
+      name: upstream-scan
+      deployment: false
     permissions:
       contents: read
       issues: write            # the only way drift reaches a human
@@ -505,7 +514,7 @@ jobs:
           lock = json.loads(lock_path.read_text()) if lock_path.exists() else {"entries": {}}
           old = lock.get("entries", {})
 
-          new, changes = {}, []
+          new, changes, targets = {}, [], []
           for row in rows:
               key = row.get("slug") or row["url"]
               try:
@@ -550,6 +559,13 @@ jobs:
                   changes.append(("MEDIUM", name, "repository archived upstream"))
               elif prev.get("head_sha") != state.get("head_sha"):
                   changes.append(("INFO", name, "new commits on the default branch"))
+
+              # Any move of the default branch is new code nobody has reviewed:
+              # hand it to the upstream scan step below.
+              if state.get("head_sha") and state.get("full_name") \
+                      and prev.get("head_sha") != state["head_sha"]:
+                  targets.append({"name": name, "full_name": state["full_name"],
+                                  "sha": state["head_sha"]})
 
               if state.get("kind") == "hosted":
                   # 401/403/405/406/429 mean the server answered but declined an
@@ -597,11 +613,48 @@ jobs:
                        "and commit it as `servers.lock.json`. That moves the baseline; this issue\n"
                        "can be closed once the next run is quiet.\n")
 
+          with open("scan-targets.json", "w") as fh:
+              json.dump(targets, fh)
+
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"actionable={len(actionable)}\n")
+              fh.write(f"scan_targets={len(targets)}\n")
 
           print(lines(changes) or "No changes detected.")
           PY
+
+      # Scan the new code in upstream repos that moved since the approved
+      # snapshot. Advisory: a verdict on someone else's code is evidence for a
+      # reviewer, so this never fails the job. Flagged repos are added to the
+      # drift issue as HIGH lines; full scanner output goes to the job summary.
+      #
+      # skill-scanner always runs (offline; only finds anything in repos that
+      # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
+      # it runs only when the MCP_SCANNER_LLM_API_KEY secret is set, with the
+      # model in the MCP_SCANNER_LLM_MODEL variable (any LiteLLM model name)
+      # and MCP_SCANNER_LLM_BASE_URL if the provider needs one. No GitHub
+      # token is passed to this step, and upstream code is never executed.
+      - name: Scan changed upstream source (advisory)
+        id: scan
+        if: steps.drift.outputs.scan_targets != '0'
+        continue-on-error: true
+        env:
+          MCP_SCANNER_LLM_API_KEY: ${{ secrets.MCP_SCANNER_LLM_API_KEY }}
+          MCP_SCANNER_LLM_MODEL: ${{ vars.MCP_SCANNER_LLM_MODEL }}
+          MCP_SCANNER_LLM_BASE_URL: ${{ vars.MCP_SCANNER_LLM_BASE_URL }}
+          # Current models think before answering, and thinking counts against
+          # max_tokens: mcp-scanner's default of 1000 can cut the JSON verdict
+          # off. Its 30s default timeout is also short for a thinking model.
+          MCP_SCANNER_DEFAULT_LLM_MAX_TOKENS: "16000"
+          MCP_SCANNER_LLM_TIMEOUT: "120"
+          GIT_LFS_SKIP_SMUDGE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt
+          if [ -n "$MCP_SCANNER_LLM_API_KEY" ]; then
+            pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/mcp-scanner.txt
+          fi
+          python scripts/scan_upstream.py scan-targets.json drift-body.md
 
       # One open drift issue at a time. The baseline does not move until a
       # human commits a refreshed lockfile, so the same changes come back every
@@ -609,7 +662,7 @@ jobs:
       # the open issue instead, and comment only when its content changes, so
       # a new problem still sends a notification.
       - name: Open or update the drift issue
-        if: steps.drift.outputs.actionable != '0'
+        if: steps.drift.outputs.actionable != '0' || (steps.scan.outputs.flagged || '0') != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
