@@ -41,9 +41,11 @@ We do not list:
   about identifiable people**, such as public investigation or case-file
   platforms, even when they expose some geospatial tools.
 
-A listing is not an endorsement. We check that a server exists, can be verified
-and does geospatial work. We do not audit its code, security, data accuracy or
-operator, and we are not responsible for its content or behaviour.
+A listing is not an endorsement or a recommendation. We check that a server
+exists, can be verified and does geospatial work. We do not audit its code,
+security, data accuracy or operator, and we are not responsible for its content
+or behaviour. Our automated checks exist to keep the list accurate, not to
+assess servers.
 
 If you are not sure whether a server fits, open a
 [New server issue](../../issues/new?template=new-server.yml) and ask.

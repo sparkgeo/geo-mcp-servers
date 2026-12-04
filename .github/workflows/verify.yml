@@ -1,6 +1,7 @@
 # .github/workflows/verify.yml
 #
-# Verification for a catalog that recommends third-party MCP servers.
+# Verification for a catalog that lists third-party MCP servers. It lists;
+# it does not recommend or vouch for them.
 #
 # The unit of risk here is not this repo's code. It is the 81 external
 # repos and hosted endpoints in servers.yaml, plus the skill/ directory
