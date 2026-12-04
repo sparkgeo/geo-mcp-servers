@@ -429,6 +429,7 @@ servers:
     author: Wheremind
     deployment: hosted
     vendor_domain: wheremind.ai
+    mcp_endpoint: https://wheremind.ai/mcp
     tags: [places, geocoding, reverse-geocoding, routing, directions, hosted]
     note: private beta (request an invite at wheremind.ai); endpoint https://wheremind.ai/mcp (streamable HTTP, OAuth with email-code sign-in or stored Bearer); agent docs at https://wheremind.ai/llms.txt
     watch: true
@@ -1038,6 +1039,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: regrid.com
+    mcp_endpoint: https://support.regrid.com/mcp
     tags: [regrid, parcels, cadastral, hosted]
     added: 2026-08-05
   - name: Landstats Parcel MCP Server
@@ -1293,6 +1295,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: zip-codes.com
+    mcp_endpoint: https://mcp.zip-codes.com/mcp
     tags: [zip-codes, postal-codes, address-validation, census, canada, hosted]
     note: "endpoint https://mcp.zip-codes.com/mcp (streamable HTTP); keyless demo mode, free API key (X-Api-Key header) gives 2,500 credits/day; MCP Registry: com.zip-codes/api"
     added: 2026-10-20
@@ -1368,6 +1371,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: openmapp.com
+    mcp_endpoint: https://www.openmapp.com/mcp
     tags: [bjj, martial-arts, gyms, places, hosted]
     note: "endpoint https://www.openmapp.com/mcp (Streamable HTTP, no auth); listing manifest at github.com/burmanharry/openmapp; MCP Registry: com.openmapp/openmapp"
     added: 2026-11-16
@@ -1416,6 +1420,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: climatch.co
+    mcp_endpoint: https://climatch.co/mcp
     tags: [climate-normals, terraclimate, geonames, crop-suitability, ecocrop, hosted]
     note: "endpoint https://climatch.co/mcp (Streamable HTTP, no auth, read-only); data from TerraClimate, GeoNames and FAO ECOCROP; MCP Registry: io.github.burmanharry/climatch"
     added: 2026-11-22
@@ -1441,6 +1446,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: geloky.com
+    mcp_endpoint: https://geloky.com/mcp
     tags: [geocoding, reverse-geocoding, batch-geocoding, distance, routing, hosted]
     note: "endpoint https://geloky.com/mcp (streamable HTTP); API key in X-Api-Key or Authorization: Bearer; $0.001 per lookup from a prepaid wallet, $10 bonus on the first top-up; MCP Registry: com.geloky/geocoding"
     added: 2026-11-26
@@ -1465,6 +1471,7 @@ servers:
     official: true
     deployment: hosted
     vendor_domain: restosignals.com
+    mcp_endpoint: https://api.restosignals.com/mcp
     tags: [restaurants, bars, liquor-licenses, permits, hosted]
     note: "endpoint https://api.restosignals.com/mcp (Streamable HTTP, OAuth 2.1 + DCR, or X-API-Key); coverage tool needs no auth; free tier 100 credits, then paid; docs and client config at github.com/paperandbeyond23-gif/restosignals-mcp; MCP Registry: com.restosignals/restosignals"
     added: 2026-12-01
