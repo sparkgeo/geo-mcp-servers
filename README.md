@@ -33,17 +33,17 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**125 servers tracked** across 14 categories.
+**126 servers tracked** across 14 categories.
 
 _Health checked 2026-12-01 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 34 · ⏳ pending 2 · 🔴 archived 2 · 🔴 unreachable 1._
 
 
-_Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 58 · 🟥 paywalled 10._
+_Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10._
 
 ### Categories
 
 - [Geocoding & place search](#geocoding--place-search) (20)
-- [Routing, isochrones & navigation](#routing-isochrones--navigation) (2)
+- [Routing, isochrones & navigation](#routing-isochrones--navigation) (3)
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
 - [Remote sensing, STAC & earth observation](#remote-sensing-stac--earth-observation) (17)
@@ -88,6 +88,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 58 · 🟥 paywalled 10.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OSRM MCP](https://github.com/pipeworx-io/mcp-osrm) | Routing, distances & travel times via OSRM, with map-matching & trip optimization | TypeScript<br>local+hosted | Pipeworx (uses OSRM) | community | 🟩 open | 🟢 active |
 | [valhalla-mcp](https://github.com/aatakansalar/valhalla-mcp) | Valhalla OSM routing engine — routing, isochrones, tiles, matrix | TypeScript<br>local | Atakan Salar | community | 🟩 open | 🟡 stale |
+| [à portée](https://aportee.ca/dev/mcp) | Walking, cycling and transit times from any point in Canada to everyday places (groceries, pharmacies, schools, parks and more), nearest named places by walk, reachable areas and trip-window checks | hosted | Ammil Industries | official | 🟦 commercial | — |
 
 ### Maps, tiles & commercial platforms
 

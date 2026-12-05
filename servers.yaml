@@ -545,6 +545,18 @@ servers:
     tags: [osrm, routing, matrix, map-matching]
     note: routes via OSRM's public demo server by default — point at your own OSRM instance for production
     added: 2026-08-26
+  - name: à portée
+    access: commercial
+    url: https://aportee.ca/dev/mcp
+    description: Walking, cycling and transit times from any point in Canada to everyday places (groceries, pharmacies, schools, parks and more), nearest named places by walk, reachable areas and trip-window checks
+    category: routing
+    author: Ammil Industries
+    official: true
+    deployment: hosted
+    vendor_domain: aportee.ca
+    tags: [travel-time, isochrones, transit, walking, cycling, amenities, canada, h3, osm]
+    note: "Streamable HTTP endpoint https://aportee.ca/v1/mcp, no key needed to start; a free API key (X-Api-Key) raises the daily limit and adds batches and routes; Reach tools need a membership. Client config at github.com/ammil-industries/aportee-mcp (MIT); registry name ca.aportee/aportee"
+    added: 2026-12-04
 
   # ---- Remote sensing, STAC & earth observation ----
   - name: planetary-computer-mcp
