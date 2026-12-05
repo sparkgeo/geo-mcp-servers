@@ -14,8 +14,10 @@ full_name, sha}). For each, fetch that exact commit and run:
   mcp-scanner behavioral               only when MCP_SCANNER_LLM_API_KEY is
                                        set: it sends source to an LLM
 
-Flagged repos become HIGH lines in the `lines` step output. `merge` runs in
-the report job and puts them at the top of BODY_MD, the drift issue body.
+Repos with findings become "Re-check" lines in the `lines` step output.
+`merge` runs in the report job and puts them at the top of BODY_MD, the drift
+issue body. The issue is public and the repo lists servers without assessing
+them, so these lines only point a maintainer at an entry; they give no verdict.
 Scanner output is written only to the job summary, never to the issue: it
 quotes upstream code, which is attacker-controlled text.
 
@@ -108,7 +110,7 @@ def scan(t: dict, src: Path) -> list[str]:
     if hits is None:
         print(f"::warning::{t['full_name']}: skill-scanner gave no readable result")
     elif hits:
-        flagged.append(f"skill-scanner: {hits} critical/high")
+        flagged.append(f"skill-scanner: {hits}")
 
     if os.environ.get("MCP_SCANNER_LLM_API_KEY"):
         rc, out = run(["mcp-scanner", "--severity-filter", "high", "--format", "summary",
@@ -122,7 +124,7 @@ def scan(t: dict, src: Path) -> list[str]:
                 print(f"::warning::{t['full_name']}: {failed} mcp-scanner LLM check(s) failed; "
                       f"the result covers only the checks that ran")
             if unsafe:
-                flagged.append(f"mcp-scanner: {unsafe} high")
+                flagged.append(f"mcp-scanner: {unsafe}")
     return flagged
 
 
@@ -163,9 +165,9 @@ def scan_all(targets_path: str) -> int:
                 continue
             hits = scan(t, src)
             if hits:
-                lines.append(f"- **HIGH** — {t['name']}: upstream scan flagged commit "
-                             f"`{t['sha'][:12]}` ({', '.join(hits)}). Advisory; "
-                             f"details in the run's job summary.")
+                lines.append(f"- **Re-check** — {t['name']}: the upstream scan reported findings "
+                             f"at commit `{t['sha'][:12]}` ({', '.join(hits)}). Not a verdict "
+                             f"on the server; details in the run's job summary.")
     eof = f"EOF_{uuid.uuid4().hex}"
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as fh:
         fh.write(f"flagged={len(lines)}\n")

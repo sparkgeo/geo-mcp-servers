@@ -654,8 +654,9 @@ jobs:
   # ---------------------------------------------------------------------
   # Upstream scan: newly added entries daily, every entry weekly (see the
   # drift step for which runs scan what). Advisory: a verdict on someone else's code is evidence for a
-  # reviewer, so this job never fails the run. Flagged repos become HIGH
-  # lines in the drift issue; full scanner output goes to the job summary.
+  # reviewer, so this job never fails the run. Repos with findings become
+  # neutral "Re-check" lines in the drift issue (a pointer, not a verdict);
+  # full scanner output goes to the job summary.
   #
   # skill-scanner always runs (offline; only finds anything in repos that
   # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
