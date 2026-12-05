@@ -35,7 +35,7 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 **126 servers tracked** across 14 categories.
 
-_Health checked 2026-12-01 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 34 · ⏳ pending 2 · 🔴 archived 2 · 🔴 unreachable 1._
+_Health checked 2026-12-04 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 36 · ⏳ pending 2 · 🔴 archived 2._
 
 
 _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10._
@@ -61,7 +61,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10.
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BuddyGeo MCP](https://github.com/BuddyGeo/buddygeo-mcp) | Hosted OAuth 2.1 and zero-dependency stdio MCP server with 11 OSM, PostGIS, and Valhalla tools — AI messy-address repair, spatial Q&A, geocoding, routes, isochrones, matrices, and nearby places | JavaScript<br>local+hosted | BuddyGeo | official | 🟦 commercial | — |
+| [BuddyGeo MCP](https://github.com/BuddyGeo/buddygeo-mcp) | Hosted OAuth 2.1 and zero-dependency stdio MCP server with 11 OSM, PostGIS, and Valhalla tools — AI messy-address repair, spatial Q&A, geocoding, routes, isochrones, matrices, and nearby places | JavaScript<br>local+hosted | BuddyGeo | official | 🟦 commercial | 🟢 active |
 | [Geloky Geocoding MCP](https://geloky.com/help-api#mcp) | Hosted batch geocoding and reverse geocoding (up to 50 addresses a call), road distances and multi-stop routes from addresses or points, and the nearest location for each customer | hosted | Geloky | official | 🟥 paywalled | ⚪ hosted |
 | [Geoapify MCP Server (community)](https://github.com/OriShmila/geoapify-mcp-server) | Geoapify geocoding, reverse geocoding, places, routing, isolines & travel-time | Python<br>local | OriShmila | community | 🟦 commercial | 🟡 stale |
 | [Geoapify MCP Server (official)](https://apidocs.geoapify.com/mcp) | Geocoding, reverse geocoding, place search, routing, route matrices, and GeoJSON geometry operations | hosted | Geoapify | official | 🟦 commercial | ⚪ hosted |
@@ -88,7 +88,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10.
 | --- | --- | --- | --- | --- | --- | --- |
 | [OSRM MCP](https://github.com/pipeworx-io/mcp-osrm) | Routing, distances & travel times via OSRM, with map-matching & trip optimization | TypeScript<br>local+hosted | Pipeworx (uses OSRM) | community | 🟩 open | 🟢 active |
 | [valhalla-mcp](https://github.com/aatakansalar/valhalla-mcp) | Valhalla OSM routing engine — routing, isochrones, tiles, matrix | TypeScript<br>local | Atakan Salar | community | 🟩 open | 🟡 stale |
-| [à portée](https://aportee.ca/dev/mcp) | Walking, cycling and transit times from any point in Canada to everyday places (groceries, pharmacies, schools, parks and more), nearest named places by walk, reachable areas and trip-window checks | hosted | Ammil Industries | official | 🟦 commercial | — |
+| [à portée](https://aportee.ca/dev/mcp) | Walking, cycling and transit times from any point in Canada to everyday places (groceries, pharmacies, schools, parks and more), nearest named places by walk, reachable areas and trip-window checks | hosted | Ammil Industries | official | 🟦 commercial | ⚪ hosted |
 
 ### Maps, tiles & commercial platforms
 
@@ -149,7 +149,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10.
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
 | [aqicn-mcp](https://github.com/mattmarcin/aqicn-mcp) | Real-time air quality from the World Air Quality Index (AQICN) by city or coordinates | local | mattmarcin | community | 🟨 free | 🟡 stale |
-| [Climatch](https://climatch.co/agents) | Monthly climate normals (TerraClimate 1991-2020) for 31,000+ towns: similar-climate search, town comparisons, best weather by month and crop suitability (FAO ECOCROP) | hosted | Harry Burman | official | 🟨 free | 🔴 unreachable |
+| [Climatch](https://climatch.co/agents) | Monthly climate normals (TerraClimate 1991-2020) for 31,000+ towns: similar-climate search, town comparisons, best weather by month and crop suitability (FAO ECOCROP) | hosted | Harry Burman | official | 🟨 free | ⚪ hosted |
 | [dynamical.org Weather & Climate Catalog](https://github.com/dynamical-org/mcp) | Hosted server over dynamical.org's open STAC catalog of cloud-optimized weather & climate archives and forecasts (GFS, HRRR, ECMWF/AIFS) — dataset search & docs, ready-to-run xarray/Zarr/Icechunk snippets, forecast-run freshness | Python<br>local+hosted | dynamical.org | official | 🟩 open | 🟢 active |
 | [Government of Canada Weather MCP](https://github.com/SeanLF/weather-mcp) | 5-day weather forecasts for any location in Canada (by latitude/longitude) via the Government of Canada Weather API | Python<br>local | SeanLF | community | 🟩 open | 🟡 stale |
 | [mcp_weather_server](https://github.com/isdaniel/mcp_weather_server) | Weather info via the Open-Meteo API | Python<br>local | isdaniel | community | 🟩 open | 🟢 active |
