@@ -1494,7 +1494,7 @@ servers:
   - name: Invariant Earth MCP
     access: free
     url: https://docs.invariant-ai.com/mcp/installation
-    description: Facts about any US coordinate — FEMA flood zone, wetlands, elevation, soils, nearest substations & lines, hazards, parcel owner & zoning, building permits
+    description: Data infrastructure for the physical world — 1,000+ US fields in one API and MCP server — parcels & owners, FEMA flood, wetlands, terrain, soils, substations & lines, permits, hazards, marine war risk
     category: data_access
     author: Invariant AI
     official: true
