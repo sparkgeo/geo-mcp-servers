@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**126 servers tracked** across 14 categories.
+**127 servers tracked** across 14 categories.
 
 _Health checked 2026-12-04 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 36 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10._
+_Access: 🟩 open 50 · 🟨 free 8 · 🟦 commercial 59 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -50,7 +50,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10.
 - [Weather & climate](#weather--climate) (13)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (8)
-- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (12)
+- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (13)
 - [Parcels & property](#parcels--property) (6)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
@@ -204,6 +204,7 @@ _Access: 🟩 open 50 · 🟨 free 7 · 🟦 commercial 59 · 🟥 paywalled 10.
 | [geoDB (mineral exploration)](https://geodb.io/connect-ai/) | Hosted remote MCP over a mineral-exploration system of record, reading and writing drill holes, assays, QA/QC, geophysics and claims through a scoped, revocable, logged grant, with dry run, confirm and undo on every write | hosted | geoDB | official | 🟥 paywalled | ⚪ hosted |
 | [GeoLens MCP](https://github.com/geolens-io/geolens) | Read-only access to a self-hosted GeoLens instance: catalog search, dataset schemas, GeoJSON features, saved maps & sandboxed read-only SQL | Python<br>local | GeoLens | official | 🟩 open | 🟢 active |
 | [geonode-mcp](https://github.com/christianbraun/geonode-mcp) | Search, edit metadata/permissions, upload datasets and transfer ownership on a GeoNode catalogue, every call made as the logged-in user via OAuth2 | Python<br>self-hosted | Christian Braun | community | 🟩 open | 🟢 active |
+| [Invariant Earth MCP](https://docs.invariant-ai.com/mcp/installation) | Facts about any US coordinate — FEMA flood zone, wetlands, elevation, soils, nearest substations & lines, hazards, parcel owner & zoning, building permits | hosted | Invariant AI | official | 🟨 free | — |
 | [mcp-earthscope-fdsn](https://github.com/pipeworx-io/mcp-earthscope-fdsn) | FDSN seismic web services (EarthScope endpoints) — seismometer station metadata, waveform data availability & regional earthquake catalogues | TypeScript<br>local+hosted | Pipeworx (uses EarthScope FDSN services) | community | 🟩 open | 🟢 active |
 | [Registry of Open Data on AWS MCP (RODA)](https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server) | Search and explore the Registry of Open Data on AWS — 1,000+ public S3 datasets incl. satellite imagery, climate & weather: tag/org/licence search, STAC-endpoint discovery, bucket preview and file sampling | Python<br>local | AWS (awslabs) | official 🧪 | 🟩 open | 🟢 active |
 | [Scigantic MCP](https://github.com/Scigantic/scigantic-mcp) | Cross-domain scientific dataset catalog and schema cards (genomics, proteomics, imaging, and a large Earth-observation/geospatial footprint), with per-dataset access snippets for agents | Python<br>local+hosted | Scigantic | official | 🟨 free | 🟢 active |
