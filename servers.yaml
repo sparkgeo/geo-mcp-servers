@@ -1494,12 +1494,12 @@ servers:
   - name: Invariant Earth MCP
     access: free
     url: https://docs.invariant-ai.com/mcp/installation
-    description: Data infrastructure for the physical world — 1,000+ US fields in one API and MCP server — parcels & owners, FEMA flood, wetlands, terrain, soils, substations & lines, permits, hazards, marine war risk
+    description: Data infrastructure for the physical world — one API and MCP server over 500+ data sources and 1,000+ US fields across land, power, water, environment, hazards, infrastructure, permits and maritime
     category: data_access
     author: Invariant AI
     official: true
     deployment: hosted
     vendor_domain: invariant-ai.com
-    tags: [flood, wetlands, elevation, soils, substations, parcels, permits, hosted]
+    tags: [data-infrastructure, physical-world, land, energy, infrastructure, environment, maritime, ai-agents, hosted]
     note: "remote endpoint https://api.invariant-ai.com/mcp (OAuth sign-in or free API key); listed in the official MCP Registry as io.github.in-variant/invariant-earth"
     added: 2026-12-07
