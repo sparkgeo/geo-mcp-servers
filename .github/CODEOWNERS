@@ -13,8 +13,9 @@
 # parts (schema, provenance, link and hidden-text injection), and it changes
 # often. It needs CI plus one maintainer.
 #
-# Branch protection on main requires code-owner review, with no approval
-# required on other paths.
+# Branch protection on main requires one approving review on every PR. On
+# the paths below, that approval must come from a code owner; on any other
+# path, any maintainer with write access can give it.
 /.github/              @willcadell @ms280690
 /scripts/              @willcadell @ms280690
 /skill/                @willcadell @ms280690
