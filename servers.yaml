@@ -1491,3 +1491,15 @@ servers:
     tags: [geocoding, reverse-geocoding, openstreetmap, nominatim, valhalla, routing, isochrones, postgis, address-cleaning, hosted]
     note: "endpoint https://www.buddygeo.com/v1/mcp (Streamable HTTP + OAuth 2.1/PKCE or X-API-Key) and npx @buddygeo/mcp-server; 2,500 free monthly credits + 250 AI actions with hard cap by default; MCP Registry: com.buddygeo/mcp"
     added: 2026-12-02
+  - name: Propheus Digital Atlas
+    access: commercial
+    url: https://propheus.com/digital-atlas/mcp
+    description: "U.S. location intelligence across 10 spatial scales (national to block group and Uber H3): 269 metrics covering demographics, income, housing, mobility, POI, catchments, area rankings, and lookalikes"
+    category: data_access
+    author: Propheus
+    official: true
+    deployment: hosted
+    vendor_domain: propheus.com
+    tags: [demographics, location-intelligence, h3, census, poi, catchments, site-selection, us-data, hosted]
+    note: "endpoint https://mcp.propheus.com/mcp (Streamable HTTP, OAuth 2.1 or Bearer API key); 1,000 free starter credits, no card required; client configs at github.com/Propheus/digital-atlas; MCP Registry: com.propheus/digital-atlas"
+    added: 2026-12-08
