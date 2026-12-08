@@ -112,7 +112,7 @@ These capabilities have no dedicated server in the catalog. Some may exist but n
 | Public transit (GTFS, schedules, real-time) | Transit travel times to everyday places in Canada (à portée); no schedules or real-time data |
 | Fleet and logistics optimisation (vehicle routing, dispatch) | Trip optimisation inside OSRM MCP only |
 | Cloud warehouse spatial SQL (BigQuery, Snowflake, Databricks) | Wherobots (Apache Sedona), warehouse access through CARTO and Felt, and DuckDB queries over GeoParquet in Geobox storage |
-| Natural hazards (wildfire, flood, earthquake) as a focus | US federal disaster declarations and FEMA aid totals by county/FIPS (FEMA Disaster Declarations & Aid, via OpenFEMA) — the first hazards-focused server, though it covers declared events and aid rather than live hazard modelling; 2D flood simulation in Hydrata (paid runs); natural-risk lookups inside TerraLab; wildfire inside weather-mcp; earthquakes inside God's Eye View and the EarthScope server |
+| Natural hazards (wildfire, flood, earthquake) as a focus | 2D flood simulation in Hydrata (paid runs); natural-risk lookups inside TerraLab; wildfire inside weather-mcp; earthquakes inside God's Eye View and the EarthScope server |
 | Demographics and census data | Census tract demographics in Zip-Codes.com, population estimates in TerraLab, mobility-derived demographics in Factori (paid), and census enrichment inside Smarty |
 | Elevation and terrain as a service | Spread across MapTiler, TerraLab, MapSmith and Open-Meteo |
 | 3D, point clouds and digital twins | Cesium and one module of the Kiro power pack |
