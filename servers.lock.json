@@ -1259,20 +1259,6 @@
       },
       "url": "https://github.com/stadiamaps/stadiamaps-mcp-server-ts"
     },
-    "https://github.com/theluckystrike/fema-disaster-declarations-aid-mcp": {
-      "checked": "2026-12-04T21:03:39.148136+00:00",
-      "state": {
-        "archived": false,
-        "disabled": false,
-        "full_name": "theluckystrike/fema-disaster-declarations-aid-mcp",
-        "head_sha": "8b816aa6052e61b2d2819a90641b9ea86c443ce5",
-        "kind": "github",
-        "license": "MIT",
-        "pushed_at": "2026-12-01T09:15:27Z",
-        "stars": 0
-      },
-      "url": "https://github.com/theluckystrike/fema-disaster-declarations-aid-mcp"
-    },
     "https://github.com/tomtom-international/tomtom-maps-mcp": {
       "checked": "2026-12-04T21:03:14.295544+00:00",
       "state": {
