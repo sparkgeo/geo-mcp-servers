@@ -1491,3 +1491,15 @@ servers:
     tags: [data-infrastructure, physical-world, land, energy, infrastructure, environment, maritime, ai-agents, hosted]
     note: "remote endpoint https://api.invariant-ai.com/mcp (OAuth sign-in or free API key); listed in the official MCP Registry as io.github.in-variant/invariant-earth"
     added: 2026-12-07
+  - name: Propheus Digital Atlas
+    access: commercial
+    url: https://propheus.com/digital-atlas/mcp
+    description: "U.S. location intelligence across 10 spatial scales (national to block group and Uber H3): 269 metrics covering demographics, income, housing, mobility, POI, catchments, area rankings, and lookalikes"
+    category: data_access
+    author: Propheus
+    official: true
+    deployment: hosted
+    vendor_domain: propheus.com
+    tags: [demographics, location-intelligence, h3, census, poi, catchments, site-selection, us-data, hosted]
+    note: "endpoint https://mcp.propheus.com/mcp (Streamable HTTP, OAuth 2.1 or Bearer API key); 1,000 free starter credits, no card required; client configs at github.com/Propheus/digital-atlas; MCP Registry: com.propheus/digital-atlas"
+    added: 2026-12-08
