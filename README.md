@@ -33,7 +33,7 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**127 servers tracked** across 14 categories.
+**128 servers tracked** across 14 categories.
 
 _Health checked 2026-12-04 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 36 · ⏳ pending 2 · 🔴 archived 2._
 
@@ -52,7 +52,7 @@ _Access: 🟩 open 49 · 🟨 free 8 · 🟦 commercial 60 · 🟥 paywalled 10.
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (8)
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (13)
 - [Parcels & property](#parcels--property) (6)
-- [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
+- [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (7)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
 - [Other (IP geolocation, misc)](#other-ip-geolocation-misc) (4)
@@ -229,6 +229,7 @@ _Access: 🟩 open 49 · 🟨 free 8 · 🟦 commercial 60 · 🟥 paywalled 10.
 | [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) | Live open-source spatial intelligence on a photorealistic 3D globe — show a place with live flights (incl. military ADS-B), vessels, satellites, earthquakes, traffic & public CCTV, rendered in-conversation | JavaScript<br>local | Bilawal Sidhu | community | 🟩 open | 🟢 active |
 | [MarineTraffic MCP Server](https://github.com/Cyreslab-AI/marinetraffic-mcp-server) | Vessel positions/details, search & vessels-in-area via MarineTraffic | local | Cyreslab-AI | community | 🟦 commercial | 🟢 active |
 | [SignalK MCP Server](https://signalk.org/2025/introducing-signalk-mcp-server-ai-powered-marine-data-access/) | Conversational access to live boat/marine sensor data over Signal K | hosted | Signal K project | community | 🟩 open | ⚪ hosted |
+| [Vessel Tracking Research MCP](https://github.com/siopenany/just-mcps/tree/main/packages/vessel-tracking-research-mcp) | Vessel profiles, positions and port information for shipping research; local stdio server powered by OpenAny, The B2A Gateway (https://openany.si) | TypeScript<br>local | OpenAny | community | — | — |
 | [Vessel Traffic MCP](https://github.com/tools-mcp/vessel-traffic-mcp) | Read-only vessel identity, AIS-style positions/tracks, port calls & schedules (BYOK maritime providers) | local | tools-mcp | community | 🟦 commercial | 🟢 active |
 
 ### Specialist location directories
