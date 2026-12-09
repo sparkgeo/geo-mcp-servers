@@ -1,6 +1,6 @@
 {
   "active_months": 12,
-  "checked": "2026-12-04",
+  "checked": "2026-12-09",
   "servers": {
     "https://api.geobble.com/mcp": {
       "status": "hosted"
@@ -31,6 +31,9 @@
     },
     "https://docs.earthmover.io/mcp/": {
       "status": "hosted"
+    },
+    "https://docs.invariant-ai.com/mcp/installation": {
+      "status": "unreachable"
     },
     "https://docs.skywatch.com/docs/mcp/mcp-server/": {
       "status": "hosted"
@@ -193,7 +196,7 @@
       "status": "active"
     },
     "https://github.com/cmer81/open-meteo-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/cyanheads/noaa-marine-mcp-server": {
@@ -221,7 +224,7 @@
       "status": "stale"
     },
     "https://github.com/domdomegg/google-maps-places-mcp": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://github.com/dynamical-org/mcp": {
@@ -401,7 +404,7 @@
       "status": "stale"
     },
     "https://github.com/wiatrek-kevin-s/columbus": {
-      "pushed": "2026-11",
+      "pushed": "2026-12",
       "status": "active"
     },
     "https://landstats.com/documentation/mcp-server": {
@@ -423,6 +426,9 @@
       "status": "hosted"
     },
     "https://pluia.fr/ia": {
+      "status": "hosted"
+    },
+    "https://propheus.com/digital-atlas/mcp": {
       "status": "hosted"
     },
     "https://regrid.com/mcp": {
