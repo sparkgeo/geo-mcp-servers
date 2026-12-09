@@ -1503,3 +1503,14 @@ servers:
     tags: [demographics, location-intelligence, h3, census, poi, catchments, site-selection, us-data, hosted]
     note: "endpoint https://mcp.propheus.com/mcp (Streamable HTTP, OAuth 2.1 or Bearer API key); 1,000 free starter credits, no card required; client configs at github.com/Propheus/digital-atlas; MCP Registry: com.propheus/digital-atlas"
     added: 2026-12-08
+  - name: Vessel Tracking Research MCP
+    url: https://github.com/siopenany/just-mcps/tree/main/packages/vessel-tracking-research-mcp
+    description: Vessel profiles, positions and port information for shipping research; local stdio server powered by OpenAny, The B2A Gateway (https://openany.si)
+    category: tracking
+    author: OpenAny
+    language: TypeScript
+    official: false
+    deployment: local
+    tags: [vessel, ais, shipping, ports, maritime]
+    note: "Install npx -y @openanysi/vessel-tracking-research-mcp; data tools need an OpenAny API key, utility tools are keyless; Apache-2.0"
+    added: 2026-12-09
