@@ -107,10 +107,10 @@ jobs:
       # installs zizmor from a hash-locked wheel. The commit before this one
       # pulled the actionlint image by tag alone. When bumping, check both.
       - name: actionlint
-        uses: sparkgeo/github-actions/.github/actions/github-actionlint@a5647a7330aed6f5706430181cb7a96833b0d1ed  # main @ 2026-11-19
+        uses: sparkgeo/github-actions/.github/actions/github-actionlint@0f10098dd05a6c1bb886f061ac8e1fba4a92a524  # main @ 2026-11-19 (a5647a7 before the 2026-12-10 history rewrite)
 
       - name: zizmor
-        uses: sparkgeo/github-actions/.github/actions/zizmor@a5647a7330aed6f5706430181cb7a96833b0d1ed  # main @ 2026-11-19
+        uses: sparkgeo/github-actions/.github/actions/zizmor@0f10098dd05a6c1bb886f061ac8e1fba4a92a524  # main @ 2026-11-19 (a5647a7 before the 2026-12-10 history rewrite)
 
   # ---------------------------------------------------------------------
   # 1. Self-scan.
