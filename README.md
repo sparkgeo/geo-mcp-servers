@@ -35,7 +35,7 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 **128 servers tracked** across 14 categories.
 
-_Health checked 2026-12-09 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 38 · ⏳ pending 2 · 🔴 archived 2 · 🔴 unreachable 1._
+_Health checked 2026-12-09 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 39 · ⏳ pending 2 · 🔴 archived 2._
 
 
 _Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 60 · 🟥 paywalled 10._
@@ -204,7 +204,7 @@ _Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 60 · 🟥 paywalled 10.
 | [geoDB (mineral exploration)](https://geodb.io/connect-ai/) | Hosted remote MCP over a mineral-exploration system of record, reading and writing drill holes, assays, QA/QC, geophysics and claims through a scoped, revocable, logged grant, with dry run, confirm and undo on every write | hosted | geoDB | official | 🟥 paywalled | ⚪ hosted |
 | [GeoLens MCP](https://github.com/geolens-io/geolens) | Read-only access to a self-hosted GeoLens instance: catalog search, dataset schemas, GeoJSON features, saved maps & sandboxed read-only SQL | Python<br>local | GeoLens | official | 🟩 open | 🟢 active |
 | [geonode-mcp](https://github.com/christianbraun/geonode-mcp) | Search, edit metadata/permissions, upload datasets and transfer ownership on a GeoNode catalogue, every call made as the logged-in user via OAuth2 | Python<br>self-hosted | Christian Braun | community | 🟩 open | 🟢 active |
-| [Invariant Earth MCP](https://docs.invariant-ai.com/mcp/installation) | Data infrastructure for the physical world — one API and MCP server over 500+ data sources and 1,000+ US fields across land, power, water, environment, hazards, infrastructure, permits and maritime | hosted | Invariant AI | official | 🟨 free | 🔴 unreachable |
+| [Isotach](https://docs.isotach.ai/mcp) | Data about any US place from an address or coordinate — power and the grid, land, parcels and owners, flood and hazards, permits; one API and hosted MCP server | hosted | Isotach | official | 🟨 free | ⚪ hosted |
 | [mcp-earthscope-fdsn](https://github.com/pipeworx-io/mcp-earthscope-fdsn) | FDSN seismic web services (EarthScope endpoints) — seismometer station metadata, waveform data availability & regional earthquake catalogues | TypeScript<br>local+hosted | Pipeworx (uses EarthScope FDSN services) | community | 🟩 open | 🟢 active |
 | [Propheus Digital Atlas](https://propheus.com/digital-atlas/mcp) | U.S. location intelligence across 10 spatial scales (national to block group and Uber H3): 269 metrics covering demographics, income, housing, mobility, POI, catchments, area rankings, and lookalikes | hosted | Propheus | official | 🟦 commercial | ⚪ hosted |
 | [Registry of Open Data on AWS MCP (RODA)](https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server) | Search and explore the Registry of Open Data on AWS — 1,000+ public S3 datasets incl. satellite imagery, climate & weather: tag/org/licence search, STAC-endpoint discovery, bucket preview and file sampling | Python<br>local | AWS (awslabs) | official 🧪 | 🟩 open | 🟢 active |
