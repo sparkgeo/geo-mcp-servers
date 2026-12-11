@@ -1,4 +1,4 @@
-# Keeps the SHA-pinned actions and the hash-locked CI requirements current.
+# Keeps the SHA-pinned actions current; Renovate keeps the hash-locked requirements current.
 #
 # Pins without updates go stale and keep known-vulnerable versions forever;
 # updates without pins let a compromised release in the moment it ships. This
@@ -10,9 +10,9 @@
 # together. The sparkgeo/github-actions refs track `main`, not a tag, so they
 # are bumped by hand.
 #
-# pip: /.github/requirements holds pip-compile .in/.txt pairs; Dependabot
-# recompiles the hashed .txt. / holds the same kind of pair, requirements.in
-# and requirements.txt, for local use and the skill.
+# pip: Renovate owns it (renovate.json, the shared sparkgeo/github-actions
+# preset), recompiling the hashed pip-compile .txt files from their .in files.
+# Dependabot keeps only the action pins, so the two never open the same PR.
 
 version: 2
 updates:
@@ -24,16 +24,4 @@ updates:
       default-days: 7
     groups:
       actions:
-        patterns: ["*"]
-
-  - package-ecosystem: pip
-    directories:
-      - /
-      - /.github/requirements
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    groups:
-      python:
         patterns: ["*"]
