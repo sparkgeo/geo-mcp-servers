@@ -36,7 +36,7 @@ jobs:
       # and PyPI (the hash-locked ci.txt). Anything else is refused, so a
       # compromised dependency cannot phone home. A new endpoint shows up as
       # a blocked call in the harden-runner summary; add it here deliberately.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           disable-sudo-and-containers: true
