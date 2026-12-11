@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**128 servers tracked** across 14 categories.
+**129 servers tracked** across 14 categories.
 
 _Health checked 2026-12-09 (active = repo pushed within 12 months): 🟢 active 64 · 🟡 stale 21 · ⚪ hosted 39 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 60 · 🟥 paywalled 10._
+_Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -55,7 +55,7 @@ _Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 60 · 🟥 paywalled 10.
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
-- [Other (IP geolocation, misc)](#other-ip-geolocation-misc) (4)
+- [Other (IP geolocation, misc)](#other-ip-geolocation-misc) (5)
 
 ### Geocoding & place search
 
@@ -250,6 +250,7 @@ _Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 60 · 🟥 paywalled 10.
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
+| [IP2Location.io MCP Server](https://github.com/ip2location/mcp-ip2location-io) | IP geolocation (country, region, city, coordinates, time zone) and network data (ASN, ISP, usage type) from the IP2Location.io API, with proxy, VPN and Tor signals on eligible plans. An API key is required, and a free plan is available | Python<br>local+hosted | IP2Location | official | 🟦 commercial | — |
 | [ipgeolocation-io-mcp](https://github.com/ipgeolocation/ipgeolocation-io-mcp) | Look up IP geolocation, company information, ASN and network data, time zones, astronomy and currency. Check IPs for VPN, proxy, Tor, bot, hosting and spam activity, find abuse contacts and parse user agents | local | IPGeolocation.io | official | 🟦 commercial | 🟢 active |
 | [IPinfo MCP Server](https://mcp.ipinfo.io/) | Hosted IPinfo MCP — country/continent (free), city/coords/timezone/postal (detailed) | hosted | IPinfo | official | 🟦 commercial | ⚪ hosted |
 | [mcp-server-ipinfo](https://github.com/briandconnelly/mcp-server-ipinfo) | IP geolocation via the IPInfo API (location + network details) | Python<br>local | briandconnelly | community | 🟦 commercial | 🔴 archived |
