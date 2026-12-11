@@ -1,5 +1,5 @@
-# Scanners for the self-scan job. Locked with hashes in scanners.txt.
+# Scanners for the self-scan and upstream-scan jobs. Locked with hashes in scanners.txt.
+# SkillSpector is in skillspector.in, so jobs that read third-party code do not install orjson.
 # Regenerate: pip-compile --generate-hashes --allow-unsafe --strip-extras scanners.in  (Python 3.12)
 # PyPI names are cisco-ai-*; the unprefixed cisco-skill-scanner / cisco-mcp-scanner do not exist.
 cisco-ai-skill-scanner
-skillspector
