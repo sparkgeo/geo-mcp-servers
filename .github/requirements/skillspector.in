@@ -1,0 +1,12 @@
+# SkillSpector for the self-scan job, locked together with scanners.in so the
+# two install into one environment without pip replacing each other's pins.
+# Installed instead of scanners.txt in the self-scan job only. Kept out of
+# scanners.in because it pulls in orjson (via langsmith and langgraph-sdk),
+# which has unpatched flaws (CVE-2026-111182 and others, December 2026). The
+# self-scan reads only this repo's skill/, offline; the upstream scan, which
+# reads third-party code and holds the LLM key, does not install it.
+# Regenerate: pip-compile --generate-hashes --allow-unsafe --strip-extras skillspector.in  (Python 3.12)
+-r scanners.in
+# Same versions as scanners.txt for everything the two share.
+-c scanners.txt
+skillspector

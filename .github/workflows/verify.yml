@@ -128,7 +128,7 @@ jobs:
       contents: read
       security-events: write   # free on public repos
     steps:
-      # block: the scanners now come from the hash-locked scanners.txt on
+      # block: the scanners now come from the hash-locked skillspector.txt on
       # PyPI, not git URLs, so the endpoint set is fixed: GitHub (checkout,
       # setup-python, the SARIF upload) and PyPI. The scanners run offline.
       - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
@@ -160,8 +160,11 @@ jobs:
       # The old install line here named cisco-skill-scanner, which is not on
       # PyPI (the real name is cisco-ai-skill-scanner), so it always fell
       # back to git HEAD, and anyone could have registered that name.
+      # skillspector.txt is scanners.txt plus SkillSpector, resolved
+      # together. Only this job installs it: SkillSpector pulls in orjson,
+      # which has unpatched flaws, and here it reads only our own skill/.
       - name: Install scanners
-        run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/scanners.txt'
+        run: 'pip install --quiet --require-hashes --only-binary :all: -r .github/requirements/skillspector.txt'
 
       - name: Scan skill/
         run: |
@@ -756,7 +759,8 @@ jobs:
           printf '%s' "$TARGETS" > "$RUNNER_TEMP/scan-targets.json"
           # One lock or the other, never both: mcp-scanner.txt is scanners.txt
           # plus mcp-scanner, resolved together. Installing the two separately
-          # let mcp-scanner's pins replace skill-scanner's.
+          # let mcp-scanner's pins replace skill-scanner's. Neither lock has
+          # SkillSpector, so orjson is not installed in this job.
           if [ -n "$MCP_SCANNER_LLM_API_KEY" ]; then
             lock=.github/requirements/mcp-scanner.txt
           else
