@@ -1515,3 +1515,15 @@ servers:
     tags: [walking, isochrones, lidar, accessibility, stairs, shade, wind, openstreetmap, italy, trieste, city-twin, hosted]
     note: "endpoint https://triestedatum.org/mcp (Streamable HTTP, read-only, no sign-in or API key); single-city coverage; server source not published, docs at github.com/the-tergestin/trieste-datum-data; MCP Registry: io.github.the-tergestin/trieste-datum"
     added: 2026-12-10
+  - name: IP2Location.io MCP Server
+    access: commercial
+    url: https://github.com/ip2location/mcp-ip2location-io
+    description: IP geolocation (country, region, city, coordinates, time zone) and network data (ASN, ISP, usage type) from the IP2Location.io API, with proxy, VPN and Tor signals on eligible plans. An API key is required, and a free plan is available
+    category: other
+    author: IP2Location
+    language: Python
+    deployment: local+hosted
+    official: true
+    vendor_orgs: [ip2location]
+    tags: [ip-geolocation, ip2location, asn, proxy-detection]
+    added: 2026-12-11
