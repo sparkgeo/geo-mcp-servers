@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>sparkgeo/github-actions"],
+  "description": "Renovate owns pip; Dependabot keeps the action pins (.github/dependabot.yml). The requirements .txt files are pip-compile output with hashes, so pip-compile recompiles them from their .in files; pip_requirements is off so it does not edit the .txt files directly. Cooldown kept at the 7 days this repository used with Dependabot.",
+  "minimumReleaseAge": "7 days",
+  "pip-compile": {
+    "managerFilePatterns": ["/(^|/)requirements\\.txt$/", "/^\\.github/requirements/[^/]+\\.txt$/"]
+  },
+  "pip_requirements": {
+    "enabled": false
+  }
+}

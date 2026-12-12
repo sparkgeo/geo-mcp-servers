@@ -6,7 +6,7 @@
 # part of their agent's instructions, so a change to main in these paths
 # reaches users on their next `git pull`. The workflows, the schema and
 # the lockfile decide what CI checks and which upstream commits are
-# approved.
+# approved, and renovate.json decides how dependency updates are proposed.
 #
 # Catalog data (servers.yaml, README.md, health.json, ANALYSIS.md,
 # CONTRIBUTING.md) is not listed: it cannot run code, CI checks its risky
@@ -22,3 +22,4 @@
 /requirements.txt      @willcadell @ms280690
 /servers.schema.json   @willcadell @ms280690
 /servers.lock.json     @willcadell @ms280690
+/renovate.json         @willcadell @ms280690
