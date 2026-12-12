@@ -1207,7 +1207,7 @@ servers:
     added: 2026-10-09
   - name: DC Hub
     access: commercial
-    url: https://github.com/azmartone67/dchub-mcp-server
+    url: https://dchub.cloud/mcp
     description: "Data-center site selection data — Data Center Power Index (DCPI) daily grid-power availability scores across 300+ markets, plus grid, fiber, gas and interconnection-queue data"
     category: data_access
     author: DC Hub
