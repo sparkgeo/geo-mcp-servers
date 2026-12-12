@@ -87,7 +87,7 @@ jobs:
       # audits. The actionlint image is pulled while the job is set up,
       # before this step, and its container only calls the GitHub API.
       # Containers stay enabled for that image, so only sudo is disabled.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           disable-sudo: true
@@ -131,7 +131,7 @@ jobs:
       # block: the scanners now come from the hash-locked skillspector.txt on
       # PyPI, not git URLs, so the endpoint set is fixed: GitHub (checkout,
       # setup-python, the SARIF upload) and PyPI. The scanners run offline.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           disable-sudo-and-containers: true
@@ -217,7 +217,7 @@ jobs:
       # and PyPI (the hash-locked ci.txt). Anything else is refused, so a
       # compromised dependency cannot phone home. A new endpoint shows up as
       # a blocked call in the harden-runner summary; add it here deliberately.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           disable-sudo-and-containers: true
@@ -314,7 +314,7 @@ jobs:
       # audit, not block: this job requests the URL of every changed entry,
       # on domains a PR chooses, so no allowlist can cover it. It holds no
       # secret and only a read token, and fork PRs get neither.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
 
@@ -470,7 +470,7 @@ jobs:
       targets: ${{ steps.drift.outputs.targets }}
       body: ${{ steps.drift.outputs.body }}
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
 
@@ -715,7 +715,7 @@ jobs:
       # The last host is the LLM provider (Anthropic, for the Claude model in
       # MCP_SCANNER_LLM_MODEL). Switching provider means changing it here, or
       # its calls are blocked and every repo shows a scanner warning.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           disable-sudo-and-containers: true
@@ -790,7 +790,7 @@ jobs:
       contents: read
       issues: write            # the only way drift reaches a human
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c  # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: block
           disable-sudo-and-containers: true
