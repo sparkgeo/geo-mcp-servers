@@ -1217,7 +1217,7 @@ servers:
     vendor_domain: dchub.cloud
     deployment: local+hosted
     tags: [data-centers, site-selection, power-grid, fiber, energy, interconnection-queue]
-    note: remote MCP at https://dchub.cloud/mcp (streamable HTTP); keyless free tier, optional API key for higher limits
+    note: remote MCP at https://dchub.cloud/mcp (streamable HTTP); source at https://gitlab.com/azmartone671/dchub-mcp-server; keyless free tier, optional API key for higher limits
     added: 2026-10-12
   - name: Registry of Open Data on AWS MCP (RODA)
     access: open
