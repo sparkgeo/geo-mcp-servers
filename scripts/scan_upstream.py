@@ -18,8 +18,11 @@ Repos with findings become "Re-check" lines in the `lines` step output.
 `merge` runs in the report job and puts them at the top of BODY_MD, the drift
 issue body. The issue is public and the repo lists servers without assessing
 them, so these lines only point a maintainer at an entry; they give no verdict.
-Scanner output is written only to the job summary, never to the issue: it
-quotes upstream code, which is attacker-controlled text.
+Scanner output never goes in the issue: it quotes upstream code, which is
+attacker-controlled text. All of it goes to SCAN_OUTPUT, a file the job
+uploads as an artifact; the job summary repeats it only for repos with
+findings, as GitHub drops a summary over 1 MiB whole (a full rescan of every
+entry writes more than that).
 
 Nothing from an upstream repo is executed. Clones skip hooks, LFS smudge and
 submodules, and the scanners read files without running them.
@@ -33,6 +36,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from collections import Counter
 from pathlib import Path
 
 # shortcut: caps LLM cost per run; the rest wait for the next refresh. A full
@@ -46,6 +50,11 @@ SEVERE = re.compile(r"^\s*(Critical|High):\s*(\d+)\s*$", re.M)
 NO_SKILLS = "No skills found to scan"
 NO_MATCH = "No results match the specified filters"
 LLM_FAILED = "alignment check failed"  # mcp-scanner's log line when one LLM check fails
+# The exception class in that line (e.g. RateLimitError): a library name, not
+# upstream text, so it is safe to show in the job log.
+LLM_ERROR = re.compile(re.escape(LLM_FAILED) + r".*?error_type=([A-Za-z_][A-Za-z0-9_]{0,60})")
+SUMMARY_MAX = 900_000  # bytes; GitHub drops a step summary over 1 MiB
+FULL_NOTE = "Summary full: the rest is in the upstream-scan-output artifact.\n\n"
 
 
 def valid(t: dict) -> bool:
@@ -100,12 +109,18 @@ def mcp_hits(out: str) -> tuple[int | None, int]:
     return (0 if NO_MATCH in out else None), failed
 
 
-def scan(t: dict, src: Path) -> list[str]:
-    """Return the scanners that flagged this commit. Scanner errors only warn:
-    they say nothing about the upstream code."""
-    flagged = []
+def llm_errors(out: str) -> str:
+    """'RateLimitError: 3, Timeout: 1' for mcp-scanner's failed LLM checks."""
+    return ", ".join(f"{k}: {n}" for k, n in Counter(LLM_ERROR.findall(out)).most_common())
+
+
+def scan(t: dict, src: Path) -> tuple[list[str], list[str]]:
+    """Return the scanners that flagged this commit, and the report sections
+    for the job summary. Scanner errors only warn: they say nothing about the
+    upstream code."""
+    flagged, sections = [], []
     _, out = run(["skill-scanner", "scan-all", str(src), "--recursive", "--format", "summary"])
-    report(t, "skill-scanner", out)
+    sections.append(report(t, "skill-scanner", out))
     hits = skill_hits(out)
     if hits is None:
         print(f"::warning::{t['full_name']}: skill-scanner gave no readable result")
@@ -115,27 +130,48 @@ def scan(t: dict, src: Path) -> list[str]:
     if os.environ.get("MCP_SCANNER_LLM_API_KEY"):
         rc, out = run(["mcp-scanner", "--severity-filter", "high", "--format", "summary",
                        "behavioral", str(src)])
-        report(t, "mcp-scanner behavioral", out)
+        sections.append(report(t, "mcp-scanner behavioral", out))
         unsafe, failed = mcp_hits(out)
         if unsafe is None or rc != 0:
             print(f"::warning::{t['full_name']}: mcp-scanner gave no readable result (exit {rc})")
         else:
             if failed:
-                print(f"::warning::{t['full_name']}: {failed} mcp-scanner LLM check(s) failed; "
+                print(f"::warning::{t['full_name']}: {failed} mcp-scanner LLM check(s) failed "
+                      f"({llm_errors(out) or 'error type not logged'}); "
                       f"the result covers only the checks that ran")
             if unsafe:
                 flagged.append(f"mcp-scanner: {unsafe}")
-    return flagged
+    return flagged, sections
 
 
-def report(t: dict, scanner: str, out: str) -> None:
+def report(t: dict, scanner: str, out: str) -> str:
+    """Append one scanner's output to SCAN_OUTPUT (stdout if unset) and
+    return it as a summary section."""
+    fence = out.replace("`", "'")[-20000:]  # no backticks, so the text cannot close the fence
+    section = f"### {t['full_name']} @ {t['sha'][:12]}: {scanner}\n\n```\n{fence}\n```\n\n"
+    path = os.environ.get("SCAN_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(section)
+    else:
+        print(section)
+    return section
+
+
+def summarize(sections: list[str]) -> None:
+    """Add a flagged repo's sections to the job summary. Once they no longer
+    fit within SUMMARY_MAX, add a pointer to the artifact instead, once."""
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
-        print(f"--- {t['full_name']} {scanner}\n{out}")
         return
-    fence = out.replace("`", "'")[-20000:]  # no backticks, so the text cannot close the fence
+    text = "".join(sections)
+    used = os.path.getsize(path) if os.path.exists(path) else 0
+    if FULL_NOTE in (Path(path).read_text(encoding="utf-8") if used else ""):
+        return
+    if used + len(text.encode()) > SUMMARY_MAX:
+        text = FULL_NOTE
     with open(path, "a", encoding="utf-8") as fh:
-        fh.write(f"### {t['full_name']} @ {t['sha'][:12]}: {scanner}\n\n```\n{fence}\n```\n\n")
+        fh.write(text)
 
 
 def add_to_body(body_path: Path, lines: list[str]) -> None:
@@ -163,11 +199,12 @@ def scan_all(targets_path: str) -> int:
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
                 print(f"::warning::{t['full_name']}: fetch failed: {exc}")
                 continue
-            hits = scan(t, src)
+            hits, sections = scan(t, src)
             if hits:
+                summarize(sections)
                 lines.append(f"- **Re-check** — {t['name']}: the upstream scan reported findings "
                              f"at commit `{t['sha'][:12]}` ({', '.join(hits)}). Not a verdict "
-                             f"on the server; details in the run's job summary.")
+                             f"on the server; details in the run's job summary and its artifact.")
     eof = f"EOF_{uuid.uuid4().hex}"
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as fh:
         fh.write(f"flagged={len(lines)}\n")

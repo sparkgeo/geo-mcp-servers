@@ -681,7 +681,9 @@ jobs:
   # drift step for which runs scan what). Advisory: a verdict on someone else's code is evidence for a
   # reviewer, so this job never fails the run. Repos with findings become
   # neutral "Re-check" lines in the drift issue (a pointer, not a verdict);
-  # full scanner output goes to the job summary.
+  # full scanner output goes to the upstream-scan-output artifact, and the
+  # job summary repeats it for repos with findings only (GitHub drops a
+  # summary over 1 MiB, which a full rescan exceeds).
   #
   # skill-scanner always runs (offline; only finds anything in repos that
   # ship agent skills). mcp-scanner's source scan sends code to an LLM, so
@@ -755,6 +757,7 @@ jobs:
           GIT_LFS_SKIP_SMUDGE: "1"
           GIT_TERMINAL_PROMPT: "0"
           PYTHONUNBUFFERED: "1"   # show progress live; one repo can take minutes
+          SCAN_OUTPUT: ${{ runner.temp }}/upstream-scan-output.md
         run: |
           printf '%s' "$TARGETS" > "$RUNNER_TEMP/scan-targets.json"
           # One lock or the other, never both: mcp-scanner.txt is scanners.txt
@@ -768,6 +771,17 @@ jobs:
           fi
           pip install --quiet --require-hashes --only-binary :all: -r "$lock"
           python scripts/scan_upstream.py scan "$RUNNER_TEMP/scan-targets.json"
+
+      # Upload goes to GitHub's results storage, which harden-runner allows
+      # in block mode without an allowed-endpoints entry.
+      - name: Publish full scanner output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: upstream-scan-output
+          path: ${{ runner.temp }}/upstream-scan-output.md
+          if-no-files-found: ignore
+          retention-days: 30
 
   # ---------------------------------------------------------------------
   # One open drift issue at a time. The baseline does not move until a
