@@ -1542,7 +1542,7 @@ servers:
   - name: Humboldt GeoAI MCP
     access: open
     url: https://github.com/sounny/humboldtgeoai
-    description: Zero-dependency stdio MCP server exposing the Humboldt GeoAI tool registry — geocoding, geodesy and coordinate tools, a layer store, distance and unit conversion — CPU-side GIS tools for agents over JSON-RPC 2.0
+    description: MCP server of the Humboldt GeoAI agent framework — a zero-dependency stdio server exposing the agent's tool registry (geocoding, geodesy and coordinate tools, a layer store, distance and unit conversion) to any MCP client over JSON-RPC 2.0
     category: toolkit
     author: Moulay Anwar Sounny-Slitine (sounny)
     language: Python
