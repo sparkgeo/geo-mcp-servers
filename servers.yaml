@@ -1535,8 +1535,8 @@ servers:
     author: eo-mcp
     language: Python
     deployment: local
-    official: true
-    vendor_orgs: [eo-mcp]
+    official: false
+    experimental: true
     tags: [stac, earth-observation, sentinel-2, landsat, copernicus, cog, rasterio]
     added: 2026-12-14
   - name: Humboldt GeoAI MCP
@@ -1547,7 +1547,7 @@ servers:
     author: Moulay Anwar Sounny-Slitine (sounny)
     language: Python
     deployment: local
-    official: true
-    vendor_orgs: [sounny]
+    official: false
+    experimental: true
     tags: [gis, geocoding, geodesy, tools, stdio]
     added: 2026-12-14
