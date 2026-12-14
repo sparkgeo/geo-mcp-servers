@@ -33,16 +33,16 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**129 servers tracked** across 14 categories.
+**130 servers tracked** across 14 categories.
 
 _Health checked 2026-12-09 (active = repo pushed within 12 months): 🟢 active 63 · 🟡 stale 21 · ⚪ hosted 39 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10._
+_Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10._
 
 ### Categories
 
-- [Geocoding & place search](#geocoding--place-search) (20)
+- [Geocoding & place search](#geocoding--place-search) (21)
 - [Routing, isochrones & navigation](#routing-isochrones--navigation) (4)
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
@@ -68,6 +68,7 @@ _Access: 🟩 open 49 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10.
 | [geocode-mcp](https://github.com/X-McKay/geocode-mcp) | Lat/long for places via free Nominatim, no API key | Python<br>local | X-McKay | community | 🟩 open | 🟡 stale |
 | [GridPin MCP](https://github.com/gridpin/gridpin/tree/main/mcp) | Offline forward and reverse geocoding from one local file per country (14 countries: AU, BE, BR, CA, DE, ES, FR, IT, MX, NL, NZ, PL, RS, US); no API key, queries stay on the machine | Python / Rust<br>local | GridPin | official | 🟩 open | 🟢 active |
 | [HERE Maps MCP Server](https://github.com/limingchina/heremaps-mcp-server) | HERE Platform geocoding, reverse geocoding, routing, places search & traffic | TypeScript<br>local | limingchina | community | 🟦 commercial | 🟡 stale |
+| [Mapricot MCP Server](https://mapricot.com/docs/mcp/) | Geocoding, reverse geocoding, place search, nearby places, routing, stop ordering, isochrones and IP geolocation from Mapricot's APIs | hosted | Mapricot | official | 🟦 commercial | — |
 | [MCP-Geo](https://github.com/webcoderz/MCP-Geo) | Geocoding MCP built on GeoPy — multi-provider (Nominatim, ArcGIS, Bing) | Python<br>unknown | webcoderz | community | 🟩 open | 🟡 stale |
 | [mcp-nominatim](https://github.com/pipeworx-io/mcp-nominatim) | Geocoding / reverse geocoding via OSM Nominatim | Python<br>local+hosted | pipeworx-io | community | 🟩 open | 🟢 active |
 | [open-streetmap-mcp](https://github.com/jagan-shanmugam/open-streetmap-mcp) | OSM location services — geocode/reverse, POI, directions, meeting points, neighborhood analysis | Python<br>local | Jagan Shanmugam | community | 🟩 open | 🟡 stale |
