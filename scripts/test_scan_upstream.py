@@ -3,6 +3,7 @@
 
 Plain asserts, no network. Run in CI by verify.yml (self-scan job).
 """
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -61,5 +62,27 @@ assert s.mcp_hits("Items matching filters: 2\nSafe items: 0\nUnsafe items: 2\n")
 FAILED = "x - ERROR - alignment check failed function=a\n" * 3 + CLEAN.replace("7", "0")
 assert s.mcp_hits(FAILED) == (0, 3)
 assert s.mcp_hits("Traceback (most recent call last): boom") == (None, 0)
+
+# Failed LLM checks: only the exception class reaches the job log.
+LINE = ("x - ERROR - alignment check failed function=f duration_ms=9 error_kind=transient "
+        "error_type={} error=::error::injected `text`\n")
+assert s.llm_errors(LINE.format("RateLimitError") * 2 + LINE.format("Timeout")) == \
+    "RateLimitError: 2, Timeout: 1"
+assert s.llm_errors(LINE.format("Bad;rm -rf")) == "Bad: 1"
+assert s.llm_errors(FAILED) == ""
+
+# Full output goes to SCAN_OUTPUT; the summary takes flagged repos until full,
+# then one pointer to the artifact.
+with tempfile.TemporaryDirectory() as d:
+    out, summ = Path(d) / "out.md", Path(d) / "summary.md"
+    os.environ.update(SCAN_OUTPUT=str(out), GITHUB_STEP_SUMMARY=str(summ))
+    t = {"full_name": "o/r", "sha": SHA}
+    sec = s.report(t, "x", "a`b" * 4000)
+    assert "`" not in sec.split("```")[1] and out.read_text() == sec
+    s.SUMMARY_MAX = 30_000
+    s.summarize([sec]); s.summarize([sec]); s.summarize([sec]); s.summarize([sec])
+    text = summ.read_text()
+    assert text.count("### o/r") == 2 and text.count(s.FULL_NOTE) == 1, text[-200:]
+    assert text.endswith(s.FULL_NOTE)
 
 print("scan_upstream self-check passed")
