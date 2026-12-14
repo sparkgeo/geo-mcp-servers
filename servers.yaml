@@ -1539,3 +1539,27 @@ servers:
     vendor_orgs: [ip2location]
     tags: [ip-geolocation, ip2location, asn, proxy-detection]
     added: 2026-12-11
+  - name: eo-mcp
+    access: open
+    url: https://github.com/eo-mcp/eo-mcp
+    description: Earth observation from free government archives — STAC search across AWS Earth Search, NASA CMR and Copernicus, COG streaming and band math, scientific visualisation, and a geospatial script runner for agent-written Python
+    category: remote_sensing
+    author: eo-mcp
+    language: Python
+    deployment: local
+    official: false
+    experimental: true
+    tags: [stac, earth-observation, sentinel-2, landsat, copernicus, cog, rasterio]
+    added: 2026-12-14
+  - name: Humboldt GeoAI MCP
+    access: open
+    url: https://github.com/sounny/humboldtgeoai
+    description: MCP server of the Humboldt GeoAI agent framework — a zero-dependency stdio server exposing the agent's tool registry (geocoding, geodesy and coordinate tools, a layer store, distance and unit conversion) to any MCP client over JSON-RPC 2.0
+    category: toolkit
+    author: Moulay Anwar Sounny-Slitine (sounny)
+    language: Python
+    deployment: local
+    official: false
+    experimental: true
+    tags: [gis, geocoding, geodesy, tools, stdio]
+    added: 2026-12-14
