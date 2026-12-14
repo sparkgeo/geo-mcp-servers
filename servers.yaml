@@ -1479,6 +1479,18 @@ servers:
     tags: [geocoding, reverse-geocoding, openstreetmap, nominatim, valhalla, routing, isochrones, postgis, address-cleaning, hosted]
     note: "endpoint https://www.buddygeo.com/v1/mcp (Streamable HTTP + OAuth 2.1/PKCE or X-API-Key) and npx @buddygeo/mcp-server; 2,500 free monthly credits + 250 AI actions with hard cap by default; MCP Registry: com.buddygeo/mcp"
     added: 2026-12-02
+  - name: Mapricot MCP Server
+    access: commercial
+    url: https://mapricot.com/docs/mcp/
+    description: Geocoding, reverse geocoding, place search, nearby places, routing, stop ordering, isochrones and IP geolocation from Mapricot's APIs
+    category: geocoding
+    author: Mapricot
+    official: true
+    deployment: hosted
+    vendor_domain: mapricot.com
+    tags: [geocoding, reverse-geocoding, places, routing, isochrones, ip-geolocation, hosted]
+    note: "endpoint https://api.mapricot.com/mcp (OAuth sign-in); 250,000 free requests, then $0.10 per 1,000; MCP Registry: com.mapricot/mapricot"
+    added: 2026-12-14
   - name: Isotach
     access: free
     url: https://docs.isotach.ai/mcp
@@ -1530,7 +1542,7 @@ servers:
   - name: eo-mcp
     access: open
     url: https://github.com/eo-mcp/eo-mcp
-    description: Open MCP server for planetary Earth observation — STAC discovery across AWS Earth Search, NASA CMR and Copernicus, COG streaming and band math on free government archives, deterministic scientific visualisation, and a sandboxed geospatial script runner for agents
+    description: Earth observation from free government archives — STAC search across AWS Earth Search, NASA CMR and Copernicus, COG streaming and band math, scientific visualisation, and a geospatial script runner for agent-written Python
     category: remote_sensing
     author: eo-mcp
     language: Python

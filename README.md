@@ -33,16 +33,16 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**131 servers tracked** across 14 categories.
+**132 servers tracked** across 14 categories.
 
 _Health checked 2026-12-09 (active = repo pushed within 12 months): 🟢 active 63 · 🟡 stale 21 · ⚪ hosted 39 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 51 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10._
+_Access: 🟩 open 51 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10._
 
 ### Categories
 
-- [Geocoding & place search](#geocoding--place-search) (20)
+- [Geocoding & place search](#geocoding--place-search) (21)
 - [Routing, isochrones & navigation](#routing-isochrones--navigation) (4)
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
@@ -68,6 +68,7 @@ _Access: 🟩 open 51 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10.
 | [geocode-mcp](https://github.com/X-McKay/geocode-mcp) | Lat/long for places via free Nominatim, no API key | Python<br>local | X-McKay | community | 🟩 open | 🟡 stale |
 | [GridPin MCP](https://github.com/gridpin/gridpin/tree/main/mcp) | Offline forward and reverse geocoding from one local file per country (14 countries: AU, BE, BR, CA, DE, ES, FR, IT, MX, NL, NZ, PL, RS, US); no API key, queries stay on the machine | Python / Rust<br>local | GridPin | official | 🟩 open | 🟢 active |
 | [HERE Maps MCP Server](https://github.com/limingchina/heremaps-mcp-server) | HERE Platform geocoding, reverse geocoding, routing, places search & traffic | TypeScript<br>local | limingchina | community | 🟦 commercial | 🟡 stale |
+| [Mapricot MCP Server](https://mapricot.com/docs/mcp/) | Geocoding, reverse geocoding, place search, nearby places, routing, stop ordering, isochrones and IP geolocation from Mapricot's APIs | hosted | Mapricot | official | 🟦 commercial | — |
 | [MCP-Geo](https://github.com/webcoderz/MCP-Geo) | Geocoding MCP built on GeoPy — multi-provider (Nominatim, ArcGIS, Bing) | Python<br>unknown | webcoderz | community | 🟩 open | 🟡 stale |
 | [mcp-nominatim](https://github.com/pipeworx-io/mcp-nominatim) | Geocoding / reverse geocoding via OSM Nominatim | Python<br>local+hosted | pipeworx-io | community | 🟩 open | 🟢 active |
 | [open-streetmap-mcp](https://github.com/jagan-shanmugam/open-streetmap-mcp) | OSM location services — geocode/reverse, POI, directions, meeting points, neighborhood analysis | Python<br>local | Jagan Shanmugam | community | 🟩 open | 🟡 stale |
@@ -131,7 +132,7 @@ _Access: 🟩 open 51 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10.
 | [Axion-MCP](https://github.com/Dhenenjay/Axion-MCP) | Earth Engine analysis platform for Claude Desktop — NDVI/NDWI, classification, maps | TypeScript<br>local | Dhenenjay | community | 🟦 commercial | 🟡 stale |
 | [copernicus-mcp](https://github.com/wb1016/copernicus-mcp) | Access ESA Copernicus OData API — search/download Sentinel-1/2/3/5P/6 imagery | Python<br>local | wb1016 | community | 🟩 open | 🟢 active |
 | [earthdata-mcp](https://github.com/nasa/earthdata-mcp) | LLM access to NASA Common Metadata Repository — discover/verify/access Earth science datasets | Python<br>local | NASA | official | 🟩 open | 🟢 active |
-| [eo-mcp](https://github.com/eo-mcp/eo-mcp) | Open MCP server for planetary Earth observation — STAC discovery across AWS Earth Search, NASA CMR and Copernicus, COG streaming and band math on free government archives, deterministic scientific visualisation, and a sandboxed geospatial script runner for agents | Python<br>local | eo-mcp | official | 🟩 open | — |
+| [eo-mcp](https://github.com/eo-mcp/eo-mcp) | Earth observation from free government archives — STAC search across AWS Earth Search, NASA CMR and Copernicus, COG streaming and band math, scientific visualisation, and a geospatial script runner for agent-written Python | Python<br>local | eo-mcp | community 🧪 | 🟩 open | — |
 | [google-earth-engine-mcp](https://github.com/cameronking4/google-earth-engine-mcp) | Query Google Earth Engine with natural language — fetch datasets, run tasks, visualize in chat | TypeScript<br>self-hosted | cameronking4 | community | 🟦 commercial | 🟡 stale |
 | [LGND Developer MCP](https://github.com/EarthLegend/developer_resources/tree/main/mcp) | Search Earth-embedding collections by text, image chip or coordinates, run inference to create new collections, and inspect chip/cell metadata | local+hosted | LGND AI | official 🧪 | 🟦 commercial | 🟢 active |
 | [LGND Geo](https://legend.earth/resources/legend-geo) | Hosted MCP for Earth questions over satellite/aerial imagery — find similar locations, analyze change over time, build land-cover classifiers & verify imagery claims (Sentinel-2 + US NAIP) | hosted | LGND AI | official | 🟨 free | ⚪ hosted |
@@ -189,7 +190,7 @@ _Access: 🟩 open 51 · 🟨 free 9 · 🟦 commercial 61 · 🟥 paywalled 10.
 | [geoserver-mcp](https://github.com/mahdin75/geoserver-mcp) | Drives the GeoServer REST API — manage workspaces/layers/styles, CQL spatial queries, WMS/WFS access | Python<br>local | mahdin75 | community | 🟩 open | 🟢 active |
 | [Geospatial Power Pack (Kiro)](https://github.com/aws-samples/sample-geospatial-kiro-power-pack) | 19 modular MCP servers with a Kiro hub power — STAC/vector/geocoding connectors, CRS/geometry/raster/point-cloud/3D processing, H3/S2 indexing, and GeoAI embeddings & similarity search over open data on AWS | Python<br>local | AWS | official | 🟩 open | 🟢 active |
 | [gis-mcp](https://github.com/mahdin75/gis-mcp) | Connects LLMs to core GIS libraries (Shapely, PyProj, GeoPandas, Rasterio, PySAL) for geometry, projections, raster & spatial stats | Python<br>local | mahdin75 | community | 🟩 open | 🟢 active |
-| [Humboldt GeoAI MCP](https://github.com/sounny/humboldtgeoai) | MCP server of the Humboldt GeoAI agent framework — a zero-dependency stdio server exposing the agent's tool registry (geocoding, geodesy and coordinate tools, a layer store, distance and unit conversion) to any MCP client over JSON-RPC 2.0 | Python<br>local | Moulay Anwar Sounny-Slitine (sounny) | official | 🟩 open | — |
+| [Humboldt GeoAI MCP](https://github.com/sounny/humboldtgeoai) | MCP server of the Humboldt GeoAI agent framework — a zero-dependency stdio server exposing the agent's tool registry (geocoding, geodesy and coordinate tools, a layer store, distance and unit conversion) to any MCP client over JSON-RPC 2.0 | Python<br>local | Moulay Anwar Sounny-Slitine (sounny) | community 🧪 | 🟩 open | — |
 | [Hydrata MCP Server](https://github.com/Hydrata/hydrata-mcp-server) | Build and run ANUGA 2D flood simulations on Hydrata Cloud: terrain, input layers, rainfall and inflow time series, scenarios, runs, results and comparison with observed flood levels | Python<br>local+hosted | Hydrata | official | 🟦 commercial | 🟢 active |
 | [MapSmith](https://github.com/mapsmith-ai/MapSmith) | Deterministic GIS geoprocessing for AI agents — buffers, overlays, reprojection, zonal stats, terrain & hydrology (GeoPandas/DuckDB/Whitebox), with a verifiable provenance manifest on every output | Python<br>local | mapsmith-ai | community | 🟩 open | 🟢 active |
 | [TerraLab MCP](https://terra-lab.ai/mcp) | Geodata for any place, inside your agent: map data extracts, a hosted open-data catalogue, terrain, routes, isochrones and travel-time matrices, satellite images and NDVI, population, natural risks and French parcels, with sources & licences | hosted | TerraLab | official | 🟦 commercial | ⚪ hosted |
