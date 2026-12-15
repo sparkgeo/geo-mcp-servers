@@ -1260,7 +1260,7 @@ servers:
   - name: GridPin MCP
     access: open
     url: https://github.com/gridpin/gridpin/tree/main/mcp
-    description: "Offline forward and reverse geocoding from one local file per country (14 countries: AU, BE, BR, CA, DE, ES, FR, IT, MX, NL, NZ, PL, RS, US); no API key, queries stay on the machine"
+    description: "Offline forward and reverse geocoding from one local file per country (16 countries: AU, BE, BR, CA, CZ, DE, ES, FR, IT, MX, NL, NZ, PL, PT, RS, US); no API key, queries stay on the machine"
     category: geocoding
     author: GridPin
     language: Python / Rust
