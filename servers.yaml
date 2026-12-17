@@ -1563,3 +1563,16 @@ servers:
     experimental: true
     tags: [gis, geocoding, geodesy, tools, stdio]
     added: 2026-12-14
+  - name: CADground
+    access: open
+    url: https://github.com/flatlogic/cadground
+    description: "Reality capture: open survey scans and point clouds (E57, PLY, PCD, LAZ/COPC), move a virtual camera through them, measure captured geometry and reconstruct editable CAD checked against the scan"
+    category: other
+    author: Flatlogic and Optelos
+    language: TypeScript
+    deployment: local
+    official: true
+    vendor_orgs: [flatlogic]
+    tags: [reality-capture, point-cloud, survey, e57, laz, copc, measurement, cad, 3d]
+    note: "npx cadground mcp (stdio), with the local app and browser workspace running; measurements are in the scan's own frame, with no georeferencing or coordinate-system handling; GPL-3.0-only"
+    added: 2026-12-17
