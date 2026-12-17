@@ -1208,7 +1208,7 @@ servers:
   - name: DC Hub
     access: commercial
     url: https://dchub.cloud/mcp
-    description: "Data-center site selection data — Data Center Power Index (DCPI) daily grid-power availability scores across 300+ markets, plus grid, fiber, gas and interconnection-queue data"
+    description: "DC Hub is the orchestration layer for data center and energy intelligence. Find power. Find land. Find fiber. Find capacity. DC Hub Capacity Source listings now show up in AI-agent capacity answers, matched by size and city"
     category: data_access
     author: DC Hub
     language: JavaScript
