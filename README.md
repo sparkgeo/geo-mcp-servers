@@ -199,7 +199,7 @@ _Access: 🟩 open 51 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10.
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DC Hub](https://dchub.cloud/mcp) | Data-center site selection data — Data Center Power Index (DCPI) daily grid-power availability scores across 300+ markets, plus grid, fiber, gas and interconnection-queue data | JavaScript<br>local+hosted | DC Hub | official | 🟦 commercial | ⚪ hosted |
+| [DC Hub](https://dchub.cloud/mcp) | DC Hub is the orchestration layer for data center and energy intelligence. Find power. Find land. Find fiber. Find capacity. DC Hub Capacity Source listings now show up in AI-agent capacity answers, matched by size and city | JavaScript<br>local+hosted | DC Hub | official | 🟦 commercial | ⚪ hosted |
 | [Factori MCP](https://factori.ai/mcp/) | Location intelligence from mobility data — POI visits and trends, visitor profiles, market saturation and demographics, for site selection, audience building and out-of-home (OOH) planning | hosted | Factori | official | 🟥 paywalled | ⚪ hosted |
 | [Fotoshi MCP](https://fotoshi.com/developer/mcp) | Search public geotagged Fotoshi photos within a bounded area, resolve place names, and get each photo's licence and attribution; signed-in users can also retrieve their own public photos | hosted | Fotoshi | official | 🟨 free | ⚪ hosted |
 | [GeoAI Tools](https://geoai.tools) | Hosted MCP platform bridging AI agents to ArcGIS Online/Enterprise data — 35 tools: service discovery, AI service guides, geocoding, spatial analysis, feature editing & server-side pipelines | hosted | GeoAI Tools | official | 🟦 commercial | ⏳ pending |
