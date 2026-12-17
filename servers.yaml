@@ -65,7 +65,7 @@ categories:
   tracking:         "Aviation & maritime tracking (ADS-B, AIS)"
   directory:        "Specialist location directories"
   general_tools:    "General tools with geospatial capability"
-  other:            "Other (IP geolocation, misc)"
+  other:            "Other (IP geolocation, reality capture, misc)"
 
 servers:
   # ---- General GIS / geoprocessing toolkits ----

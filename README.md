@@ -55,7 +55,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10.
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
-- [Other (IP geolocation, misc)](#other-ip-geolocation-misc) (6)
+- [Other (IP geolocation, reality capture, misc)](#other-ip-geolocation-reality-capture-misc) (6)
 
 ### Geocoding & place search
 
@@ -249,7 +249,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10.
 | --- | --- | --- | --- | --- | --- | --- |
 | [Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server) | Firecrawl Alexandria geospatial tools (ArcGIS public GIS layers, Element 84 Earth Search Sentinel-2 scenes, OpenAddresses, FEMA / ORNL USA Structures) on a web data server for search, scraping and crawling | TypeScript<br>local+hosted | Firecrawl | official | 🟦 commercial | 🟢 active |
 
-### Other (IP geolocation, misc)
+### Other (IP geolocation, reality capture, misc)
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |

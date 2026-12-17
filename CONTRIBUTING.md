@@ -71,10 +71,16 @@ If you are not sure whether a server fits, open a
 
 3. Regenerate the README:
 
+   The first time, create a virtual environment with the pinned dependencies:
+
    ```bash
-   # first time only:
-   python3 -m venv .venv && ./.venv/bin/pip install --require-hashes -r requirements.txt
-   # every time:
+   python3 -m venv .venv
+   ./.venv/bin/pip install --require-hashes -r requirements.txt
+   ```
+
+   Then, every time:
+
+   ```bash
    ./.venv/bin/python scripts/generate_readme.py
    ```
 

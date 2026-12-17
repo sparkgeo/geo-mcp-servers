@@ -1,6 +1,6 @@
 ---
 name: geo-mcp-servers
-description: Browse, search, and list geospatial / GIS / mapping / earth-observation MCP servers, and add newly discovered ones to the tracked list. Use when the user asks "is there an MCP server for <geospatial thing>", wants to find a geocoding/routing/PostGIS/STAC/imagery/weather MCP server, or says they found a new geo MCP server to track.
+description: Browse, search, and list geospatial / GIS / mapping / earth-observation / point-cloud MCP servers, and add newly discovered ones to the tracked list. Use when the user asks "is there an MCP server for <geospatial thing>", wants to find a geocoding/routing/PostGIS/STAC/imagery/weather MCP server, or says they found a new geo MCP server to track.
 license: MIT
 ---
 
@@ -40,7 +40,11 @@ recommended, safe, trusted or the best, and do not rank servers by quality.
    `geocoding`, `routing`, `mapping`, `database` (PostGIS/DuckDB), `remote_sensing`
    (STAC/EO), `weather`, `desktop_gis` (QGIS/ArcGIS), `toolkit`, `data_access`,
    `property` (parcels, ownership, real estate), `tracking` (aviation/maritime — ADS-B/AIS),
-   `directory` (specialist location directories, e.g. music venues or gyms), `other`.
+   `directory` (specialist location directories, e.g. music venues or gyms),
+   `general_tools` (general-purpose servers with real geospatial tools, e.g. a web
+   search server with GIS layer and STAC tools), `other` (IP geolocation, reality
+   capture such as survey scans and point clouds, misc). The `categories:` map at
+   the top of `servers.yaml` is authoritative if this list falls behind.
 3. Each entry also carries **`access`** (🟩 open / 🟨 free / 🟦 commercial /
    🟥 paywalled) and a generated **health** status (🟢 active / 🟡 stale /
    ⚪ hosted / ⏳ pending / 🔴 archived|dead). Show them with each match. Filter
@@ -68,13 +72,35 @@ recommended, safe, trusted or the best, and do not rank servers by quality.
 
 ## Add a newly discovered server
 
-1. **Verify it's real and geospatial.** Fabricated/404 URLs have been submitted —
-   confirm the source exists before adding: for GitHub, `gh api repos/<owner>/<repo>`;
-   for a hosted service, an MCP `initialize` POST to its endpoint should respond
-   (200, or 401 if auth-gated). Make sure it's actually an MCP *server*, not just
-   an SDK/docs.
-2. **Dedup** against `servers.yaml` (match on url and name).
-3. **Append an entry** under `servers:` using the current field set:
+1. **Check it is in scope.** Read "What we list" in `$REPO/CONTRIBUTING.md` and
+   apply it. In short:
+   - The server must be an overtly geospatial tool or data source: geospatial
+     data and catalogs, location services, GIS processing, spatial databases,
+     mapping, earth observation, weather, tracking, or reality capture (survey
+     scans and point clouds). A general tool that geospatial users sometimes use
+     (for example a transliteration or translation server) is not enough.
+   - `directory` entries must be published by whoever runs the data and have
+     searching places by location as their main function. A server where
+     location is only a filter on some other purpose does not qualify.
+   - `general_tools` entries must expose real, named geospatial tools; describe
+     them in the entry.
+   - Do not list servers whose data use breaks the provider's terms, servers you
+     cannot verify, or platforms that publish unverified claims about
+     identifiable people.
+
+   If it is out of scope or unclear, tell the user why instead of adding it.
+
+2. **Verify it's real.** Fabricated/404 URLs have been submitted — confirm the
+   source exists before adding: for GitHub, `gh api repos/<owner>/<repo>`; for a
+   hosted service, an MCP `initialize` POST to its endpoint should respond (200,
+   or 401 if auth-gated), and a page on the vendor's own domain must describe it.
+   Make sure it's actually an MCP *server*, not just an SDK/docs. To check an
+   `official` claim for a hosted server, search the MCP Registry
+   (`https://registry.modelcontextprotocol.io/v0/servers?search=<name>&version=latest`):
+   a reverse-domain name such as `com.example/server` shows the publisher proved
+   control of `example.com`.
+3. **Dedup** against `servers.yaml` (match on url and name).
+4. **Append an entry** under `servers:` using the current field set:
 
    ```yaml
      - name: <Name>
@@ -112,25 +138,32 @@ recommended, safe, trusted or the best, and do not rank servers by quality.
      experimental, untested on real software): set `experimental: true`. Never set it on
      your own judgment.
 
-4. **Regenerate the README** (the repo ships a `.venv` with PyYAML):
+5. **Regenerate the README** with the repo's virtual environment:
 
    ```bash
    "$REPO/.venv/bin/python" "$REPO/scripts/generate_readme.py"
    ```
 
-   If `$REPO/.venv` is missing (fresh clone):
-   `python3 -m venv "$REPO/.venv" && "$REPO/.venv/bin/pip" install --require-hashes -r "$REPO/requirements.txt"`.
+   If `$REPO/.venv` is missing (it is not committed, so a fresh clone has none),
+   create it first:
 
-5. **Refresh health** so the new entry gets a status (needs the `gh` CLI on PATH):
+   ```bash
+   python3 -m venv "$REPO/.venv"
+   "$REPO/.venv/bin/pip" install --require-hashes -r "$REPO/requirements.txt"
+   ```
+
+6. **Refresh health** so the new entry gets a status (needs the `gh` CLI on PATH):
 
    ```bash
    "$REPO/.venv/bin/python" "$REPO/scripts/check_health.py"   # rewrites health.json; prints a ⏳ watchlist of not-GA entries
    "$REPO/.venv/bin/python" "$REPO/scripts/generate_readme.py"
    ```
 
-6. **Report** what you added and offer to commit `servers.yaml` + `README.md`
-   (+ `health.json` if refreshed) together. It's a shared org repo — `git pull
-   --rebase` before pushing, and **don't push without asking**.
+7. **Report** what you added and offer to open a pull request with
+   `servers.yaml` + `README.md` (+ `health.json` if refreshed). `main` is
+   protected, so work on a new branch from an up-to-date `main` and open a PR;
+   CI validates the entry and a maintainer reviews it. **Don't push without
+   asking.**
 
 ## Notes
 
