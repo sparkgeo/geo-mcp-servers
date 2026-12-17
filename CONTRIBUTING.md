@@ -11,6 +11,8 @@ The catalog lists MCP servers whose main purpose is geospatial work:
 - location services such as geocoding, place search and routing
 - GIS processing, spatial databases and desktop GIS integration
 - mapping, earth observation, weather and tracking
+- reality capture: survey scans and point clouds, including tools that measure
+  them in the scan's own frame without geographic coordinates
 
 The test is that the server is an overtly geospatial tool or data source.
 
