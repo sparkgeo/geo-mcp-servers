@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**133 servers tracked** across 14 categories.
+**134 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10._
+_Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -55,7 +55,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10.
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
-- [Other (IP geolocation, reality capture, misc)](#other-ip-geolocation-reality-capture-misc) (6)
+- [Other (IP geolocation, reality capture, misc)](#other-ip-geolocation-reality-capture-misc) (7)
 
 ### Geocoding & place search
 
@@ -253,6 +253,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 62 · 🟥 paywalled 10.
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
+| [360ForYou](https://360-for-you.com/api-guide#mcp) | Reality capture projects: point clouds, 360° panorama tours, 3D Gaussian splats, BIM (IFC) and GeoTIFF; merge and thin clouds, build GeoTIFF/COG map layers from them, set the coordinate system (EPSG/PROJ) and place scan positions | hosted | 360ForYou | official | 🟦 commercial | — |
 | [CADground](https://github.com/flatlogic/cadground) | Reality capture: open survey scans and point clouds (E57, PLY, PCD, LAZ/COPC), move a virtual camera through them, measure captured geometry and reconstruct editable CAD checked against the scan | TypeScript<br>local | Flatlogic and Optelos | official | 🟩 open | — |
 | [IP2Location.io MCP Server](https://github.com/ip2location/mcp-ip2location-io) | IP geolocation (country, region, city, coordinates, time zone) and network data (ASN, ISP, usage type) from the IP2Location.io API, with proxy, VPN and Tor signals on eligible plans. An API key is required, and a free plan is available | Python<br>local+hosted | IP2Location | official | 🟦 commercial | 🟢 active |
 | [ipgeolocation-io-mcp](https://github.com/ipgeolocation/ipgeolocation-io-mcp) | Look up IP geolocation, company information, ASN and network data, time zones, astronomy and currency. Check IPs for VPN, proxy, Tor, bot, hosting and spam activity, find abuse contacts and parse user agents | local | IPGeolocation.io | official | 🟦 commercial | 🟢 active |
