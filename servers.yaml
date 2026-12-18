@@ -1576,3 +1576,15 @@ servers:
     tags: [reality-capture, point-cloud, survey, e57, laz, copc, measurement, cad, 3d]
     note: "npx cadground mcp (stdio), with the local app and browser workspace running; measurements are in the scan's own frame, with no georeferencing or coordinate-system handling; GPL-3.0-only"
     added: 2026-12-17
+  - name: 360ForYou
+    access: commercial
+    url: https://360-for-you.com/api-guide#mcp
+    description: "Reality capture projects: point clouds, 360° panorama tours, 3D Gaussian splats, BIM (IFC) and GeoTIFF; merge and thin clouds, build GeoTIFF/COG map layers from them, set the coordinate system (EPSG/PROJ) and place scan positions"
+    category: other
+    author: 360ForYou
+    official: true
+    deployment: hosted
+    vendor_domain: 360-for-you.com
+    tags: [reality-capture, point-cloud, 360-panorama, virtual-tour, gaussian-splatting, bim, ifc, geotiff, cog, copc, kml, street-view, hosted]
+    note: "endpoint https://360-for-you.com/mcp (Streamable HTTP; OAuth sign-in or Bearer API key); works on the projects the account can open, files come back as download links; free plan; server source not published; MCP Registry: com.360-for-you/360-for-you"
+    added: 2026-12-18
