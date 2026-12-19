@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**134 servers tracked** across 14 categories.
+**135 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10._
+_Access: 🟩 open 52 · 🟨 free 10 · 🟦 commercial 63 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -51,7 +51,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10.
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (9)
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (13)
-- [Parcels & property](#parcels--property) (6)
+- [Parcels & property](#parcels--property) (7)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
@@ -221,6 +221,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10.
 | [BatchData MCP Server](https://batchdata.io/mcp-server) | U.S. property data for agents: lookup, comparables and search across 169 million+ parcels, address verification and geocoding, plus skip tracing and reverse skip tracing (owner contact data) and phone compliance checks | hosted | BatchData | official | 🟥 paywalled | ⚪ hosted |
 | [Landstats Parcel MCP Server](https://landstats.com/documentation/mcp-server) | Query 160M+ US land parcels by attribute, address, radius, bbox or GeoJSON polygon — ownership, assessed value, land use, acreage & geometry | hosted | Landstats | official | 🟦 commercial | ⚪ hosted |
 | [MAIA MCP](https://maia-analytics.com/docs/mcp/connect) | Hosted connector that builds US location datasets as map + table projects — parcels, owners, zoning, buildings, businesses & contacts — from plain-language requests, with CSV/GeoJSON import and project querying | hosted | MAIA Analytics | official | 🟦 commercial | ⚪ hosted |
+| [ParcelPermit](https://parcelpermit.com/docs) | Public US building permits, declared project valuations, contractor permit histories, and municipal zoning districts across 20 major US metros, with source freshness status and direct municipal .gov source links | hosted | ParcelPermit | official | 🟨 free | — |
 | [Pluia (PLU IA) MCP Server](https://pluia.fr/ia) | French zoning (PLU) for any address or parcel in France, rules cited with the official PDF page | hosted | AZERIA IT | official | 🟦 commercial | ⚪ hosted |
 | [Regrid MCP Server](https://regrid.com/mcp) | 160M+ US/Canada land parcels — query by location, zoning, acreage, ownership & building criteria | hosted | Regrid | official | 🟦 commercial | ⚪ hosted |
 

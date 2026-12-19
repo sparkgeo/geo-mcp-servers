@@ -1588,3 +1588,15 @@ servers:
     tags: [reality-capture, point-cloud, 360-panorama, virtual-tour, gaussian-splatting, bim, ifc, geotiff, cog, copc, kml, street-view, hosted]
     note: "endpoint https://360-for-you.com/mcp (Streamable HTTP; OAuth sign-in or Bearer API key); works on the projects the account can open, files come back as download links; free plan; server source not published; MCP Registry: com.360-for-you/360-for-you"
     added: 2026-12-18
+  - name: ParcelPermit
+    access: free
+    url: https://parcelpermit.com/docs
+    description: "Public US building permits, declared project valuations, contractor permit histories, and municipal zoning districts across 20 major US metros, with source freshness status and direct municipal .gov source links"
+    category: property
+    author: ParcelPermit
+    official: true
+    deployment: hosted
+    vendor_domain: parcelpermit.com
+    tags: [parcels, property, building-permits, zoning, construction, municipal-data, us-cities, hosted]
+    note: "endpoint https://parcelpermit.com/mcp (Streamable HTTP, no auth, read-only, 30 req/min/IP); docs at github.com/StoicEnso/parcelpermit-mcp; MCP Registry: com.parcelpermit/permits-radar"
+    added: 2026-12-19
