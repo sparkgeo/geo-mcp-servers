@@ -1588,3 +1588,15 @@ servers:
     tags: [reality-capture, point-cloud, 360-panorama, virtual-tour, gaussian-splatting, bim, ifc, geotiff, cog, copc, kml, street-view, hosted]
     note: "endpoint https://360-for-you.com/mcp (Streamable HTTP; OAuth sign-in or Bearer API key); works on the projects the account can open, files come back as download links; free plan; server source not published; MCP Registry: com.360-for-you/360-for-you"
     added: 2026-12-18
+  - name: BaroWatch
+    access: free
+    url: https://barowatch.com/docs
+    description: "Standalone web/API barometric pressure-drop radar (not an Apple Watch app): 96-hour d3h/d6h drop velocity, migraine risk windows, MSL vs. ambient elevation pressure, US AQI and Canadian AQHI, and pre-front fishing bite windows for any global city or US ZIP code"
+    category: weather
+    author: BaroWatch
+    official: true
+    deployment: hosted
+    vendor_domain: barowatch.com
+    tags: [weather, barometer, pressure, air-quality, aqi, aqhi, open-meteo, met-norway, noaa, hosted]
+    note: "endpoint https://barowatch.com/mcp (Streamable HTTP, no auth, read-only, 60 req/min/IP); docs at github.com/StoicEnso/barowatch-mcp; MCP Registry: com.barowatch/pressure-radar"
+    added: 2026-12-19
