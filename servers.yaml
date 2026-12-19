@@ -1588,3 +1588,15 @@ servers:
     tags: [reality-capture, point-cloud, 360-panorama, virtual-tour, gaussian-splatting, bim, ifc, geotiff, cog, copc, kml, street-view, hosted]
     note: "endpoint https://360-for-you.com/mcp (Streamable HTTP; OAuth sign-in or Bearer API key); works on the projects the account can open, files come back as download links; free plan; server source not published; MCP Registry: com.360-for-you/360-for-you"
     added: 2026-12-18
+  - name: AuroraOval
+    access: free
+    url: https://auroraoval.com/docs
+    description: "Live Northern Lights viewing scores (0 to 100) across 500+ viewing hubs fusing 10 NOAA SWPC space-weather feeds (SOLAR1/DSCOVR/ACE solar wind Bz/Bt, Kp, G/R/S scales, GOES X-ray flux) with Open-Meteo and MET Norway hourly cloud cover"
+    category: weather
+    author: AuroraOval
+    official: true
+    deployment: hosted
+    vendor_domain: auroraoval.com
+    tags: [weather, aurora, space-weather, noaa, solar-wind, cloud-cover, open-meteo, met-norway, hosted]
+    note: "endpoint https://auroraoval.com/mcp (Streamable HTTP, no auth, read-only, 60 req/min/IP); docs at github.com/StoicEnso/auroraoval-mcp; MCP Registry: com.auroraoval/aurora-radar"
+    added: 2026-12-19
