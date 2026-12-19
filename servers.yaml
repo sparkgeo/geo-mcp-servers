@@ -1588,3 +1588,15 @@ servers:
     tags: [reality-capture, point-cloud, 360-panorama, virtual-tour, gaussian-splatting, bim, ifc, geotiff, cog, copc, kml, street-view, hosted]
     note: "endpoint https://360-for-you.com/mcp (Streamable HTTP; OAuth sign-in or Bearer API key); works on the projects the account can open, files come back as download links; free plan; server source not published; MCP Registry: com.360-for-you/360-for-you"
     added: 2026-12-18
+  - name: AquaScope
+    access: open
+    url: https://github.com/Rekin226/aquascope
+    description: "River and water data for agents: a 45k+ gauge catalog across 39 data sources, records, flood frequency (GEV, LP3), flow vs normal, GEOGLOWS reach tracing, 15-day flow forecasts and BasinATLAS catchments"
+    category: data_access
+    author: Rekin226
+    language: Python
+    official: false
+    deployment: local
+    tags: [hydrology, rivers, discharge, flood, forecast, gauges, open-data]
+    note: "pip install \"aquascope[mcp]\" then run `aquascope mcp` (stdio); MIT"
+    added: 2026-12-19
