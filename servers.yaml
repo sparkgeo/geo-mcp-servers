@@ -1588,3 +1588,52 @@ servers:
     tags: [reality-capture, point-cloud, 360-panorama, virtual-tour, gaussian-splatting, bim, ifc, geotiff, cog, copc, kml, street-view, hosted]
     note: "endpoint https://360-for-you.com/mcp (Streamable HTTP; OAuth sign-in or Bearer API key); works on the projects the account can open, files come back as download links; free plan; server source not published; MCP Registry: com.360-for-you/360-for-you"
     added: 2026-12-18
+  - name: BaroWatch
+    access: free
+    url: https://barowatch.com/docs
+    description: "Barometric pressure-drop forecasts for any city or US ZIP code: 96-hour 3- and 6-hour drop rates, migraine-risk and pre-front fishing windows, sea-level vs station pressure, and US AQI or Canadian AQHI"
+    category: weather
+    author: BaroWatch (Luli Labs)
+    official: true
+    deployment: hosted
+    vendor_domain: barowatch.com
+    tags: [weather, barometer, pressure, air-quality, aqi, aqhi, open-meteo, met-norway, noaa, hosted]
+    note: "endpoint https://barowatch.com/mcp (Streamable HTTP, no auth, read-only, 60 req/min/IP); docs at github.com/StoicEnso/barowatch-mcp; MCP Registry: com.barowatch/pressure-radar"
+    added: 2026-12-19
+  - name: AuroraOval
+    access: free
+    url: https://auroraoval.com/docs
+    description: "Live Northern Lights viewing scores (0 to 100) across 500+ viewing hubs fusing 10 NOAA SWPC space-weather feeds (SOLAR1/DSCOVR/ACE solar wind Bz/Bt, Kp, G/R/S scales, GOES X-ray flux) with Open-Meteo and MET Norway hourly cloud cover"
+    category: weather
+    author: AuroraOval (Luli Labs)
+    official: true
+    deployment: hosted
+    vendor_domain: auroraoval.com
+    tags: [weather, aurora, space-weather, noaa, solar-wind, cloud-cover, open-meteo, met-norway, hosted]
+    note: "endpoint https://auroraoval.com/mcp (Streamable HTTP, no auth, read-only, 60 req/min/IP); docs at github.com/StoicEnso/auroraoval-mcp; MCP Registry: com.auroraoval/aurora-radar"
+    added: 2026-12-19
+  - name: ParcelPermit
+    access: commercial
+    url: https://parcelpermit.com/docs
+    description: "Public US building permits, declared project valuations, contractor permit histories, and municipal zoning districts across 20 major US metros, with source freshness status and direct municipal .gov source links"
+    category: property
+    author: ParcelPermit (Luli Labs)
+    official: true
+    deployment: hosted
+    vendor_domain: parcelpermit.com
+    tags: [parcels, property, building-permits, zoning, construction, municipal-data, us-cities, hosted]
+    note: "endpoint https://parcelpermit.com/mcp (Streamable HTTP, no auth, read-only, 30 req/min/IP, up to 20 records per call); the Team plan lists API/MCP among paid features; docs at github.com/StoicEnso/parcelpermit-mcp; MCP Registry: com.parcelpermit/permits-radar"
+    added: 2026-12-19
+  - name: PAASD MCP
+    access: open
+    url: https://github.com/engenhariaprobatoria-cloud/paasd-normgate/tree/main/paasd-mcp
+    description: "Brazilian environmental licensing checks: zoning rules with cited articles from one municipal rule pack (Santo Antônio do Amparo, MG), CAR rural-property area and overlap measurement, and DEM slope classes"
+    category: toolkit
+    author: Max Lino Machado
+    language: Python
+    official: false
+    deployment: local
+    experimental: true
+    tags: [environmental-licensing, brazil, car, zoning, app, declivity, dem, sirgas-2000]
+    note: "pip install -e ./paasd-mcp, then paasd-mcp (stdio); measures in EPSG:31983 (SIRGAS 2000 / UTM 23S); answers carry VERIFICADO/PARCIAL/LACUNA status and stated limits; README in Portuguese; GPL-2.0"
+    added: 2026-12-20
