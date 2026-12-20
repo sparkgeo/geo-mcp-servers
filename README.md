@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**134 servers tracked** across 14 categories.
+**138 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10._
+_Access: 🟩 open 53 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -47,11 +47,11 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10.
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
 - [Remote sensing, STAC & earth observation](#remote-sensing-stac--earth-observation) (18)
-- [Weather & climate](#weather--climate) (13)
+- [Weather & climate](#weather--climate) (15)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
-- [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (9)
+- [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (10)
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (13)
-- [Parcels & property](#parcels--property) (6)
+- [Parcels & property](#parcels--property) (7)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
@@ -152,6 +152,8 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10.
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
 | [aqicn-mcp](https://github.com/mattmarcin/aqicn-mcp) | Real-time air quality from the World Air Quality Index (AQICN) by city or coordinates | local | mattmarcin | community | 🟨 free | 🟡 stale |
+| [AuroraOval](https://auroraoval.com/docs) | Live Northern Lights viewing scores (0 to 100) across 500+ viewing hubs fusing 10 NOAA SWPC space-weather feeds (SOLAR1/DSCOVR/ACE solar wind Bz/Bt, Kp, G/R/S scales, GOES X-ray flux) with Open-Meteo and MET Norway hourly cloud cover | hosted | AuroraOval (Luli Labs) | official | 🟨 free | — |
+| [BaroWatch](https://barowatch.com/docs) | Barometric pressure-drop forecasts for any city or US ZIP code: 96-hour 3- and 6-hour drop rates, migraine-risk and pre-front fishing windows, sea-level vs station pressure, and US AQI or Canadian AQHI | hosted | BaroWatch (Luli Labs) | official | 🟨 free | — |
 | [Climatch](https://climatch.co/agents) | Monthly climate normals (TerraClimate 1991-2020) for 31,000+ towns: similar-climate search, town comparisons, best weather by month and crop suitability (FAO ECOCROP) | hosted | Harry Burman | official | 🟨 free | ⚪ hosted |
 | [dynamical.org Weather & Climate Catalog](https://github.com/dynamical-org/mcp) | Hosted server over dynamical.org's open STAC catalog of cloud-optimized weather & climate archives and forecasts (GFS, HRRR, ECMWF/AIFS) — dataset search & docs, ready-to-run xarray/Zarr/Icechunk snippets, forecast-run freshness | Python<br>local+hosted | dynamical.org | official | 🟩 open | 🟢 active |
 | [Government of Canada Weather MCP](https://github.com/SeanLF/weather-mcp) | 5-day weather forecasts for any location in Canada (by latitude/longitude) via the Government of Canada Weather API | Python<br>local | SeanLF | community | 🟩 open | 🟡 stale |
@@ -193,6 +195,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10.
 | [Humboldt GeoAI MCP](https://github.com/sounny/humboldtgeoai) | MCP server of the Humboldt GeoAI agent framework — a zero-dependency stdio server exposing the agent's tool registry (geocoding, geodesy and coordinate tools, a layer store, distance and unit conversion) to any MCP client over JSON-RPC 2.0 | Python<br>local | Moulay Anwar Sounny-Slitine (sounny) | community 🧪 | 🟩 open | 🟢 active |
 | [Hydrata MCP Server](https://github.com/Hydrata/hydrata-mcp-server) | Build and run ANUGA 2D flood simulations on Hydrata Cloud: terrain, input layers, rainfall and inflow time series, scenarios, runs, results and comparison with observed flood levels | Python<br>local+hosted | Hydrata | official | 🟦 commercial | 🟢 active |
 | [MapSmith](https://github.com/mapsmith-ai/MapSmith) | Deterministic GIS geoprocessing for AI agents — buffers, overlays, reprojection, zonal stats, terrain & hydrology (GeoPandas/DuckDB/Whitebox), with a verifiable provenance manifest on every output | Python<br>local | mapsmith-ai | community | 🟩 open | 🟢 active |
+| [PAASD MCP](https://github.com/engenhariaprobatoria-cloud/paasd-normgate/tree/main/paasd-mcp) | Brazilian environmental licensing checks: zoning rules with cited articles from one municipal rule pack (Santo Antônio do Amparo, MG), CAR rural-property area and overlap measurement, and DEM slope classes | Python<br>local | Max Lino Machado | community 🧪 | 🟩 open | — |
 | [TerraLab MCP](https://terra-lab.ai/mcp) | Geodata for any place, inside your agent: map data extracts, a hosted open-data catalogue, terrain, routes, isochrones and travel-time matrices, satellite images and NDVI, population, natural risks and French parcels, with sources & licences | hosted | TerraLab | official | 🟦 commercial | ⚪ hosted |
 
 ### Geospatial data access & catalogs
@@ -221,6 +224,7 @@ _Access: 🟩 open 52 · 🟨 free 9 · 🟦 commercial 63 · 🟥 paywalled 10.
 | [BatchData MCP Server](https://batchdata.io/mcp-server) | U.S. property data for agents: lookup, comparables and search across 169 million+ parcels, address verification and geocoding, plus skip tracing and reverse skip tracing (owner contact data) and phone compliance checks | hosted | BatchData | official | 🟥 paywalled | ⚪ hosted |
 | [Landstats Parcel MCP Server](https://landstats.com/documentation/mcp-server) | Query 160M+ US land parcels by attribute, address, radius, bbox or GeoJSON polygon — ownership, assessed value, land use, acreage & geometry | hosted | Landstats | official | 🟦 commercial | ⚪ hosted |
 | [MAIA MCP](https://maia-analytics.com/docs/mcp/connect) | Hosted connector that builds US location datasets as map + table projects — parcels, owners, zoning, buildings, businesses & contacts — from plain-language requests, with CSV/GeoJSON import and project querying | hosted | MAIA Analytics | official | 🟦 commercial | ⚪ hosted |
+| [ParcelPermit](https://parcelpermit.com/docs) | Public US building permits, declared project valuations, contractor permit histories, and municipal zoning districts across 20 major US metros, with source freshness status and direct municipal .gov source links | hosted | ParcelPermit (Luli Labs) | official | 🟦 commercial | — |
 | [Pluia (PLU IA) MCP Server](https://pluia.fr/ia) | French zoning (PLU) for any address or parcel in France, rules cited with the official PDF page | hosted | AZERIA IT | official | 🟦 commercial | ⚪ hosted |
 | [Regrid MCP Server](https://regrid.com/mcp) | 160M+ US/Canada land parcels — query by location, zoning, acreage, ownership & building criteria | hosted | Regrid | official | 🟦 commercial | ⚪ hosted |
 
