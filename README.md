@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**138 servers tracked** across 14 categories.
+**139 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 53 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 54 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -50,7 +50,7 @@ _Access: 🟩 open 53 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 - [Weather & climate](#weather--climate) (15)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (10)
-- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (13)
+- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (14)
 - [Parcels & property](#parcels--property) (7)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
@@ -202,6 +202,7 @@ _Access: 🟩 open 53 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 
 | Server | Description | Lang / Deployment | By | Type | Access | Health |
 | --- | --- | --- | --- | --- | --- | --- |
+| [AquaScope](https://github.com/Rekin226/aquascope) | River and water data for agents: a 45k+ gauge catalog across 39 data sources, records, flood frequency (GEV, LP3), flow vs normal, GEOGLOWS reach tracing, 15-day flow forecasts and BasinATLAS catchments | Python<br>local | Rekin226 | community | 🟩 open | — |
 | [DC Hub](https://dchub.cloud/mcp) | DC Hub is the orchestration layer for data center and energy intelligence. Find power. Find land. Find fiber. Find capacity. DC Hub Capacity Source listings now show up in AI-agent capacity answers, matched by size and city | JavaScript<br>local+hosted | DC Hub | official | 🟦 commercial | ⚪ hosted |
 | [Factori MCP](https://factori.ai/mcp/) | Location intelligence from mobility data — POI visits and trends, visitor profiles, market saturation and demographics, for site selection, audience building and out-of-home (OOH) planning | hosted | Factori | official | 🟥 paywalled | ⚪ hosted |
 | [Fotoshi MCP](https://fotoshi.com/developer/mcp) | Search public geotagged Fotoshi photos within a bounded area, resolve place names, and get each photo's licence and attribution; signed-in users can also retrieve their own public photos | hosted | Fotoshi | official | 🟨 free | ⚪ hosted |

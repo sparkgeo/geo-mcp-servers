@@ -1637,3 +1637,15 @@ servers:
     tags: [environmental-licensing, brazil, car, zoning, app, declivity, dem, sirgas-2000]
     note: "pip install -e ./paasd-mcp, then paasd-mcp (stdio); measures in EPSG:31983 (SIRGAS 2000 / UTM 23S); answers carry VERIFICADO/PARCIAL/LACUNA status and stated limits; README in Portuguese; GPL-2.0"
     added: 2026-12-20
+  - name: AquaScope
+    access: open
+    url: https://github.com/Rekin226/aquascope
+    description: "River and water data for agents: a 45k+ gauge catalog across 39 data sources, records, flood frequency (GEV, LP3), flow vs normal, GEOGLOWS reach tracing, 15-day flow forecasts and BasinATLAS catchments"
+    category: data_access
+    author: Rekin226
+    language: Python
+    official: false
+    deployment: local
+    tags: [hydrology, rivers, discharge, flood, forecast, gauges, open-data]
+    note: "pip install \"aquascope[mcp]\" then run `aquascope mcp` (stdio); MIT"
+    added: 2026-12-19
