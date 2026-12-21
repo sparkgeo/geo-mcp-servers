@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**139 servers tracked** across 14 categories.
+**140 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 54 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -51,7 +51,7 @@ _Access: 🟩 open 54 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (10)
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (14)
-- [Parcels & property](#parcels--property) (7)
+- [Parcels & property](#parcels--property) (8)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
@@ -223,6 +223,7 @@ _Access: 🟩 open 54 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | --- | --- | --- | --- | --- | --- | --- |
 | [ATTOM MCP](https://github.com/pipeworx-io/mcp-attom) | Premium US real-estate & property data from ATTOM Data Solutions — property details, valuations, ownership & sales history | TypeScript<br>local+hosted | Pipeworx (uses ATTOM API) | community | 🟥 paywalled | 🟢 active |
 | [BatchData MCP Server](https://batchdata.io/mcp-server) | U.S. property data for agents: lookup, comparables and search across 169 million+ parcels, address verification and geocoding, plus skip tracing and reverse skip tracing (owner contact data) and phone compliance checks | hosted | BatchData | official | 🟥 paywalled | ⚪ hosted |
+| [building-footprints-mcp](https://github.com/zenilvaghasiya/building-footprints-mcp) | The building at an address or point: its outline as GeoJSON, footprint area and perimeter (WGS84 ellipsoid), from OpenStreetMap with Microsoft Global ML Building Footprints as the fallback | TypeScript<br>local | zenilvaghasiya | community | 🟩 open | — |
 | [Landstats Parcel MCP Server](https://landstats.com/documentation/mcp-server) | Query 160M+ US land parcels by attribute, address, radius, bbox or GeoJSON polygon — ownership, assessed value, land use, acreage & geometry | hosted | Landstats | official | 🟦 commercial | ⚪ hosted |
 | [MAIA MCP](https://maia-analytics.com/docs/mcp/connect) | Hosted connector that builds US location datasets as map + table projects — parcels, owners, zoning, buildings, businesses & contacts — from plain-language requests, with CSV/GeoJSON import and project querying | hosted | MAIA Analytics | official | 🟦 commercial | ⚪ hosted |
 | [ParcelPermit](https://parcelpermit.com/docs) | Public US building permits, declared project valuations, contractor permit histories, and municipal zoning districts across 20 major US metros, with source freshness status and direct municipal .gov source links | hosted | ParcelPermit (Luli Labs) | official | 🟦 commercial | — |
