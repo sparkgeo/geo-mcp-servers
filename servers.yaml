@@ -1649,3 +1649,15 @@ servers:
     tags: [hydrology, rivers, discharge, flood, forecast, gauges, open-data]
     note: "pip install \"aquascope[mcp]\" then run `aquascope mcp` (stdio); MIT"
     added: 2026-12-19
+  - name: building-footprints-mcp
+    access: open
+    url: https://github.com/zenilvaghasiya/building-footprints-mcp
+    description: "The building at an address or point: its outline as GeoJSON, footprint area and perimeter (WGS84 ellipsoid), from OpenStreetMap with Microsoft Global ML Building Footprints as the fallback"
+    category: property
+    author: zenilvaghasiya
+    language: TypeScript
+    official: false
+    deployment: local
+    tags: [building-footprints, buildings, openstreetmap, microsoft, area, geojson, open-data]
+    note: "clone, npm install, npm run build, then node dist/index.js (stdio); tools building_at_point and building_at_address (Nominatim geocoding); Microsoft region files are downloaded once and cached locally; data ODbL; MIT"
+    added: 2026-12-20
