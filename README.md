@@ -182,6 +182,7 @@ _Access: 🟩 open 54 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | [QGIS2OllamaMCP](https://github.com/anitagraser/QGIS2OllamaMCP) | Lets LLMs (via Ollama) drive QGIS Desktop | Python<br>self-hosted | Anita Graser | community | 🟩 open | 🟢 active |
 | [qgis_mcp](https://github.com/jjsantos01/qgis_mcp) | Links QGIS Desktop to Claude — project setup, layer management, spatial ops via PyQGIS | Python<br>local | jjsantos01 | community | 🟩 open | 🟡 stale |
 | [QgisRemoteMCP](https://github.com/nic01asFr/QgisRemoteMCP) | Full QGIS Desktop in Docker via noVNC — 1000+ Processing algorithms (Native/GDAL/GRASS/SAGA), served over streamable HTTP | Python<br>self-hosted | nic01asFr | community | 🟩 open | 🟢 active |
+| [ReMynd MCP](https://github.com/move37-com/remynd-mcp) | MCP server giving Claude Code, Codex, or any MCP agent local photographic memory stored on your computer by default. | - | - | Productivity | - | - |
 
 ### General GIS / geoprocessing toolkits
 
