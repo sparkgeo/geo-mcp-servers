@@ -506,12 +506,14 @@ servers:
   - name: geo-locator-mcp
     access: open
     url: https://github.com/victorhou80/geo-locator-mcp
-    description: Unified MCP server for 14 POI providers, 4 street-view sources (free KartaView & Baidu Panorama v2), OSM road intersection topology, and WGS84/CGCS2000/GCJ02/BD09 conversion
+    description: Unified MCP server for 14 POI providers, 4 street-view sources (KartaView with no key; Baidu Panorama v2 with one), OSM road intersection topology, and WGS84/CGCS2000/GCJ02/BD09 conversion
     category: geocoding
     author: victorhou80
     language: Python
+    official: false
     deployment: local
     tags: [multi-provider, street-view, osm, overpass, baidu, amap, kartaview, china-crs]
+    note: "uvx geo-locator-mcp (stdio); OSM and KartaView need no key; every other provider, Baidu Panorama included, needs the user's own key (e.g. GOOGLE_MAPS_API_KEY, BAIDU_MAPS_AK); MIT"
     added: 2026-12-22
   - name: geocode-mcp
     access: open
