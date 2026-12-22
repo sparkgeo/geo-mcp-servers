@@ -33,16 +33,16 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**140 servers tracked** across 14 categories.
+**141 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
-- [Geocoding & place search](#geocoding--place-search) (21)
+- [Geocoding & place search](#geocoding--place-search) (22)
 - [Routing, isochrones & navigation](#routing-isochrones--navigation) (4)
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
@@ -63,6 +63,7 @@ _Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | --- | --- | --- | --- | --- | --- | --- |
 | [BuddyGeo MCP](https://github.com/BuddyGeo/buddygeo-mcp) | Hosted OAuth 2.1 and zero-dependency stdio MCP server with 11 OSM, PostGIS, and Valhalla tools — AI messy-address repair, spatial Q&A, geocoding, routes, isochrones, matrices, and nearby places | JavaScript<br>local+hosted | BuddyGeo | official | 🟦 commercial | 🟢 active |
 | [Geloky Geocoding MCP](https://geloky.com/help-api#mcp) | Hosted batch geocoding and reverse geocoding (up to 50 addresses a call), road distances and multi-stop routes from addresses or points, and the nearest location for each customer | hosted | Geloky | official | 🟥 paywalled | ⚪ hosted |
+| [geo-locator-mcp](https://github.com/victorhou80/geo-locator-mcp) | Unified MCP server for 14 POI providers, 4 street-view sources (free KartaView & Baidu Panorama v2), OSM road intersection topology, and WGS84/CGCS2000/GCJ02/BD09 conversion | Python<br>local | victorhou80 | community | 🟩 open | — |
 | [Geoapify MCP Server (community)](https://github.com/OriShmila/geoapify-mcp-server) | Geoapify geocoding, reverse geocoding, places, routing, isolines & travel-time | Python<br>local | OriShmila | community | 🟦 commercial | 🟡 stale |
 | [Geoapify MCP Server (official)](https://apidocs.geoapify.com/mcp) | Geocoding, reverse geocoding, place search, routing, route matrices, and GeoJSON geometry operations | hosted | Geoapify | official | 🟦 commercial | ⚪ hosted |
 | [geocode-mcp](https://github.com/X-McKay/geocode-mcp) | Lat/long for places via free Nominatim, no API key | Python<br>local | X-McKay | community | 🟩 open | 🟡 stale |

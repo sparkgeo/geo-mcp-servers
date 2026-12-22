@@ -503,6 +503,16 @@ servers:
     deployment: unknown
     tags: [geopy, multi-provider]
     added: 2026-08-02
+  - name: geo-locator-mcp
+    access: open
+    url: https://github.com/victorhou80/geo-locator-mcp
+    description: Unified MCP server for 14 POI providers, 4 street-view sources (free KartaView & Baidu Panorama v2), OSM road intersection topology, and WGS84/CGCS2000/GCJ02/BD09 conversion
+    category: geocoding
+    author: victorhou80
+    language: Python
+    deployment: local
+    tags: [multi-provider, street-view, osm, overpass, baidu, amap, kartaview, china-crs]
+    added: 2026-12-22
   - name: geocode-mcp
     access: open
     url: https://github.com/X-McKay/geocode-mcp
