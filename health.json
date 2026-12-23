@@ -226,10 +226,6 @@
       "pushed": "2026-12",
       "status": "active"
     },
-    "https://github.com/dynamical-org/mcp": {
-      "pushed": "2026-11",
-      "status": "active"
-    },
     "https://github.com/eKerney/esri-mcp": {
       "pushed": "2025-09",
       "status": "stale"

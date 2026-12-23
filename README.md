@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**141 servers tracked** across 14 categories.
+**140 servers tracked** across 14 categories.
 
-_Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 66 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
+_Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -47,7 +47,7 @@ _Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
 - [Remote sensing, STAC & earth observation](#remote-sensing-stac--earth-observation) (18)
-- [Weather & climate](#weather--climate) (15)
+- [Weather & climate](#weather--climate) (14)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (10)
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (14)
@@ -156,7 +156,6 @@ _Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | [AuroraOval](https://auroraoval.com/docs) | Live Northern Lights viewing scores (0 to 100) across 500+ viewing hubs fusing 10 NOAA SWPC space-weather feeds (SOLAR1/DSCOVR/ACE solar wind Bz/Bt, Kp, G/R/S scales, GOES X-ray flux) with Open-Meteo and MET Norway hourly cloud cover | hosted | AuroraOval (Luli Labs) | official | 🟨 free | — |
 | [BaroWatch](https://barowatch.com/docs) | Barometric pressure-drop forecasts for any city or US ZIP code: 96-hour 3- and 6-hour drop rates, migraine-risk and pre-front fishing windows, sea-level vs station pressure, and US AQI or Canadian AQHI | hosted | BaroWatch (Luli Labs) | official | 🟨 free | — |
 | [Climatch](https://climatch.co/agents) | Monthly climate normals (TerraClimate 1991-2020) for 31,000+ towns: similar-climate search, town comparisons, best weather by month and crop suitability (FAO ECOCROP) | hosted | Harry Burman | official | 🟨 free | ⚪ hosted |
-| [dynamical.org Weather & Climate Catalog](https://github.com/dynamical-org/mcp) | Hosted server over dynamical.org's open STAC catalog of cloud-optimized weather & climate archives and forecasts (GFS, HRRR, ECMWF/AIFS) — dataset search & docs, ready-to-run xarray/Zarr/Icechunk snippets, forecast-run freshness | Python<br>local+hosted | dynamical.org | official | 🟩 open | 🟢 active |
 | [Government of Canada Weather MCP](https://github.com/SeanLF/weather-mcp) | 5-day weather forecasts for any location in Canada (by latitude/longitude) via the Government of Canada Weather API | Python<br>local | SeanLF | community | 🟩 open | 🟡 stale |
 | [mcp_weather_server](https://github.com/isdaniel/mcp_weather_server) | Weather info via the Open-Meteo API | Python<br>local | isdaniel | community | 🟩 open | 🟢 active |
 | [NOAA Marine MCP Server](https://github.com/cyanheads/noaa-marine-mcp-server) | NOAA CO-OPS tide stations + NDBC buoys — tide predictions, water levels, tidal currents, live buoy conditions | local+hosted | cyanheads | community | 🟩 open | 🟢 active |
