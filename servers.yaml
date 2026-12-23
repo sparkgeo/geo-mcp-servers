@@ -761,20 +761,6 @@ servers:
     deployment: local
     tags: [canada, eccc, forecast]
     added: 2026-09-24
-  - name: dynamical.org Weather & Climate Catalog
-    access: open
-    url: https://github.com/dynamical-org/mcp
-    description: Hosted server over dynamical.org's open STAC catalog of cloud-optimized weather & climate archives and forecasts (GFS, HRRR, ECMWF/AIFS) — dataset search & docs, ready-to-run xarray/Zarr/Icechunk snippets, forecast-run freshness
-    category: weather
-    author: dynamical.org
-    language: Python
-    deployment: local+hosted
-    official: true
-    vendor_orgs: [dynamical-org]
-    tags: [stac, zarr, icechunk, forecast, gfs, hrrr, ecmwf, hosted]
-    note: hosted streamable-HTTP remote at https://mcp.dynamical.org/mcp, no auth; in the official MCP registry as io.github.dynamical-org/mcp
-    added: 2026-08-03
-
   # ---- Spatial databases & analytics ----
   - name: postgis-mcp
     access: open

@@ -763,20 +763,6 @@
       },
       "url": "https://github.com/domdomegg/google-maps-places-mcp"
     },
-    "https://github.com/dynamical-org/mcp": {
-      "checked": "2026-12-20T06:30:39.951698+00:00",
-      "state": {
-        "archived": false,
-        "disabled": false,
-        "full_name": "dynamical-org/mcp",
-        "head_sha": "60a0cb031275a2e7fb58ddf0dd7444d4e293f518",
-        "kind": "github",
-        "license": null,
-        "pushed_at": "2026-12-19T14:43:37Z",
-        "stars": 0
-      },
-      "url": "https://github.com/dynamical-org/mcp"
-    },
     "https://github.com/eKerney/esri-mcp": {
       "checked": "2026-12-20T06:30:17.439524+00:00",
       "state": {
