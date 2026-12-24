@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**140 servers tracked** across 14 categories.
+**141 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -50,7 +50,7 @@ _Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 - [Weather & climate](#weather--climate) (14)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (10)
-- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (14)
+- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (15)
 - [Parcels & property](#parcels--property) (8)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
@@ -213,6 +213,7 @@ _Access: 🟩 open 55 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | [geonode-mcp](https://github.com/christianbraun/geonode-mcp) | Search, edit metadata/permissions, upload datasets and transfer ownership on a GeoNode catalogue, every call made as the logged-in user via OAuth2 | Python<br>self-hosted | Christian Braun | community | 🟩 open | 🟢 active |
 | [Isotach](https://docs.isotach.ai/mcp) | Data about any US place from an address or coordinate — power and the grid, land, parcels and owners, flood and hazards, permits; one API and hosted MCP server | hosted | Isotach | official | 🟨 free | ⚪ hosted |
 | [mcp-earthscope-fdsn](https://github.com/pipeworx-io/mcp-earthscope-fdsn) | FDSN seismic web services (EarthScope endpoints) — seismometer station metadata, waveform data availability & regional earthquake catalogues | TypeScript<br>local+hosted | Pipeworx (uses EarthScope FDSN services) | community | 🟩 open | 🟢 active |
+| [OpenPlaceRules MCP](https://github.com/openplacerules/openplacerules.github.io) | Looks up place rules for a location and activity (camera glasses, recording, AI capture, robots, drones) from an open registry of 900+ entries, mostly linked to official sources | JavaScript<br>local | OpenPlaceRules | official | 🟩 open | — |
 | [Propheus Digital Atlas](https://propheus.com/digital-atlas/mcp) | U.S. location intelligence across 10 spatial scales (national to block group and Uber H3): 269 metrics covering demographics, income, housing, mobility, POI, catchments, area rankings, and lookalikes | hosted | Propheus | official | 🟦 commercial | ⚪ hosted |
 | [Registry of Open Data on AWS MCP (RODA)](https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server) | Search and explore the Registry of Open Data on AWS — 1,000+ public S3 datasets incl. satellite imagery, climate & weather: tag/org/licence search, STAC-endpoint discovery, bucket preview and file sampling | Python<br>local | AWS (awslabs) | official 🧪 | 🟩 open | 🟢 active |
 | [Scigantic MCP](https://github.com/Scigantic/scigantic-mcp) | Cross-domain scientific dataset catalog and schema cards (genomics, proteomics, imaging, and a large Earth-observation/geospatial footprint), with per-dataset access snippets for agents | Python<br>local+hosted | Scigantic | official | 🟨 free | 🟢 active |

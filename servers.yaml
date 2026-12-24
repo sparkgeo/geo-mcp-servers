@@ -1659,3 +1659,16 @@ servers:
     tags: [building-footprints, buildings, openstreetmap, microsoft, area, geojson, open-data]
     note: "clone, npm install, npm run build, then node dist/index.js (stdio); tools building_at_point and building_at_address (Nominatim geocoding); Microsoft region files are downloaded once and cached locally; data ODbL; MIT"
     added: 2026-12-20
+  - name: OpenPlaceRules MCP
+    access: open
+    url: https://github.com/openplacerules/openplacerules.github.io
+    description: "Looks up place rules for a location and activity (camera glasses, recording, AI capture, robots, drones) from an open registry of 900+ entries, mostly linked to official sources"
+    category: data_access
+    author: OpenPlaceRules
+    language: JavaScript
+    official: true
+    vendor_orgs: [openplacerules]
+    deployment: local
+    tags: [place-rules, regulations, open-data, robots, drones, camera-glasses]
+    note: "npx -y github:openplacerules/openplacerules.github.io or docker run -i --rm ghcr.io/openplacerules/mcp:0.3.0 (stdio); tools check_place_rules, search_place_rules, get_place_rule, validate_place_rules_file; data ODbL-1.0; information only, not legal advice"
+    added: 2026-12-24
