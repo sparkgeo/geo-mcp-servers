@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**141 servers tracked** across 14 categories.
+**142 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 57 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
 
 ### Categories
 
@@ -49,7 +49,7 @@ _Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 - [Remote sensing, STAC & earth observation](#remote-sensing-stac--earth-observation) (18)
 - [Weather & climate](#weather--climate) (14)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
-- [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (10)
+- [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (11)
 - [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (15)
 - [Parcels & property](#parcels--property) (8)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
@@ -189,6 +189,7 @@ _Access: 🟩 open 56 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | --- | --- | --- | --- | --- | --- | --- |
 | [fastgeoapi MCP server](https://github.com/geobeyond/fastgeoapi) | Optional integrated MCP server exposing a secured pygeoapi (OGC API) instance's endpoints as LLM tools, auto-generated from its OpenAPI spec | Python<br>local | Geobeyond | community | 🟩 open | 🟢 active |
 | [gdal-mcp](https://github.com/JordanGunn/gdal-mcp) | GDAL-style raster/vector workflows (Rasterio, GeoPandas, PyProj) — conversion, reprojection, COG, metadata | Python<br>local | JordanGunn / Wayfinder-Foundry | community | 🟩 open | 🟢 active |
+| [GeoQuery MCP (TransitLens)](https://github.com/datawarsaw/transitlens) | Compares two versions of a GTFS Schedule transit feed: added, removed and changed routes and stops, trips and headways, moved stops and route-shape deviations, with bounding-box filters and GeoJSON output | Python<br>local | datawarsaw | community | 🟩 open | — |
 | [geoserver-mcp](https://github.com/mahdin75/geoserver-mcp) | Drives the GeoServer REST API — manage workspaces/layers/styles, CQL spatial queries, WMS/WFS access | Python<br>local | mahdin75 | community | 🟩 open | 🟢 active |
 | [Geospatial Power Pack (Kiro)](https://github.com/aws-samples/sample-geospatial-kiro-power-pack) | 19 modular MCP servers with a Kiro hub power — STAC/vector/geocoding connectors, CRS/geometry/raster/point-cloud/3D processing, H3/S2 indexing, and GeoAI embeddings & similarity search over open data on AWS | Python<br>local | AWS | official | 🟩 open | 🟢 active |
 | [gis-mcp](https://github.com/mahdin75/gis-mcp) | Connects LLMs to core GIS libraries (Shapely, PyProj, GeoPandas, Rasterio, PySAL) for geometry, projections, raster & spatial stats | Python<br>local | mahdin75 | community | 🟩 open | 🟢 active |

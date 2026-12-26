@@ -1672,3 +1672,15 @@ servers:
     tags: [place-rules, regulations, open-data, robots, drones, camera-glasses]
     note: "npx -y github:openplacerules/openplacerules.github.io or docker run -i --rm ghcr.io/openplacerules/mcp:0.3.0 (stdio); tools check_place_rules, search_place_rules, get_place_rule, validate_place_rules_file; data ODbL-1.0; information only, not legal advice"
     added: 2026-12-24
+  - name: GeoQuery MCP (TransitLens)
+    access: open
+    url: https://github.com/datawarsaw/transitlens
+    description: "Compares two versions of a GTFS Schedule transit feed: added, removed and changed routes and stops, trips and headways, moved stops and route-shape deviations, with bounding-box filters and GeoJSON output"
+    category: toolkit
+    author: datawarsaw
+    language: Python
+    official: false
+    deployment: local
+    tags: [gtfs, public-transit, schedules, stops, routes, geojson, duckdb]
+    note: "uvx --from git+https://github.com/datawarsaw/transitlens.git@v0.1.0 geoquery-mcp (stdio); reads GTFS zips from the folder in TRANSITLENS_DATA_DIR; 7 read-only tools; scheduled service only, not real-time; Apache-2.0"
+    added: 2026-12-24
