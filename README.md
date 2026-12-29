@@ -33,20 +33,20 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**142 servers tracked** across 14 categories.
+**144 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 57 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10._
+_Access: 🟩 open 57 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11._
 
 ### Categories
 
-- [Geocoding & place search](#geocoding--place-search) (22)
+- [Geocoding & place search](#geocoding--place-search) (23)
 - [Routing, isochrones & navigation](#routing-isochrones--navigation) (4)
 - [Maps, tiles & commercial platforms](#maps-tiles--commercial-platforms) (19)
 - [Spatial databases & analytics](#spatial-databases--analytics) (3)
-- [Remote sensing, STAC & earth observation](#remote-sensing-stac--earth-observation) (18)
+- [Remote sensing, STAC & earth observation](#remote-sensing-stac--earth-observation) (19)
 - [Weather & climate](#weather--climate) (14)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (11)
@@ -79,6 +79,7 @@ _Access: 🟩 open 57 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | [osmmcp](https://github.com/NERVsystems/osmmcp) | OSM geospatial tools — geocoding, routing, nearby places, neighborhood analysis, EV charging | Go<br>unknown | NERV Systems | community | 🟩 open | 🟢 active |
 | [PlaceRoot](https://github.com/chuofringer/placeroot) | Overture Maps places, geocoding, admin boundaries, buildings & isochrones via DuckDB (no ETL, no API key); token-budgeted responses with GERS ids | Python<br>local | chuofringer | community | 🟩 open | 🟢 active |
 | [Smarty MCP Server](https://www.smarty.com/docs/mcp) | 20 tools for US/international address verification, ZIP lookup, reverse geocoding & property/census enrichment | hosted | Smarty | official | 🟦 commercial | ⚪ hosted |
+| [TrueWay Geocoding (API.market)](https://docs.api.market/api.market-mcp-server-guide) | Forward and reverse geocoding worldwide via the TrueWay Geocoding API: addresses to coordinates and coordinates to street addresses, with address parts and precision | hosted | API.market | community | 🟥 paywalled | — |
 | [what3words MCP](https://github.com/pipeworx-io/mcp-what3words) | Convert 3-word addresses to lat/long + bounding box | local+hosted | Pipeworx (uses what3words API) | community | 🟦 commercial | 🟢 active |
 | [Wheremind](https://wheremind.ai) | Hosted remote MCP for live place search, place details, nearby search, geocoding & turn-by-turn directions for Claude, ChatGPT, Cursor and Claude Code — no Maps API key to manage | hosted | Wheremind | community | 🟦 commercial | ⏳ pending |
 | [Zephr Places Grounding MCP](https://zephr.xyz/places-grounding) | Places grounding for local AI — nearest-place search, rich place details & walking navigation (find_nearest_to_me, get_place_details, navigate_to_place) | hosted | Zephr | official | 🟦 commercial | ⚪ hosted |
@@ -141,6 +142,7 @@ _Access: 🟩 open 57 · 🟨 free 11 · 🟦 commercial 64 · 🟥 paywalled 10
 | [NASA-MCP-server](https://github.com/ProgramComputer/NASA-MCP-server) | Standardized interface to many NASA APIs incl. Earth observations & imagery | TypeScript<br>local | ProgramComputer | community | 🟩 open | 🟢 active |
 | [Planet MCP Server (beta)](https://community.planet.com/product-updates/beta-planet-mcp-server-for-ai-agents-6403) | Natural-language search/preview/order over the Planet Insights Platform Data API using existing Planet SDK creds | hosted | Planet Labs | official 🧪 | 🟥 paywalled | ⚪ hosted |
 | [planetary-computer-mcp](https://github.com/isaaccorley/planetary-computer-mcp) | Query & download satellite imagery from the Microsoft Planetary Computer STAC API | Python<br>unknown | Isaac Corley | community | 🟩 open | 🟢 active |
+| [SCL Scout](https://scl-scout.9f2rz92f8p.workers.dev/docs) | Screens up to five recent Sentinel-2 L2A passes for a point square or GeoJSON field using 20 m scene-classification (SCL) clear-pixel counts, returning the newest qualifying acquisition and source links | hosted | Tom Ryan (SCL Scout) | official | 🟨 free | — |
 | [SkyFi MCP](https://github.com/jpwilson/skyfi-mcp) | Search 150+ satellites from 12+ providers, compare pricing, order archive or tasking imagery in natural language | local | jpwilson (SkyFi platform) | community | 🟦 commercial | 🟢 active |
 | [SkyWatch MCP](https://docs.skywatch.com/docs/mcp/mcp-server/) | Search SkyWatch's commercial satellite imagery archive (700+ sensors from 25+ providers) in natural language, with provider and pricing reference; results link to SkyWatch Explore for viewing and ordering | hosted | SkyWatch | official | 🟦 commercial | ⚪ hosted |
 | [stac-mcp](https://github.com/BnJam/stac-mcp) | Natural-language search of any STAC-compliant catalog (defaults to Planetary Computer) | Python<br>local | BnJam | community | 🟩 open | 🟢 active |
