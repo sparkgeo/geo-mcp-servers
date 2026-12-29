@@ -1708,3 +1708,41 @@ servers:
     tags: [sentinel-2, cloud-mask, scl, imagery, geojson, hosted]
     note: "endpoint https://scl-scout.9f2rz92f8p.workers.dev/mcp (Streamable HTTP, no auth); tools sentinel2_example, sentinel2_point, sentinel2_field; live searches limited to 3 per IP per hour and 25 per day across the service; the REST API is paid"
     added: 2026-12-29
+  - name: Geocontext (IGN)
+    access: open
+    url: https://github.com/ignfab/geocontext
+    description: "French reference geodata from IGN's Géoplateforme: geocoding, elevation, administrative units, cadastral parcels, urban planning and public easements at a point, plus search and filtered queries over its vector layers"
+    category: data_access
+    author: IGN (ignfab)
+    language: TypeScript
+    official: true
+    vendor_orgs: [ignfab]
+    experimental: true
+    deployment: local+hosted
+    tags: [france, ign, geocoding, elevation, cadastre, urban-planning, wfs, hosted]
+    note: "endpoint https://geollm.beta.ign.fr/geocontext/mcp (Streamable HTTP, no auth), or npm @ignfab/geocontext (stdio); the README calls it a prototype; France only; tool descriptions in French; MIT"
+    added: 2026-12-29
+  - name: IGN API Carto MCP
+    access: open
+    url: https://github.com/julienkalamon/ign-apicarto-mcp-server
+    description: "Queries IGN's API Carto for French cadastral parcels, urban planning documents (GPU), crop declarations (RPG), protected natural areas and wine appellations"
+    category: property
+    author: julienkalamon
+    language: TypeScript
+    official: false
+    deployment: local
+    tags: [france, ign, cadastre, parcels, urban-planning, agriculture]
+    note: "community server, not published by IGN; France only; no key except for wine appellations (IGN_API_KEY); documentation in French; MIT"
+    added: 2026-12-29
+  - name: nutshell-mcp
+    access: open
+    url: https://github.com/scampion/nutshell-mcp
+    description: "European territorial indicators by NUTS region or city, combining Eurostat, Copernicus and OpenStreetMap, with zone listing and queries over the Eurostat catalogue"
+    category: data_access
+    author: scampion
+    language: Python
+    official: false
+    deployment: local+hosted
+    tags: [europe, nuts, eurostat, copernicus, openstreetmap, indicators, hosted]
+    note: "public demo endpoint https://nutshell.arcamens.ai/mcp (Streamable HTTP, no key, best effort); tool outputs in French; AGPL-3.0"
+    added: 2026-12-29
