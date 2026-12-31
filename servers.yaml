@@ -1732,7 +1732,7 @@ servers:
     official: false
     deployment: local
     tags: [france, ign, cadastre, parcels, urban-planning, agriculture]
-    note: "community server, not published by IGN; France only; no key except for wine appellations (IGN_API_KEY); documentation in French; MIT"
+    note: "community server, not published by IGN; France only; no key except for wine appellations, which take an IGN key as the tool's apikey argument; documentation in French; MIT"
     added: 2026-12-29
   - name: nutshell-mcp
     access: open
@@ -1746,3 +1746,28 @@ servers:
     tags: [europe, nuts, eurostat, copernicus, openstreetmap, indicators, hosted]
     note: "public demo endpoint https://nutshell.arcamens.ai/mcp (Streamable HTTP, no key, best effort); tool outputs in French; AGPL-3.0"
     added: 2026-12-29
+  - name: Horizon Mapper Population
+    access: free
+    url: https://horizon-mapper-population.horizon-mapper-chatgpt-plugin.workers.dev/privacy
+    description: "Estimates modelled residential population within a straight-line radius (0.5 to 50 km) of an address or coordinates, and compares two sites, using WorldPop 2020 100 m data"
+    category: data_access
+    author: Florent Chif (Horizon Mapper)
+    official: true
+    deployment: hosted
+    vendor_domain: horizon-mapper-population.horizon-mapper-chatgpt-plugin.workers.dev
+    tags: [population, worldpop, catchment, radius, site-comparison, hosted]
+    note: "endpoint https://horizon-mapper-population.horizon-mapper-chatgpt-plugin.workers.dev/mcp (Streamable HTTP, no auth, read-only); tools resolve_location, analyze_catchment, compare_locations; address lookup via Photon/OpenStreetMap; 2020 residential estimates, not footfall or travel time"
+    added: 2026-12-31
+  - name: Horizon Mapper API
+    access: free
+    url: https://horizonmapper.com/developers
+    description: "Searches 1,532 spatial datasets (population, buildings, places, transport, hazards and more) and runs spatial operations such as zonal statistics and travel-time areas over your own shapes, with sources and licences"
+    category: data_access
+    author: Horizon Mapper
+    official: true
+    experimental: true
+    deployment: hosted
+    vendor_domain: horizonmapper.com
+    tags: [population, demographics, catchment, isochrones, zonal-statistics, catalog, worldpop, overture, hosted]
+    note: "endpoint https://horizonmapper.com/v1/mcp (Streamable HTTP, Bearer key); 7 tools incl. hm_search_catalog, hm_estimate_workload and hm_execute_operation; catalog search needs no key, running a tool needs a free key; free during the alpha (300 calls/min, 30,000 workload units/day)"
+    added: 2026-12-31
