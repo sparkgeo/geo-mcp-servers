@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**147 servers tracked** across 14 categories.
+**149 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 60 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11._
+_Access: 🟩 open 60 · 🟨 free 14 · 🟦 commercial 64 · 🟥 paywalled 11._
 
 ### Categories
 
@@ -50,7 +50,7 @@ _Access: 🟩 open 60 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11
 - [Weather & climate](#weather--climate) (14)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (11)
-- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (17)
+- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (19)
 - [Parcels & property](#parcels--property) (9)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
@@ -215,6 +215,8 @@ _Access: 🟩 open 60 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11
 | [geoDB (mineral exploration)](https://geodb.io/connect-ai/) | Hosted remote MCP over a mineral-exploration system of record, reading and writing drill holes, assays, QA/QC, geophysics and claims through a scoped, revocable, logged grant, with dry run, confirm and undo on every write | hosted | geoDB | official | 🟥 paywalled | ⚪ hosted |
 | [GeoLens MCP](https://github.com/geolens-io/geolens) | Read-only access to a self-hosted GeoLens instance: catalog search, dataset schemas, GeoJSON features, saved maps & sandboxed read-only SQL | Python<br>local | GeoLens | official | 🟩 open | 🟢 active |
 | [geonode-mcp](https://github.com/christianbraun/geonode-mcp) | Search, edit metadata/permissions, upload datasets and transfer ownership on a GeoNode catalogue, every call made as the logged-in user via OAuth2 | Python<br>self-hosted | Christian Braun | community | 🟩 open | 🟢 active |
+| [Horizon Mapper API](https://horizonmapper.com/developers) | Searches 1,532 spatial datasets (population, buildings, places, transport, hazards and more) and runs spatial operations such as zonal statistics and travel-time areas over your own shapes, with sources and licences | hosted | Horizon Mapper | official 🧪 | 🟨 free | — |
+| [Horizon Mapper Population](https://horizon-mapper-population.horizon-mapper-chatgpt-plugin.workers.dev/privacy) | Estimates modelled residential population within a straight-line radius (0.5 to 50 km) of an address or coordinates, and compares two sites, using WorldPop 2020 100 m data | hosted | Florent Chif (Horizon Mapper) | official | 🟨 free | — |
 | [Isotach](https://docs.isotach.ai/mcp) | Data about any US place from an address or coordinate — power and the grid, land, parcels and owners, flood and hazards, permits; one API and hosted MCP server | hosted | Isotach | official | 🟨 free | ⚪ hosted |
 | [mcp-earthscope-fdsn](https://github.com/pipeworx-io/mcp-earthscope-fdsn) | FDSN seismic web services (EarthScope endpoints) — seismometer station metadata, waveform data availability & regional earthquake catalogues | TypeScript<br>local+hosted | Pipeworx (uses EarthScope FDSN services) | community | 🟩 open | 🟢 active |
 | [nutshell-mcp](https://github.com/scampion/nutshell-mcp) | European territorial indicators by NUTS region or city, combining Eurostat, Copernicus and OpenStreetMap, with zone listing and queries over the Eurostat catalogue | Python<br>local+hosted | scampion | community | 🟩 open | — |
