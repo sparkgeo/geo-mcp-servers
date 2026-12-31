@@ -33,12 +33,12 @@ Then ask Claude things like *"is there an MCP server for STAC imagery?"* or *"tr
 
 <!-- AUTOGEN:START -->
 
-**144 servers tracked** across 14 categories.
+**147 servers tracked** across 14 categories.
 
 _Health checked 2026-12-14 (active = repo pushed within 12 months): 🟢 active 65 · 🟡 stale 21 · ⚪ hosted 41 · ⏳ pending 2 · 🔴 archived 2._
 
 
-_Access: 🟩 open 57 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11._
+_Access: 🟩 open 60 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11._
 
 ### Categories
 
@@ -50,8 +50,8 @@ _Access: 🟩 open 57 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11
 - [Weather & climate](#weather--climate) (14)
 - [Desktop & enterprise GIS (QGIS, ArcGIS)](#desktop--enterprise-gis-qgis-arcgis) (11)
 - [General GIS / geoprocessing toolkits](#general-gis--geoprocessing-toolkits) (11)
-- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (15)
-- [Parcels & property](#parcels--property) (8)
+- [Geospatial data access & catalogs](#geospatial-data-access--catalogs) (17)
+- [Parcels & property](#parcels--property) (9)
 - [Aviation & maritime tracking (ADS-B, AIS)](#aviation--maritime-tracking-ads-b-ais) (6)
 - [Specialist location directories](#specialist-location-directories) (3)
 - [General tools with geospatial capability](#general-tools-with-geospatial-capability) (1)
@@ -211,11 +211,13 @@ _Access: 🟩 open 57 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11
 | [Fotoshi MCP](https://fotoshi.com/developer/mcp) | Search public geotagged Fotoshi photos within a bounded area, resolve place names, and get each photo's licence and attribution; signed-in users can also retrieve their own public photos | hosted | Fotoshi | official | 🟨 free | ⚪ hosted |
 | [GeoAI Tools](https://geoai.tools) | Hosted MCP platform bridging AI agents to ArcGIS Online/Enterprise data — 35 tools: service discovery, AI service guides, geocoding, spatial analysis, feature editing & server-side pipelines | hosted | GeoAI Tools | official | 🟦 commercial | ⏳ pending |
 | [Geobox MCP](https://geobox.cloud/help#ai) | Cloud storage for your geodata, open to your assistant: list and query a workspace's GeoParquet with DuckDB, search open reference catalogs, make new datasets, zonal statistics on rasters, Sentinel-2 images | hosted | Geomermaids | official | 🟦 commercial | ⚪ hosted |
+| [Geocontext (IGN)](https://github.com/ignfab/geocontext) | French reference geodata from IGN's Géoplateforme: geocoding, elevation, administrative units, cadastral parcels, urban planning and public easements at a point, plus search and filtered queries over its vector layers | TypeScript<br>local+hosted | IGN (ignfab) | official 🧪 | 🟩 open | — |
 | [geoDB (mineral exploration)](https://geodb.io/connect-ai/) | Hosted remote MCP over a mineral-exploration system of record, reading and writing drill holes, assays, QA/QC, geophysics and claims through a scoped, revocable, logged grant, with dry run, confirm and undo on every write | hosted | geoDB | official | 🟥 paywalled | ⚪ hosted |
 | [GeoLens MCP](https://github.com/geolens-io/geolens) | Read-only access to a self-hosted GeoLens instance: catalog search, dataset schemas, GeoJSON features, saved maps & sandboxed read-only SQL | Python<br>local | GeoLens | official | 🟩 open | 🟢 active |
 | [geonode-mcp](https://github.com/christianbraun/geonode-mcp) | Search, edit metadata/permissions, upload datasets and transfer ownership on a GeoNode catalogue, every call made as the logged-in user via OAuth2 | Python<br>self-hosted | Christian Braun | community | 🟩 open | 🟢 active |
 | [Isotach](https://docs.isotach.ai/mcp) | Data about any US place from an address or coordinate — power and the grid, land, parcels and owners, flood and hazards, permits; one API and hosted MCP server | hosted | Isotach | official | 🟨 free | ⚪ hosted |
 | [mcp-earthscope-fdsn](https://github.com/pipeworx-io/mcp-earthscope-fdsn) | FDSN seismic web services (EarthScope endpoints) — seismometer station metadata, waveform data availability & regional earthquake catalogues | TypeScript<br>local+hosted | Pipeworx (uses EarthScope FDSN services) | community | 🟩 open | 🟢 active |
+| [nutshell-mcp](https://github.com/scampion/nutshell-mcp) | European territorial indicators by NUTS region or city, combining Eurostat, Copernicus and OpenStreetMap, with zone listing and queries over the Eurostat catalogue | Python<br>local+hosted | scampion | community | 🟩 open | — |
 | [OpenPlaceRules MCP](https://github.com/openplacerules/openplacerules.github.io) | Looks up place rules for a location and activity (camera glasses, recording, AI capture, robots, drones) from an open registry of 900+ entries, mostly linked to official sources | JavaScript<br>local | OpenPlaceRules | official | 🟩 open | — |
 | [Propheus Digital Atlas](https://propheus.com/digital-atlas/mcp) | U.S. location intelligence across 10 spatial scales (national to block group and Uber H3): 269 metrics covering demographics, income, housing, mobility, POI, catchments, area rankings, and lookalikes | hosted | Propheus | official | 🟦 commercial | ⚪ hosted |
 | [Registry of Open Data on AWS MCP (RODA)](https://github.com/awslabs/mcp/tree/main/src/roda-mcp-server) | Search and explore the Registry of Open Data on AWS — 1,000+ public S3 datasets incl. satellite imagery, climate & weather: tag/org/licence search, STAC-endpoint discovery, bucket preview and file sampling | Python<br>local | AWS (awslabs) | official 🧪 | 🟩 open | 🟢 active |
@@ -228,6 +230,7 @@ _Access: 🟩 open 57 · 🟨 free 12 · 🟦 commercial 64 · 🟥 paywalled 11
 | [ATTOM MCP](https://github.com/pipeworx-io/mcp-attom) | Premium US real-estate & property data from ATTOM Data Solutions — property details, valuations, ownership & sales history | TypeScript<br>local+hosted | Pipeworx (uses ATTOM API) | community | 🟥 paywalled | 🟢 active |
 | [BatchData MCP Server](https://batchdata.io/mcp-server) | U.S. property data for agents: lookup, comparables and search across 169 million+ parcels, address verification and geocoding, plus skip tracing and reverse skip tracing (owner contact data) and phone compliance checks | hosted | BatchData | official | 🟥 paywalled | ⚪ hosted |
 | [building-footprints-mcp](https://github.com/zenilvaghasiya/building-footprints-mcp) | The building at an address or point: its outline as GeoJSON, footprint area and perimeter (WGS84 ellipsoid), from OpenStreetMap with Microsoft Global ML Building Footprints as the fallback | TypeScript<br>local | zenilvaghasiya | community | 🟩 open | — |
+| [IGN API Carto MCP](https://github.com/julienkalamon/ign-apicarto-mcp-server) | Queries IGN's API Carto for French cadastral parcels, urban planning documents (GPU), crop declarations (RPG), protected natural areas and wine appellations | TypeScript<br>local | julienkalamon | community | 🟩 open | — |
 | [Landstats Parcel MCP Server](https://landstats.com/documentation/mcp-server) | Query 160M+ US land parcels by attribute, address, radius, bbox or GeoJSON polygon — ownership, assessed value, land use, acreage & geometry | hosted | Landstats | official | 🟦 commercial | ⚪ hosted |
 | [MAIA MCP](https://maia-analytics.com/docs/mcp/connect) | Hosted connector that builds US location datasets as map + table projects — parcels, owners, zoning, buildings, businesses & contacts — from plain-language requests, with CSV/GeoJSON import and project querying | hosted | MAIA Analytics | official | 🟦 commercial | ⚪ hosted |
 | [ParcelPermit](https://parcelpermit.com/docs) | Public US building permits, declared project valuations, contractor permit histories, and municipal zoning districts across 20 major US metros, with source freshness status and direct municipal .gov source links | hosted | ParcelPermit (Luli Labs) | official | 🟦 commercial | — |
