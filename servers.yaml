@@ -1771,3 +1771,15 @@ servers:
     tags: [population, demographics, catchment, isochrones, zonal-statistics, catalog, worldpop, overture, hosted]
     note: "endpoint https://horizonmapper.com/v1/mcp (Streamable HTTP, Bearer key); 7 tools incl. hm_search_catalog, hm_estimate_workload and hm_execute_operation; catalog search needs no key, running a tool needs a free key; free during the alpha (300 calls/min, 30,000 workload units/day)"
     added: 2026-12-31
+  - name: ArgenFields
+    access: commercial
+    url: https://www.argenfields.com/en/desarrolladores/docs/mcp
+    description: "Farmland data for Argentina, Brazil, Uruguay and the contiguous US: soil, crop history, land value and EUDR evidence for a point or polygon, plus district profiles and grain prices; coverage varies by location"
+    category: property
+    author: ArgenFields
+    official: true
+    deployment: hosted
+    vendor_domain: argenfields.com
+    tags: [farmland, soil, land-value, crop-history, eudr, agriculture, hosted]
+    note: "endpoint https://www.argenfields.com/api/mcp (Streamable HTTP, OAuth or API key); a free account can use the district search, district profile, grain price, news and event tools; the point and polygon tools need a paid plan"
+    added: 2027-01-01
